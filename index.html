@@ -476,7 +476,7 @@ textarea { min-height: 86px; resize: vertical; }
 
 <script>
 const NOMOR_ADMIN = "6281261233730";
-const DRAFT_KEY = "msa_order_draft_v3";
+const DRAFT_KEY = "msa_order_draft_v4";
 
 let kategoriDipilih = "";
 let jumlahAcara = 0;
@@ -645,6 +645,11 @@ function buatForm(kategori) {
                     <span>🏦 <strong>Rekening Tambahan</strong> — Rp10.000 / rekening</span>
                 </label>
                 <div id="exclusiveAddonRekeningTambahan" class="feature-detail"></div>
+                <label class="feature-check">
+                    <input type="checkbox" name="fiturTambahanBerbayar" value="Acara Tambahan" data-harga="10000" onchange="toggleFiturTambahan(this)">
+                    <span>🗓️ <strong>Acara Tambahan</strong> — Rp10.000 / acara</span>
+                </label>
+                <div id="exclusiveAddonAcaraTambahan" class="feature-detail"></div>
             </div>
         </div>
 
@@ -658,10 +663,6 @@ function buatForm(kategori) {
     html += renderKategoriFields(kategori);
 
     html += `
-        <div class="section-title">Acara Tambahan</div>
-        <div id="acaraTambahan"></div>
-        <button type="button" class="btn-tambah" onclick="tambahAcara()">+ Tambah Acara</button>
-
         <div class="section-title">Rekening / E-Wallet (Maks. 2)</div>
         <div id="rekeningContainer"></div>
         <button type="button" class="btn-tambah" onclick="tambahRekening()">+ Tambah Rekening / E-Wallet</button>
@@ -769,13 +770,14 @@ function renderCheckboxList() {
 function renderAddonCheckboxList() {
     const items = [
         ["Love Story", 30000, "addonLoveStory", "💕 Love Story — Rp30.000"],
-        ["Profil Instagram", 5000, "addonInstagram", "📱 Profil Instagram — Rp5.000"],
+        ["Profil Instagram", 5000, "addonInstagram", "📱 Profil Instagram — Rp5.000 / IG"],
         ["Turut Mengundang", 10000, "addonTurutMengundang", "💌 Turut Mengundang — Rp10.000"],
         ["Galeri Foto", 5000, "addonGaleri", "📸 Galeri Foto — Rp5.000 / foto"],
         ["Video Prewedding", 50000, "addonVideo", "🎥 Video Prewedding — Rp50.000"],
         ["Live Streaming", 25000, "addonLive", "📺 Live Streaming — Rp25.000"],
         ["Dress Code", 5000, "addonDressCode", "👗 Dress Code — Rp5.000"],
-        ["Rekening Tambahan", 10000, "addonRekeningTambahan", "🏦 Rekening Tambahan — Rp10.000 / rekening"]
+        ["Rekening Tambahan", 10000, "addonRekeningTambahan", "🏦 Rekening Tambahan — Rp10.000 / rekening"],
+        ["Acara Tambahan", 10000, "addonAcaraTambahan", "🗓️ Acara Tambahan — Rp10.000 / acara"]
     ];
     return items.map(([val, harga, id, label]) => `
         <label class="feature-check"><input type="checkbox" name="fiturTambahanBerbayar" value="${val}" data-harga="${harga}" onchange="toggleFiturTambahan(this)"><span><strong>${label}</strong></span></label>
@@ -805,15 +807,33 @@ function renderKategoriFields(kategori) {
                     ${textarea("Orang Tua Wanita", "ortuWanita", "Bpk. ... & Ibu ...")}
                 </div>
             </div>
-            <div class="section-title">Prosesi & Resepsi</div>
+            <div class="section-title">Acara 1 & Acara 2</div>
             <div class="form-group"><label for="agama">Agama</label>
                 <select id="agama" onchange="ubahAgama()">
                     <option value="">-- Pilih --</option><option value="Islam">Islam</option><option value="Kristen">Kristen</option><option value="Katolik">Katolik</option><option value="Hindu">Hindu</option><option value="Buddha">Buddha</option><option value="Konghucu">Konghucu</option><option value="Lainnya">Lainnya</option>
                 </select>
             </div>
             <div id="boxProsesi"></div>
-            <div class="row">${tanggal("Tanggal Resepsi", "tanggalResepsi")}${input("Waktu Resepsi", "waktuResepsi", "11.00 - 14.00 WIB")}</div>
-            ${input("Lokasi Resepsi", "lokasiResepsi", "Nama gedung / rumah")}${textarea("Alamat Resepsi", "alamatResepsi", "Alamat lengkap")}${input("Link Google Maps Resepsi", "mapsResepsi", "https://maps.google.com/...")}
+            <div class="acara-box">
+                <strong>Acara 2</strong>
+                <div class="row">
+                    <div class="form-group"><label for="jenisAcara2">Pilihan Acara 2</label>
+                        <select id="jenisAcara2" onchange="sinkronNamaAcara2()">
+                            <option value="">-- Pilih --</option>
+                            <option value="Resepsi">Resepsi</option>
+                            <option value="Ngunduh Mantu">Ngunduh Mantu</option>
+                            <option value="Syukuran">Syukuran</option>
+                            <option value="Pemberkatan">Pemberkatan</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    ${input("Nama Acara 2", "namaAcara2", "Contoh: Resepsi / Ngunduh Mantu")}
+                </div>
+                <div class="row">${tanggal("Tanggal Acara 2", "tanggalResepsi")}${input("Waktu Acara 2", "waktuResepsi", "11.00 - 14.00 WIB")}</div>
+                ${input("Lokasi Acara 2", "lokasiResepsi", "Nama gedung / rumah")}
+                ${textarea("Alamat Acara 2", "alamatResepsi", "Alamat lengkap")}
+                ${input("Link Google Maps Acara 2", "mapsResepsi", "https://maps.google.com/...")}
+            </div>
         `;
     }
     if (kategori === "Lamaran" || kategori === "Tunangan") {
@@ -838,6 +858,15 @@ function renderKategoriFields(kategori) {
         return `<div class="section-title">Data Purnabakti</div>${input("Nama", "nama")}<div class="row">${input("Jabatan", "jabatan")}${input("Instansi", "instansi")}</div>${renderDetailAcaraUmum()}`;
     }
     return `<div class="section-title">Data Acara</div><div class="row">${input("Nama Acara", "namaAcara")}${input("Penyelenggara", "penyelenggara")}</div>${renderDetailAcaraUmum()}`;
+}
+
+function sinkronNamaAcara2() {
+    const sel = document.getElementById("jenisAcara2");
+    const inp = document.getElementById("namaAcara2");
+    if (!sel || !inp) return;
+    if (sel.value && sel.value !== "Lainnya" && !inp.value.trim()) {
+        inp.value = sel.value;
+    }
 }
 
 function renderDetailAcaraUmum() {
@@ -905,7 +934,8 @@ function toggleFiturTambahan(cb) {
         "Love Story": "addonLoveStory", "Profil Instagram": "addonInstagram",
         "Turut Mengundang": "addonTurutMengundang", "Galeri Foto": "addonGaleri",
         "Video Prewedding": "addonVideo", "Live Streaming": "addonLive", "Dress Code": "addonDressCode",
-        "Rekening Tambahan": isEx ? "exclusiveAddonRekeningTambahan" : "addonRekeningTambahan"
+        "Rekening Tambahan": isEx ? "exclusiveAddonRekeningTambahan" : "addonRekeningTambahan",
+        "Acara Tambahan": isEx ? "exclusiveAddonAcaraTambahan" : "addonAcaraTambahan"
     };
     const el = document.getElementById(map[cb.value]);
     if (!el) return;
@@ -915,12 +945,16 @@ function toggleFiturTambahan(cb) {
         const prefix = isEx ? "exclusive" : "addon";
         el.innerHTML = `<div id="${prefix}RekeningTambahanContainer" class="rekeningTambahanContainer"></div><button type="button" class="btn-tambah btnTambahRekeningTambahan" onclick="tambahRekeningTambahan(this)">+ Tambah Rekening 2</button>`;
         renderRekeningTambahan(1, `${prefix}RekeningTambahanContainer`);
+    } else if (cb.value === "Acara Tambahan") {
+        const prefix = isEx ? "exclusive" : "addon";
+        el.innerHTML = `<div id="${prefix}AcaraTambahanContainer" class="acaraTambahanAddonContainer"></div><button type="button" class="btn-tambah btnTambahAcaraTambahan" onclick="tambahAcaraAddon(this)">+ Tambah Acara</button><div class="feature-desc" style="margin-top:8px;">Rp10.000 / acara</div>`;
+        tambahAcaraAddon(el.querySelector(".btnTambahAcaraTambahan"));
     } else if (cb.value === "Love Story") {
         el.innerHTML = `<div id="addonLoveStoryContainer"></div><button type="button" class="btn-tambah" onclick="tambahAddonLoveStory()">+ Tambah Kisah</button>`;
         addonLoveStoryCounter = 0;
         tambahAddonLoveStory();
     } else if (cb.value === "Profil Instagram") {
-        el.innerHTML = `${input("IG Pria", "addonInstagramPria", "@pria")}${input("IG Wanita", "addonInstagramWanita", "@wanita")}`;
+        el.innerHTML = `${input("IG Pria", "addonInstagramPria", "@pria")}${input("IG Wanita", "addonInstagramWanita", "@wanita")}<div class="feature-desc">Rp5.000 / IG (dihitung otomatis dari jumlah IG yang diisi)</div>`;
     } else if (cb.value === "Turut Mengundang") {
         el.innerHTML = buatFormTurutMengundang("addon");
         tambahPihakTurutMengundang("addon", "lain");
@@ -934,6 +968,33 @@ function toggleFiturTambahan(cb) {
         el.innerHTML = input("Dress Code", "addonDressCodeValue", "Contoh: Batik");
     }
     sinkronSemua();
+}
+
+function tambahAcaraAddon(btn) {
+    const c = btn?.closest(".feature-detail")?.querySelector(".acaraTambahanAddonContainer");
+    if (!c) return;
+    const n = c.querySelectorAll(".acara-box").length;
+    if (n >= 10) return alert("Maksimal 10 acara tambahan.");
+    jumlahAcara++;
+    const idx = jumlahAcara;
+    const box = document.createElement("div");
+    box.className = "acara-box";
+    box.id = "acara-" + idx;
+    box.innerHTML = `<div class="acara-header"><strong>Acara Tambahan ${n + 1}</strong><button type="button" class="btn-hapus" onclick="this.closest('.acara-box').remove();sinkronSemua()">Hapus</button></div>${input("Nama Acara", "namaAcaraTambahan" + idx)}<div class="row">${tanggal("Tanggal", "tanggalAcaraTambahan" + idx)}${input("Waktu", "waktuAcaraTambahan" + idx)}</div>${input("Lokasi", "lokasiAcaraTambahan" + idx)}${textarea("Alamat", "alamatAcaraTambahan" + idx)}${input("Google Maps", "mapsAcaraTambahan" + idx)}`;
+    c.appendChild(box);
+    pasangAutoHari();
+    sinkronSemua();
+}
+
+function hitungJumlahAcaraTambahan() {
+    return document.querySelectorAll(".acaraTambahanAddonContainer .acara-box").length;
+}
+
+function hitungJumlahIGAddon() {
+    const pria = (document.getElementById("addonInstagramPria")?.value || "").trim();
+    const wanita = (document.getElementById("addonInstagramWanita")?.value || "").trim();
+    const count = (pria ? 1 : 0) + (wanita ? 1 : 0);
+    return count > 0 ? count : 1;
 }
 
 function renderRekeningTambahan(jumlah, containerId) {
@@ -1049,16 +1110,19 @@ function ubahAgama() {
     if (!agama) { box.innerHTML = ""; return; }
     const def = agama === "Islam" ? "Akad Nikah" : (agama === "Kristen" || agama === "Katolik") ? "Pemberkatan" : "";
     box.innerHTML = `
-        <div class="form-group"><label for="jenisProsesi">Jenis Prosesi</label>
-            <select id="jenisProsesi" onchange="tampilkanProsesi()">
-                <option value="">-- Pilih --</option>
-                <option value="Akad Nikah" ${def === "Akad Nikah" ? "selected" : ""}>Akad Nikah</option>
-                <option value="Pemberkatan" ${def === "Pemberkatan" ? "selected" : ""}>Pemberkatan</option>
-                <option value="Upacara Keagamaan">Upacara Keagamaan</option>
-                <option value="Tidak Ada">Tidak Ada</option>
-            </select>
+        <div class="acara-box">
+            <strong>Acara 1</strong>
+            <div class="form-group"><label for="jenisProsesi">Pilihan Acara 1</label>
+                <select id="jenisProsesi" onchange="tampilkanProsesi()">
+                    <option value="">-- Pilih --</option>
+                    <option value="Akad Nikah" ${def === "Akad Nikah" ? "selected" : ""}>Akad Nikah</option>
+                    <option value="Pemberkatan" ${def === "Pemberkatan" ? "selected" : ""}>Pemberkatan</option>
+                    <option value="Upacara Keagamaan">Upacara Keagamaan</option>
+                    <option value="Tidak Ada">Tidak Ada</option>
+                </select>
+            </div>
+            <div id="detailProsesi"></div>
         </div>
-        <div id="detailProsesi"></div>
     `;
     tampilkanProsesi();
 }
@@ -1068,18 +1132,7 @@ function tampilkanProsesi() {
     const box = document.getElementById("detailProsesi");
     if (!box) return;
     if (!jenis || jenis === "Tidak Ada") { box.innerHTML = ""; return; }
-    box.innerHTML = `<div class="row">${tanggal("Tanggal " + jenis, "tanggalProsesi")}${input("Waktu " + jenis, "waktuProsesi", "09.00 WIB")}</div>${input("Lokasi", "lokasiProsesi")}${textarea("Alamat", "alamatProsesi")}${input("Link Google Maps", "mapsProsesi")}`;
-    pasangAutoHari();
-}
-
-function tambahAcara() {
-    if (jumlahAcara >= 10) return alert("Maksimal 10 acara tambahan.");
-    jumlahAcara++;
-    const box = document.createElement("div");
-    box.className = "acara-box";
-    box.id = "acara-" + jumlahAcara;
-    box.innerHTML = `<div class="acara-header"><strong>Acara Tambahan ${jumlahAcara}</strong><button type="button" class="btn-hapus" onclick="this.closest('.acara-box').remove();sinkronSemua()">Hapus</button></div>${input("Nama Acara", "namaAcaraTambahan" + jumlahAcara)}<div class="row">${tanggal("Tanggal", "tanggalAcaraTambahan" + jumlahAcara)}${input("Waktu", "waktuAcaraTambahan" + jumlahAcara)}</div>${input("Lokasi", "lokasiAcaraTambahan" + jumlahAcara)}${textarea("Alamat", "alamatAcaraTambahan" + jumlahAcara)}${input("Google Maps", "mapsAcaraTambahan" + jumlahAcara)}`;
-    document.getElementById("acaraTambahan").appendChild(box);
+    box.innerHTML = `<div class="row">${tanggal("Tanggal Acara 1 (" + jenis + ")", "tanggalProsesi")}${input("Waktu Acara 1", "waktuProsesi", "09.00 WIB")}</div>${input("Lokasi Acara 1", "lokasiProsesi")}${textarea("Alamat Acara 1", "alamatProsesi")}${input("Link Google Maps Acara 1", "mapsProsesi")}`;
     pasangAutoHari();
 }
 
@@ -1188,6 +1241,8 @@ function hitungRincianHarga() {
         let qty = 1;
         if (cb.value === "Galeri Foto") qty = Math.max(1, Number(document.getElementById("jumlahFotoTambahan")?.value || 1));
         if (cb.value === "Rekening Tambahan") qty = Math.max(1, hitungJumlahRekeningTambahan());
+        if (cb.value === "Acara Tambahan") qty = Math.max(1, hitungJumlahAcaraTambahan());
+        if (cb.value === "Profil Instagram" && !cb.closest("#exclusiveBox")) qty = hitungJumlahIGAddon();
         const sub = unit * qty;
         addonTotal += sub;
         rows.push({ label: `${cb.value}${qty > 1 ? ` (${qty})` : ""}`, amount: sub });
@@ -1262,7 +1317,7 @@ function susunPesanWA() {
         lines.push(`• Urutan: ${urutan}`);
         lines.push(`• Pria: ${getValue("namaPria")} (${getValue("panggilanPria")}) — Ortu: ${getValue("ortuPria")}`);
         lines.push(`• Wanita: ${getValue("namaWanita")} (${getValue("panggilanWanita")}) — Ortu: ${getValue("ortuWanita")}`);
-        if (getValue("agama") !== "-") lines.push(`• Agama/Prosesi: ${getValue("agama")} / ${getValue("jenisProsesi")}`);
+        if (getValue("agama") !== "-") lines.push(`• Agama: ${getValue("agama")}`);
 
         if (getValue("tanggalProsesi") !== "-" || getValue("lokasiProsesi") !== "-") {
             lines.push(`• Acara 1 (${getValue("jenisProsesi")}): ${formatHari("tanggalProsesi")}, ${formatTanggal("tanggalProsesi")} (${getValue("waktuProsesi")})`);
@@ -1271,7 +1326,8 @@ function susunPesanWA() {
             if (getValue("mapsProsesi") !== "-") lines.push(`  - Maps: ${getValue("mapsProsesi")}`);
         }
 
-        lines.push(`• Acara 2 (Resepsi): ${formatHari("tanggalResepsi")}, ${formatTanggal("tanggalResepsi")} (${getValue("waktuResepsi")})`);
+        const labelAcara2 = getValue("namaAcara2") !== "-" ? getValue("namaAcara2") : getValue("jenisAcara2");
+        lines.push(`• Acara 2 (${labelAcara2}): ${formatHari("tanggalResepsi")}, ${formatTanggal("tanggalResepsi")} (${getValue("waktuResepsi")})`);
         lines.push(`  - Lokasi: ${getValue("lokasiResepsi")}`);
         lines.push(`  - Alamat: ${getValue("alamatResepsi")}`);
         if (getValue("mapsResepsi") !== "-") lines.push(`  - Maps: ${getValue("mapsResepsi")}`);
@@ -1338,8 +1394,8 @@ function susunPesanWA() {
         });
     }
 
-    // Acara Tambahan
-    const acaraBoxes = Array.from(document.querySelectorAll("#acaraTambahan .acara-box"));
+    // Acara Tambahan (dari Fitur Tambahan Berbayar)
+    const acaraBoxes = Array.from(document.querySelectorAll(".acaraTambahanAddonContainer .acara-box"));
     if (acaraBoxes.length) {
         lines.push("", "🗓️ *ACARA TAMBAHAN*");
         acaraBoxes.forEach((b, i) => {
