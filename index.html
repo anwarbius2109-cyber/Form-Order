@@ -191,6 +191,25 @@ textarea { min-height: 86px; resize: vertical; }
     margin: 10px auto 16px;
     border-radius: 12px;
     border: 1px solid var(--line);
+    cursor: zoom-in;
+}
+
+.poster-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .82);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+.poster-modal.open { display: flex; }
+.poster-modal img {
+    max-width: 100%;
+    max-height: 90vh;
+    border-radius: 12px;
+    background: #fff;
 }
 
 .exclusive-box, .addon-box {
@@ -457,7 +476,7 @@ textarea { min-height: 86px; resize: vertical; }
 
 <script>
 const NOMOR_ADMIN = "6281261233730";
-const DRAFT_KEY = "msa_order_draft_v2";
+const DRAFT_KEY = "msa_order_draft_v3";
 
 let kategoriDipilih = "";
 let jumlahAcara = 0;
@@ -505,6 +524,33 @@ function getValue(id) {
 }
 function rupiah(n) {
     return "Rp" + Number(n || 0).toLocaleString("id-ID");
+}
+
+function fallbackAssetImage(img) {
+    try {
+        const list = JSON.parse(img.dataset.fallbacks || "[]");
+        const idx = Number(img.dataset.fbIdx || 0);
+        if (idx < list.length) {
+            img.dataset.fbIdx = String(idx + 1);
+            img.src = list[idx];
+            return;
+        }
+    } catch (_) {}
+    img.style.display = "none";
+}
+
+function bukaModalPoster(img) {
+    let modal = document.getElementById("posterModal");
+    if (!modal) {
+        modal = document.createElement("div");
+        modal.id = "posterModal";
+        modal.className = "poster-modal";
+        modal.innerHTML = `<img id="posterModalImg" alt="Preview Pricelist">`;
+        modal.addEventListener("click", () => modal.classList.remove("open"));
+        document.body.appendChild(modal);
+    }
+    document.getElementById("posterModalImg").src = img.currentSrc || img.src;
+    modal.classList.add("open");
 }
 
 function ambilParameterKatalog() {
@@ -580,11 +626,19 @@ function buatForm(kategori) {
             </label>
         </div>
 
-        <img class="package-poster" src="assets/prince list (1).png" alt="Pricelist MSA Invitation" onerror="this.style.display='none'">
+        <img
+            class="package-poster"
+            src="assets/pricelist-paket.png"
+            data-fallbacks='["assets/prince list (1).png","assets/pricelist.png","assets/paket.png"]'
+            alt="Pricelist Paket MSA Invitation"
+            loading="lazy"
+            onclick="bukaModalPoster(this)"
+            onerror="fallbackAssetImage(this)"
+        >
 
         <div id="exclusiveBox" class="exclusive-box">
             <div style="font-weight:800;margin-bottom:8px;">✨ Fitur Exclusive (Sudah Termasuk Paket)</div>
-            ${renderCheckboxList("exclusive")}
+            ${renderCheckboxList()}
             <div style="margin-top:12px;padding-top:12px;border-top:1px solid #fde68a;">
                 <label class="feature-check">
                     <input type="checkbox" name="fiturTambahanBerbayar" value="Rekening Tambahan" data-harga="10000" onchange="toggleFiturTambahan(this)">
@@ -592,11 +646,6 @@ function buatForm(kategori) {
                 </label>
                 <div id="exclusiveAddonRekeningTambahan" class="feature-detail"></div>
             </div>
-        </div>
-
-        <div id="paidAddonBox" class="addon-box">
-            <div style="font-weight:800;margin-bottom:8px;">✨ Fitur Tambahan Berbayar</div>
-            ${renderAddonCheckboxList()}
         </div>
 
         <div class="section-title">Data Pemesan</div>
@@ -617,13 +666,20 @@ function buatForm(kategori) {
         <div id="rekeningContainer"></div>
         <button type="button" class="btn-tambah" onclick="tambahRekening()">+ Tambah Rekening / E-Wallet</button>
 
-        <div class="section-title">Kirim Kado & Musik</div>
+        <div class="section-title">Kirim Kado</div>
         ${textarea("Alamat Pengiriman Kado", "alamatKado", "Alamat lengkap penerima kado...")}
+
+        <div class="section-title">Musik Undangan</div>
         <label class="music-option"><input type="radio" name="musik" value="Judul Lagu" onchange="pilihMusik('judul')"><span>Judul Lagu</span></label>
         <div id="musikJudul" class="music-detail">${input("Judul Lagu", "judulLagu", "Contoh: A Thousand Years")}</div>
         <label class="music-option"><input type="radio" name="musik" value="Link YouTube" onchange="pilihMusik('youtube')"><span>Link YouTube</span></label>
         <div id="musikYoutube" class="music-detail">${input("Link YouTube", "linkYoutube", "https://youtube.com/...")}</div>
         <label class="music-option"><input type="radio" name="musik" value="Tidak Menggunakan Musik" onchange="pilihMusik('none')"><span>Tidak Menggunakan Musik</span></label>
+
+        <div id="paidAddonBox" class="addon-box">
+            <div style="font-weight:800;margin-bottom:8px;">✨ Fitur Tambahan Berbayar</div>
+            ${renderAddonCheckboxList()}
+        </div>
 
         <div class="summary-box" id="ringkasanPesananMsainvitation">
             <div style="font-weight:800;margin-bottom:8px;">🧾 Ringkasan Pesanan</div>
@@ -1207,14 +1263,50 @@ function susunPesanWA() {
         lines.push(`• Pria: ${getValue("namaPria")} (${getValue("panggilanPria")}) — Ortu: ${getValue("ortuPria")}`);
         lines.push(`• Wanita: ${getValue("namaWanita")} (${getValue("panggilanWanita")}) — Ortu: ${getValue("ortuWanita")}`);
         if (getValue("agama") !== "-") lines.push(`• Agama/Prosesi: ${getValue("agama")} / ${getValue("jenisProsesi")}`);
-        if (getValue("tanggalProsesi") !== "-") lines.push(`• Prosesi: ${formatHari("tanggalProsesi")}, ${formatTanggal("tanggalProsesi")} (${getValue("waktuProsesi")}) @ ${getValue("lokasiProsesi")}`);
-        lines.push(`• Resepsi: ${formatHari("tanggalResepsi")}, ${formatTanggal("tanggalResepsi")} (${getValue("waktuResepsi")}) @ ${getValue("lokasiResepsi")}`);
-        if (getValue("mapsResepsi") !== "-") lines.push(`• Maps: ${getValue("mapsResepsi")}`);
+
+        if (getValue("tanggalProsesi") !== "-" || getValue("lokasiProsesi") !== "-") {
+            lines.push(`• Acara 1 (${getValue("jenisProsesi")}): ${formatHari("tanggalProsesi")}, ${formatTanggal("tanggalProsesi")} (${getValue("waktuProsesi")})`);
+            lines.push(`  - Lokasi: ${getValue("lokasiProsesi")}`);
+            lines.push(`  - Alamat: ${getValue("alamatProsesi")}`);
+            if (getValue("mapsProsesi") !== "-") lines.push(`  - Maps: ${getValue("mapsProsesi")}`);
+        }
+
+        lines.push(`• Acara 2 (Resepsi): ${formatHari("tanggalResepsi")}, ${formatTanggal("tanggalResepsi")} (${getValue("waktuResepsi")})`);
+        lines.push(`  - Lokasi: ${getValue("lokasiResepsi")}`);
+        lines.push(`  - Alamat: ${getValue("alamatResepsi")}`);
+        if (getValue("mapsResepsi") !== "-") lines.push(`  - Maps: ${getValue("mapsResepsi")}`);
     } else {
         lines.push(`• Tanggal: ${formatHari("tanggalAcara")}, ${formatTanggal("tanggalAcara")} (${getValue("waktuAcara")})`);
-        lines.push(`• Tempat: ${getValue("tempat")} | ${getValue("alamat")}`);
+        lines.push(`• Lokasi: ${getValue("tempat")}`);
+        lines.push(`• Alamat: ${getValue("alamat")}`);
         if (getValue("maps") !== "-") lines.push(`• Maps: ${getValue("maps")}`);
     }
+
+    const isExclusive = document.getElementById("exclusiveBox")?.style.display === "block";
+
+    // Instagram (Exclusive & Add-on)
+    const igPria = isExclusive ? getValue("instagramPria") : getValue("addonInstagramPria");
+    const igWanita = isExclusive ? getValue("instagramWanita") : getValue("addonInstagramWanita");
+    if (igPria !== "-" || igWanita !== "-") {
+        lines.push("", "📱 *INSTAGRAM*");
+        if (igPria !== "-") lines.push(`• Pria: ${igPria}`);
+        if (igWanita !== "-") lines.push(`• Wanita: ${igWanita}`);
+    }
+
+    // Fitur tambahan / detail Exclusive & Add-on
+    const galeri = isExclusive
+        ? getValue("keteranganGaleri")
+        : (getValue("jumlahFotoTambahan") !== "-" ? `${getValue("jumlahFotoTambahan")} foto` : "-");
+    const videoPrewed = isExclusive ? getValue("linkVideoPrewedding") : getValue("addonLinkVideo");
+    const liveStream = isExclusive ? getValue("linkLiveStreaming") : getValue("addonLinkLive");
+    const dressCode = isExclusive ? getValue("dressCode") : getValue("addonDressCodeValue");
+
+    const extras = [];
+    if (galeri !== "-") extras.push(`• Galeri: ${galeri}`);
+    if (videoPrewed !== "-") extras.push(`• Video Prewedding: ${videoPrewed}`);
+    if (liveStream !== "-") extras.push(`• Live Streaming: ${liveStream}`);
+    if (dressCode !== "-") extras.push(`• Dress Code: ${dressCode}`);
+    if (extras.length) lines.push("", "✨ *FITUR LAINNYA*", ...extras);
 
     const loveEx = Array.from(document.querySelectorAll("#loveStoryContainer .acara-box")).map((b, i) =>
         `  ${i + 1}. ${b.querySelector('input[id^="loveJudul"]')?.value || "-"} (${b.querySelector('input[id^="loveTanggal"]')?.value || "-"}): ${b.querySelector('textarea[id^="loveCerita"]')?.value || "-"}`
@@ -1225,10 +1317,37 @@ function susunPesanWA() {
     const stories = loveEx.length ? loveEx : loveAdd;
     if (stories.length) { lines.push("", "💕 *LOVE STORY*", ...stories); }
 
-    const turutPrefix = document.getElementById("exclusiveBox")?.style.display === "block" ? "exclusive" : "addon";
+    const turutPrefix = isExclusive ? "exclusive" : "addon";
     const turutData = ambilDataTurutMengundang(turutPrefix);
     if (turutData.laki.length || turutData.perempuan.length || turutData.lain.length) {
         lines.push("", "💌 *TURUT MENGUNDANG*", formatTurutMengundang(turutData).trimEnd());
+    }
+
+    // Rekening Tambahan (Exclusive & Add-on)
+    const rekTambahanBoxes = Array.from(document.querySelectorAll(".rekeningTambahanContainer .rekening-box"));
+    if (rekTambahanBoxes.length) {
+        lines.push("", "🏦 *REKENING TAMBAHAN*");
+        rekTambahanBoxes.forEach((b, i) => {
+            const idx = i + 1;
+            const bank = getValue("rekeningTambahanBank" + idx);
+            const no = getValue("rekeningTambahanNomor" + idx);
+            const an = getValue("rekeningTambahanNama" + idx);
+            if (bank !== "-" || no !== "-" || an !== "-") {
+                lines.push(`  ${idx}. ${bank} - ${no} (A/N ${an})`);
+            }
+        });
+    }
+
+    // Acara Tambahan
+    const acaraBoxes = Array.from(document.querySelectorAll("#acaraTambahan .acara-box"));
+    if (acaraBoxes.length) {
+        lines.push("", "🗓️ *ACARA TAMBAHAN*");
+        acaraBoxes.forEach((b, i) => {
+            const idx = b.id.replace("acara-", "");
+            lines.push(`  ${i + 1}. ${getValue("namaAcaraTambahan" + idx)} — ${formatHari("tanggalAcaraTambahan" + idx)}, ${formatTanggal("tanggalAcaraTambahan" + idx)} (${getValue("waktuAcaraTambahan" + idx)})`);
+            lines.push(`     Lokasi: ${getValue("lokasiAcaraTambahan" + idx)} | Alamat: ${getValue("alamatAcaraTambahan" + idx)}`);
+            if (getValue("mapsAcaraTambahan" + idx) !== "-") lines.push(`     Maps: ${getValue("mapsAcaraTambahan" + idx)}`);
+        });
     }
 
     const rekBoxes = Array.from(document.querySelectorAll("#rekeningContainer .rekening-box"));
@@ -1245,6 +1364,9 @@ function susunPesanWA() {
     lines.push("", "🎵 *MUSIK*: " + musik + (detailMusik ? ` (${detailMusik})` : ""));
     if (getValue("alamatKado") !== "-") lines.push("🎁 *KADO*: " + getValue("alamatKado"));
     if (getValue("catatan") !== "-") lines.push("📝 *CATATAN*: " + getValue("catatan"));
+
+    const buktiCount = document.getElementById("buktiPembayaran")?.files?.length || 0;
+    if (buktiCount > 0) lines.push("🧾 *BUKTI*: File dipilih (kirim foto di chat WA)");
 
     const metode = getValue("metodePembayaran");
     const bankOrEw = metode === "Bank" ? getValue("bankPembayaran") : metode === "E-Wallet" ? getValue("ewalletPembayaran") : metode;
@@ -1300,7 +1422,10 @@ function simpanDraft() {
         if (el.id) fields[el.id] = el.value;
     });
     const paket = document.querySelector('input[name="paketUndangan"]:checked')?.value || "";
-    localStorage.setItem(DRAFT_KEY, JSON.stringify({ kategori: kategoriDipilih, paket, fields }));
+    const isEx = document.getElementById("exclusiveBox")?.style.display === "block";
+    const checkedEx = Array.from(document.querySelectorAll('#exclusiveBox input[type=checkbox]:checked')).map(cb => cb.value);
+    const checkedAddon = Array.from(document.querySelectorAll('#paidAddonBox input[name="fiturTambahanBerbayar"]:checked')).map(cb => cb.value);
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({ kategori: kategoriDipilih, paket, fields, isEx, checkedEx, checkedAddon }));
     const badge = document.getElementById("draftStatus");
     if (badge) badge.textContent = "Draft tersimpan";
 }
@@ -1318,6 +1443,21 @@ function muatDraft() {
         if (d.paket) {
             const r = document.querySelector(`input[name="paketUndangan"][value="${d.paket}"]`);
             if (r) { r.checked = true; ubahPaket(); }
+        }
+        if (d.isEx && Array.isArray(d.checkedEx)) {
+            d.checkedEx.forEach(val => {
+                const cb = document.querySelector(`#exclusiveBox input[type=checkbox][value="${val}"]`);
+                if (cb && !cb.checked) {
+                    cb.checked = true;
+                    if (cb.name === "fiturTambahanBerbayar") toggleFiturTambahan(cb);
+                    else toggleFiturExclusive(cb);
+                }
+            });
+        } else if (Array.isArray(d.checkedAddon)) {
+            d.checkedAddon.forEach(val => {
+                const cb = document.querySelector(`#paidAddonBox input[name="fiturTambahanBerbayar"][value="${val}"]`);
+                if (cb && !cb.checked) { cb.checked = true; toggleFiturTambahan(cb); }
+            });
         }
         Object.entries(d.fields || {}).forEach(([id, val]) => {
             const el = document.getElementById(id);
