@@ -1539,5 +1539,46 @@ document.addEventListener("DOMContentLoaded", () => {
     sinkronSemua();
 });
 </script>
+    <section id="msa-invoice-box" class="msa-invoice-box" style="display:none;">
+  <div class="msa-inv-header">
+    <div>
+      <div class="msa-inv-brand">MSA INVITATION</div>
+      <div class="msa-inv-sub">IG: @msa_invitation • msainvitation-co-id.vercel.app</div>
+    </div>
+    <div class="msa-inv-meta">
+      <div class="msa-inv-title">INVOICE</div>
+      <div id="inv-number" class="msa-inv-no"></div>
+      <span class="msa-inv-badge">Konfirmasi Pembayaran</span>
+    </div>
+  </div>
+
+  <div class="msa-inv-grid">
+    <div><strong>Tanggal:</strong> <span id="inv-date"></span></div>
+    <div><strong>Nama Pengirim:</strong> <span id="inv-sender"></span></div>
+    <div><strong>Total Transfer:</strong> <span id="inv-total" class="msa-inv-total"></span></div>
+    <div><strong>File Bukti:</strong> <span id="inv-filename"></span></div>
+  </div>
+
+  <div class="msa-inv-notes-wrap">
+    <strong>Catatan / Permintaan Khusus:</strong>
+    <div id="inv-notes" class="msa-inv-notes">-</div>
+  </div>
+
+  <div id="inv-preview-wrap" class="msa-inv-preview-wrap" style="display:none;">
+    <strong>Preview Bukti Transfer:</strong>
+    <div class="msa-inv-preview-box">
+      <img id="inv-preview-img" alt="Bukti Transfer" class="msa-inv-preview-img">
+    </div>
+  </div>
+
+  <div class="msa-inv-warning">
+    Invoice ini terbit otomatis berdasarkan konfirmasi pembayaran Anda. Jika ada ketidaksesuaian mutasi, admin akan menghubungi Anda sebelum proses dilanjutkan.
+  </div>
+
+  <div class="msa-inv-actions">
+    <button type="button" id="inv-print-btn" class="msa-inv-btn-outline">Cetak / Simpan PDF</button>
+    <a id="inv-wa-link" target="_blank" rel="noopener" class="msa-inv-btn-wa">Kirim Ringkasan ke WhatsApp</a>
+  </div>
+</section>
 </body>
 </html>
