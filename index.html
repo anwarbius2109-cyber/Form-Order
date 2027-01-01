@@ -1540,13 +1540,8 @@ document.addEventListener("DOMContentLoaded", () => {
 });
     </script>
 <!-- =====================================================================
-     MSA INVITATION — READY-TO-USE INVOICE ADD-ON v2 (HTML + CSS + JS)
-     Perbaikan:
-     1. Hapus duplikasi — hanya 1 invoice yang bisa tampil & tercetak.
-     2. Perbaiki @media print agar cetak / Simpan PDF pas 1 halaman saja (tidak jadi 9 halaman).
-     3. Tambah tombol "Simpan PDF / Cetak" (window.print() dengan Save as PDF) & tombol "Unduh Gambar (PNG)" opsional.
+     MSA INVITATION — INVOICE ADD-ON (TANPA TOMBOL WA)
      ===================================================================== -->
-
 <section id="msa-invoice-box" class="msa-invoice-box" style="display:none;">
   <div class="msa-inv-header">
     <div>
@@ -1580,12 +1575,11 @@ document.addEventListener("DOMContentLoaded", () => {
   </div>
 
   <div class="msa-inv-warning">
-    Invoice ini terbit otomatis berdasarkan konfirmasi pembayaran Anda. Jika ada ketidaksesuaian mutasi, admin akan menghubungi Anda sebelum proses dilanjutkan.
+    Invoice ini terbit otomatis berdasarkan konfirmasi pembayaran Anda. Simpan PDF ini lalu lampirkan bersama data order ke WhatsApp admin.
   </div>
 
   <div class="msa-inv-actions">
     <button type="button" id="inv-print-btn" class="msa-inv-btn-outline">Simpan PDF / Cetak</button>
-    <a id="inv-wa-link" target="_blank" rel="noopener" class="msa-inv-btn-wa">Kirim Ringkasan ke WhatsApp</a>
   </div>
 </section>
 
@@ -1610,24 +1604,10 @@ document.addEventListener("DOMContentLoaded", () => {
     border-bottom: 2px solid #1f4e5f;
     padding-bottom: 12px;
   }
-  .msa-inv-brand {
-    font-size: 18px;
-    font-weight: 700;
-    color: #1f4e5f;
-  }
-  .msa-inv-sub,
-  .msa-inv-no {
-    font-size: 12px;
-    color: #57606a;
-  }
-  .msa-inv-meta {
-    text-align: right;
-  }
-  .msa-inv-title {
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 1px;
-  }
+  .msa-inv-brand { font-size: 18px; font-weight: 700; color: #1f4e5f; }
+  .msa-inv-sub, .msa-inv-no { font-size: 12px; color: #57606a; }
+  .msa-inv-meta { text-align: right; }
+  .msa-inv-title { font-size: 16px; font-weight: 700; letter-spacing: 1px; }
   .msa-inv-badge {
     display: inline-block;
     margin-top: 4px;
@@ -1645,15 +1625,8 @@ document.addEventListener("DOMContentLoaded", () => {
     margin-top: 14px;
     font-size: 13px;
   }
-  .msa-inv-total {
-    font-weight: 700;
-    color: #1f4e5f;
-  }
-  .msa-inv-notes-wrap,
-  .msa-inv-preview-wrap {
-    margin-top: 12px;
-    font-size: 13px;
-  }
+  .msa-inv-total { font-weight: 700; color: #1f4e5f; }
+  .msa-inv-notes-wrap, .msa-inv-preview-wrap { margin-top: 12px; font-size: 13px; }
   .msa-inv-notes {
     margin-top: 4px;
     padding: 10px;
@@ -1661,12 +1634,10 @@ document.addEventListener("DOMContentLoaded", () => {
     border-radius: 8px;
     white-space: pre-line;
   }
-  .msa-inv-preview-box {
-    margin-top: 6px;
-  }
+  .msa-inv-preview-box { margin-top: 6px; }
   .msa-inv-preview-img {
-    max-width: 240px;
-    max-height: 220px;
+    max-width: 220px;
+    max-height: 180px;
     border-radius: 8px;
     border: 1px solid #d0d7de;
     object-fit: contain;
@@ -1680,12 +1651,7 @@ document.addEventListener("DOMContentLoaded", () => {
     font-size: 12px;
     color: #6b4e00;
   }
-  .msa-inv-actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 16px;
-  }
+  .msa-inv-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
   .msa-inv-btn-outline {
     padding: 10px 14px;
     border-radius: 8px;
@@ -1695,59 +1661,31 @@ document.addEventListener("DOMContentLoaded", () => {
     font-weight: 600;
     cursor: pointer;
   }
-  .msa-inv-btn-wa {
-    padding: 10px 16px;
-    border-radius: 8px;
-    background: #16a34a;
-    color: #ffffff;
-    font-weight: 600;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-  }
-
-  /* Perbaikan cetak agar hanya 1 halaman bersih (bukan 9 halaman) */
   @media print {
-    @page {
-      size: A4 portrait;
-      margin: 12mm;
-    }
-    html, body {
-      height: auto !important;
-      overflow: visible !important;
-      background: #ffffff !important;
-      margin: 0 !important;
-      padding: 0 !important;
-    }
-    body > *:not(#msa-invoice-box) {
-      display: none !important;
-    }
+    @page { size: A4 portrait; margin: 10mm; }
+    html, body { height: auto !important; overflow: hidden !important; }
+    body * { visibility: hidden !important; }
+    #msa-invoice-box, #msa-invoice-box * { visibility: visible !important; }
     #msa-invoice-box {
       display: block !important;
-      position: static !important;
-      width: 100% !important;
+      position: fixed !important;
+      left: 0; top: 0; right: 0;
+      width: auto !important;
       max-width: 100% !important;
       margin: 0 !important;
-      padding: 18px !important;
-      border: 1px solid #d0d7de !important;
+      padding: 16px !important;
       box-shadow: none !important;
-      page-break-inside: avoid !important;
-      break-inside: avoid !important;
+      border: 1px solid #d0d7de !important;
     }
-    #inv-print-btn,
-    #inv-wa-link,
-    .msa-inv-actions {
-      display: none !important;
-    }
+    .msa-inv-actions { display: none !important; }
   }
 </style>
 
 <script>
 (function () {
-  // Cegah script jalan ganda
-  if (window.__msaInvoiceInitialized) return;
-  window.__msaInvoiceInitialized = true;
-    
+  if (window.__msaInvoiceCleanBound) return;
+  window.__msaInvoiceCleanBound = true;
+
   function cariElemen() {
     const senderInput =
       document.getElementById("namaPengirim") ||
@@ -1763,15 +1701,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const allCheckboxes = Array.from(document.querySelectorAll('input[type="checkbox"]'));
     const checkbox =
       allCheckboxes.find((cb) => {
-        const text = (
-          cb.closest("label")?.innerText ||
-          cb.parentElement?.innerText ||
-          ""
-        ).toLowerCase();
+        const text = (cb.closest("label")?.innerText || cb.parentElement?.innerText || "").toLowerCase();
         return text.includes("sudah melakukan pembayaran");
-      }) ||
-      allCheckboxes[allCheckboxes.length - 1] ||
-      null;
+      }) || allCheckboxes[allCheckboxes.length - 1] || null;
 
     const notesInput = document.querySelector("textarea");
     const submitBtn = Array.from(document.querySelectorAll("button")).find((b) =>
@@ -1782,118 +1714,103 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function ambilTotalTransfer() {
-    const text = document.body.innerText || "";
-    const match =
-      text.match(/Total Transfer[^\n]*\n?\s*(Rp[\d.,]+)/i) ||
-      text.match(/Termasuk kode unik[^\n]*\n?\s*(Rp[\d.,]+)/i);
-    if (match && match[1]) return match[1].trim();
-    const fallback = Array.from(document.querySelectorAll("button, div, span, strong"))
-      .map((el) => (el.textContent || "").trim())
-      .find((t) => /^Rp\s?\d[\d.,]*$/.test(t));
-    return fallback || "Rp0";
+    try {
+      const text = document.body.innerText || "";
+      const match =
+        text.match(/Total Transfer[^\n]*\n?\s*(Rp[\d.,]+)/i) ||
+        text.match(/Termasuk kode unik[^\n]*\n?\s*(Rp[\d.,]+)/i);
+      if (match && match[1]) return match[1].trim();
+      const fallback = Array.from(document.querySelectorAll("button, div, span, strong"))
+        .map((el) => (el.textContent || "").trim())
+        .find((t) => /^Rp\s?\d[\d.,]*$/.test(t));
+      return fallback || "Rp0";
+    } catch (_) {
+      return "Rp0";
+    }
   }
 
   function pasangListener() {
-    const { senderInput, fileInput, allFileInputs, checkbox, notesInput, submitBtn } = cariElemen();
-    const box = document.getElementById("msa-invoice-box");
-    if (!box || !submitBtn || submitBtn.dataset.msaInvBound) return;
+    try {
+      const { senderInput, fileInput, allFileInputs, checkbox, notesInput, submitBtn } = cariElemen();
+      const box = document.getElementById("msa-invoice-box");
+      if (!box || !submitBtn || submitBtn.dataset.msaInvCleanBound) return;
 
-    // Pastikan box berada langsung di bawah body agar CSS @media print bekerja sempurna (1 halaman)
-    if (box.parentElement !== document.body) {
-      document.body.appendChild(box);
-    }
+      submitBtn.dataset.msaInvCleanBound = "1";
+      submitBtn.addEventListener("click", function () {
+        try {
+          const previewText = document.body.innerText || "";
+          const senderRaw = senderInput ? String(senderInput.value || "").trim() : "";
+          const previewSender = previewText.match(/Pengirim:\s*([^\n]+)/i)?.[1]?.trim() || "";
+          const finalSender = senderRaw || previewSender;
 
-    submitBtn.dataset.msaInvBound = "1";
-    submitBtn.addEventListener("click", function () {
-      const previewText = document.body.innerText || "";
-      const senderRaw = senderInput ? senderInput.value.trim() : "";
-      const previewSender = previewText.match(/Pengirim:\s*([^\n]+)/i)?.[1]?.trim() || "";
-      const finalSender = senderRaw || previewSender;
+          const file = (allFileInputs || []).map((inp) => inp.files && inp.files[0]).find(Boolean) || null;
+          const hasPreviewProof = /bukti[^\n]*file dipilih/i.test(previewText);
+          const hasPreviewPaid = /status:\s*sudah bayar/i.test(previewText);
+          const isPaid = Boolean(checkbox && checkbox.checked) || hasPreviewPaid;
+          const notes = notesInput && String(notesInput.value || "").trim() ? String(notesInput.value).trim() : "-";
 
-      const file =
-        (allFileInputs || []).map((inp) => inp.files && inp.files[0]).find(Boolean) || null;
-      const hasPreviewProof = /bukti[^\n]*file dipilih/i.test(previewText);
+          if (!finalSender) {
+            alert("Silakan isi Nama Pengirim terlebih dahulu.");
+            if (senderInput && senderInput.focus) senderInput.focus();
+            return;
+          }
+          if (!file && !hasPreviewProof) {
+            alert("Silakan upload bukti pembayaran terlebih dahulu.");
+            if (fileInput && fileInput.focus) fileInput.focus();
+            return;
+          }
+          if (!isPaid) {
+            alert("Silakan centang 'Saya sudah melakukan pembayaran'.");
+            if (checkbox && checkbox.focus) checkbox.focus();
+            return;
+          }
 
-      const hasPreviewPaid = /status:\s*sudah bayar/i.test(previewText);
-      const isPaid = Boolean(checkbox && checkbox.checked) || hasPreviewPaid;
-      const notes = notesInput && notesInput.value.trim() ? notesInput.value.trim() : "-";
+          const now = new Date();
+          const ymd = now.toISOString().slice(0, 10).replace(/-/g, "");
+          const rand = String(Math.floor(100 + Math.random() * 900));
+          const invNo = "INV/MSA/" + ymd + "/" + rand;
+          const totalText = ambilTotalTransfer();
+          const tglText = now.toLocaleDateString("id-ID", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+          });
+          const fileName = file ? file.name : "File dipilih (cek di preview/WA)";
 
-      if (!finalSender) {
-        alert("Silakan isi Nama Pengirim terlebih dahulu.");
-        if (senderInput) senderInput.focus();
-        return;
-      }
-      if (!file && !hasPreviewProof) {
-        alert("Silakan upload bukti pembayaran terlebih dahulu.");
-        if (fileInput) fileInput.focus();
-        return;
-      }
-      if (!isPaid) {
-        alert("Silakan centang 'Saya sudah melakukan pembayaran'.");
-        if (checkbox) checkbox.focus();
-        return;
-      }
+          document.getElementById("inv-number").textContent = invNo;
+          document.getElementById("inv-date").textContent = tglText;
+          document.getElementById("inv-sender").textContent = finalSender;
+          document.getElementById("inv-total").textContent = totalText;
+          document.getElementById("inv-filename").textContent = fileName;
+          document.getElementById("inv-notes").textContent = notes;
 
-      const now = new Date();
-      const ymd = now.toISOString().slice(0, 10).replace(/-/g, "");
-      const rand = String(Math.floor(100 + Math.random() * 900));
-      const invNo = "INV/MSA/" + ymd + "/" + rand;
-      const totalText = ambilTotalTransfer();
-      const tglText = now.toLocaleDateString("id-ID", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
+          const previewWrap = document.getElementById("inv-preview-wrap");
+          const previewImg = document.getElementById("inv-preview-img");
+          if (file && file.type && file.type.startsWith("image/")) {
+            previewImg.src = URL.createObjectURL(file);
+            previewWrap.style.display = "block";
+          } else {
+            previewWrap.style.display = "none";
+          }
+
+          box.style.display = "block";
+          box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } catch (_) {}
       });
-      const fileName = file ? file.name : "File dipilih (cek di preview/WA)";
 
-      document.getElementById("inv-number").textContent = invNo;
-      document.getElementById("inv-date").textContent = tglText;
-      document.getElementById("inv-sender").textContent = finalSender;
-      document.getElementById("inv-total").textContent = totalText;
-      document.getElementById("inv-filename").textContent = fileName;
-      document.getElementById("inv-notes").textContent = notes;
-
-      const previewWrap = document.getElementById("inv-preview-wrap");
-      const previewImg = document.getElementById("inv-preview-img");
-      if (file && file.type && file.type.startsWith("image/")) {
-        previewImg.src = URL.createObjectURL(file);
-        previewWrap.style.display = "block";
-      } else {
-        previewWrap.style.display = "none";
+      const printBtn = document.getElementById("inv-print-btn");
+      if (printBtn && !printBtn.dataset.bound) {
+        printBtn.dataset.bound = "1";
+        printBtn.addEventListener("click", function () {
+          window.print();
+        });
       }
-
-      const waText = [
-        "Halo Admin *MSA Invitation*, saya sudah konfirmasi order:",
-        "• No. Invoice: " + invNo,
-        "• Tanggal: " + tglText,
-        "• Nama Pengirim: " + finalSender,
-        "• Total Transfer: " + totalText,
-        "• Catatan: " + notes,
-        "(Bukti transfer: " + fileName + " — saya lampirkan di chat ini)",
-      ].join("\n");
-
-      document.getElementById("inv-wa-link").href =
-        "https://wa.me/" + WA_ADMIN + "?text=" + encodeURIComponent(waText);
-
-      try {
-        box.style.display = "block";
-        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      } catch (err) {
-        box.style.display = "block";
-      }
-    });
-
-    const printBtn = document.getElementById("inv-print-btn");
-    if (printBtn && !printBtn.dataset.bound) {
-      printBtn.dataset.bound = "1";
-      printBtn.addEventListener("click", function () {
-        window.print();
-      });
-    }
+    } catch (_) {}
   }
 
   document.addEventListener("DOMContentLoaded", pasangListener);
   window.addEventListener("load", pasangListener);
+  setTimeout(pasangListener, 800);
 })();
 </script>
 </body>
