@@ -1596,6 +1596,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function cariElemen() {
     const senderInput =
+      document.getElementById("namaPengirim") ||
+      document.getElementById("pengirim") ||
+      document.querySelector('input[name*="pengirim" i]') ||
+      document.querySelector('input[id*="pengirim" i]') ||
       document.querySelector('input[placeholder*="pemilik rekening" i]') ||
       document.querySelector('input[placeholder*="pengirim" i]');
     const fileInput = document.querySelector('input[type="file"]');
