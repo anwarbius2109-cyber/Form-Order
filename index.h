@@ -1,337 +1,321 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Form Order Undangan Website</title>
-
+<title>Form Order Undangan Website — MSA Invitation</title>
 <style>
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+:root {
+    --bg: #f4f5f7;
+    --card: #ffffff;
+    --ink: #18181b;
+    --muted: #64646e;
+    --line: #e4e4e7;
+    --accent: #18181b;
+    --gold: #b45309;
+    --gold-bg: #fffbeb;
+    --wa: #16a34a;
+    --wa-hover: #15803d;
+    --err: #dc2626;
+    --radius: 16px;
 }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f6f7f9;
-    color: #333;
-    padding: 30px 15px;
+    font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    padding: 24px 14px 96px;
+    line-height: 1.5;
 }
 
-.container {
-    width: 100%;
-    max-width: 850px;
-    margin: auto;
-}
-
-/* HEADER */
+.container { max-width: 820px; margin: 0 auto; }
 
 .header {
     text-align: center;
-    margin-bottom: 30px;
-}
-
-.header h1 {
-    font-size: 30px;
-    margin-bottom: 8px;
-    color: #222;
-}
-
-.header p {
-    color: #777;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-/* CARD */
-
-.card {
-    background: #fff;
-    border-radius: 18px;
-    padding: 25px;
-    margin-bottom: 20px;
-    box-shadow: 0 5px 25px rgba(0,0,0,.06);
-}
-
-.card-title {
-    font-size: 19px;
-    font-weight: bold;
-    margin-bottom: 20px;
-}
-
-/* KATEGORI */
-
-.kategori {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-}
-
-.kategori-item {
-    border: 1px solid #ddd;
-    border-radius: 12px;
-    padding: 15px 10px;
-    text-align: center;
-    cursor: pointer;
-    background: #fff;
-    transition: .2s;
-    font-size: 14px;
-}
-
-.kategori-item:hover {
-    border-color: #222;
-    transform: translateY(-2px);
-}
-
-.kategori-item.active {
-    background: #222;
-    color: #fff;
-    border-color: #222;
-}
-
-.kategori-icon {
-    display: block;
-    font-size: 25px;
-    margin-bottom: 7px;
-}
-
-/* KATEGORI TERPILIH */
-
-.selected-category {
-    background: #f5f5f5;
-    padding: 13px 15px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    font-size: 14px;
-}
-
-/* FORM */
-
-.form-group {
-    margin-bottom: 17px;
-}
-
-label {
-    display: block;
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 7px;
-}
-
-input,
-select,
-textarea {
-    width: 100%;
-    padding: 13px 14px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    outline: none;
-    font-size: 14px;
-    font-family: inherit;
-    background: #fff;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-    border-color: #222;
-}
-
-textarea {
-    min-height: 90px;
-    resize: vertical;
-}
-
-.row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-}
-
-/* SECTION TITLE */
-
-.section-title {
-    font-size: 15px;
-    font-weight: bold;
-    margin: 28px 0 15px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid #eee;
-}
-
-/* INFO */
-
-.info {
-    background: #f5f5f5;
-    padding: 13px 15px;
-    border-radius: 10px;
-    font-size: 13px;
-    color: #666;
-    line-height: 1.6;
     margin-bottom: 18px;
 }
+.header h1 { font-size: 26px; letter-spacing: -0.02em; margin-bottom: 6px; }
+.header p { color: var(--muted); font-size: 14px; }
 
-/* EMPTY */
-
-.empty-form {
+.stepper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+}
+.step {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
     text-align: center;
-    padding: 35px 10px;
-    color: #999;
-    font-size: 14px;
+}
+.step.done { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 24px rgba(0,0,0,.04);
 }
 
-/* ACARA TAMBAHAN */
-
-.acara-box,
-.rekening-box {
-    border: 1px solid #e5e5e5;
-    background: #fafafa;
-    border-radius: 12px;
-    padding: 18px;
-    margin-bottom: 15px;
-}
-
-.acara-header {
+.card-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 15px;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.card-title { font-size: 18px; font-weight: 800; }
+
+.btn-ghost {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--muted);
+    padding: 7px 11px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.btn-ghost:hover { color: var(--ink); border-color: var(--ink); }
+
+.kategori {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+.kategori-item {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px 8px;
+    text-align: center;
+    cursor: pointer;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .18s;
+}
+.kategori-item:hover { border-color: var(--ink); transform: translateY(-1px); }
+.kategori-item.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.kategori-icon { display: block; font-size: 22px; margin-bottom: 5px; }
+
+.status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 14px;
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+.draft-badge { color: var(--wa); font-weight: 700; font-size: 12px; }
+
+.section-title {
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--muted);
+    margin: 24px 0 12px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--line);
 }
 
-.acara-header strong {
-    font-size: 14px;
+.info {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 14px;
 }
+
+.form-group { margin-bottom: 14px; }
+label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fff;
+    transition: .15s;
+}
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px rgba(24,24,27,.08);
+}
+.input-error { border-color: var(--err) !important; background: #fef2f2 !important; }
+textarea { min-height: 86px; resize: vertical; }
+
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.package-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.package-option {
+    border: 1.5px solid var(--line);
+    border-radius: 13px;
+    padding: 14px;
+    cursor: pointer;
+    background: #fff;
+    transition: .15s;
+}
+.package-option input { width: auto; margin-right: 6px; }
+.package-option.exclusive { background: var(--gold-bg); border-color: #f59e0b; }
+.package-option.selected { border-color: var(--ink); box-shadow: 0 4px 14px rgba(0,0,0,.07); }
+.package-price { display: block; font-size: 16px; font-weight: 800; margin-top: 4px; }
+
+.package-poster {
+    display: block;
+    width: 100%;
+    max-width: 680px;
+    margin: 10px auto 16px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    cursor: zoom-in;
+}
+
+.poster-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .82);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+.poster-modal.open { display: flex; }
+.poster-modal img {
+    max-width: 100%;
+    max-height: 90vh;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.exclusive-box, .addon-box {
+    display: none;
+    margin: 14px 0 18px;
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: #fafafa;
+}
+.exclusive-box { border-color: #f59e0b; background: #fffdf7; }
+
+.feature-check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 11px 12px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: #fff;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-weight: 500;
+}
+.feature-check input { width: 17px; height: 17px; flex-shrink: 0; margin-top: 2px; }
+
+.feature-detail {
+    display: none;
+    padding: 12px;
+    margin: -2px 0 12px;
+    border: 1px dashed #cbd5e1;
+    border-top: 0;
+    border-radius: 0 0 11px 11px;
+    background: #fff;
+}
+.feature-desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+
+.acara-box, .rekening-box {
+    border: 1px solid var(--line);
+    background: #fafafa;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+.acara-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 
 .btn-hapus {
-    border: none;
-    background: #ffe5e5;
-    color: #d00000;
-    padding: 7px 10px;
-    border-radius: 7px;
-    cursor: pointer;
+    border: 0;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 6px 10px;
+    border-radius: 8px;
     font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
 }
-
 .btn-tambah {
     width: 100%;
-    border: 1px dashed #aaa;
+    border: 1.5px dashed #94a3b8;
     background: #fff;
-    padding: 12px;
-    border-radius: 10px;
+    padding: 11px;
+    border-radius: 11px;
+    font-weight: 700;
     cursor: pointer;
-    font-weight: 600;
-    transition: .2s;
 }
-
-.btn-tambah:hover {
-    background: #f5f5f5;
-}
-
-/* MUSIK */
+.btn-tambah:hover { background: #f8fafc; border-color: var(--ink); }
 
 .music-option {
     display: flex;
     gap: 10px;
     align-items: center;
-    border: 1px solid #ddd;
-    padding: 13px;
-    border-radius: 10px;
-    margin-bottom: 10px;
+    border: 1px solid var(--line);
+    padding: 12px;
+    border-radius: 11px;
+    margin-bottom: 8px;
     cursor: pointer;
 }
-
-.music-option input {
-    width: auto;
-}
-
-.music-detail {
-    display: none;
-    margin-top: 10px;
-}
-
-
-/* =====================================================
-   PEMBAYARAN
-===================================================== */
+.music-option input { width: auto; }
+.music-detail { display: none; margin-bottom: 10px; }
 
 .payment-box {
     background: #fafafa;
-    border: 1px solid #e5e5e5;
-    border-radius: 12px;
-    padding: 18px;
-    margin-bottom: 15px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
 }
-
-.payment-detail {
-    display: none;
-    margin-top: 15px;
-}
-
+.payment-detail { display: none; margin-top: 12px; }
 .payment-info {
     background: #fff;
-    border: 1px solid #e5e5e5;
+    border: 1px solid var(--line);
     border-radius: 12px;
-    padding: 16px;
-    margin-top: 12px;
+    padding: 15px;
 }
+.payment-number { font-size: 19px; font-weight: 800; margin: 4px 0; }
+.payment-buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 
-.payment-name {
-    font-weight: bold;
-    font-size: 16px;
-    margin-bottom: 8px;
-}
-
-.payment-number {
-    font-size: 20px;
-    font-weight: bold;
-    letter-spacing: .5px;
-    margin-bottom: 5px;
-    word-break: break-word;
-}
-
-.payment-owner {
-    color: #777;
-    font-size: 13px;
-    margin-bottom: 13px;
-}
-
-.payment-buttons {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.btn-copy-payment,
-.btn-open-payment {
-    border: none;
+.btn-copy, .btn-open, .btn-secondary {
+    border: 0;
     padding: 10px 14px;
-    border-radius: 9px;
-    cursor: pointer;
-    font-weight: 600;
+    border-radius: 10px;
+    font-weight: 700;
     font-size: 13px;
+    cursor: pointer;
 }
-
-.btn-copy-payment {
-    background: #222;
-    color: #fff;
-}
-
-.btn-copy-payment:hover {
-    background: #000;
-}
-
-.btn-open-payment {
-    background: #eee;
-    color: #333;
-}
-
-.btn-open-payment:hover {
-    background: #ddd;
-}
-
+.btn-copy { background: var(--ink); color: #fff; }
+.btn-open, .btn-secondary { background: #e4e4e7; color: var(--ink); }
 .payment-shopee {
     display: block;
     text-align: center;
@@ -340,613 +324,234 @@ textarea {
     padding: 12px;
     border-radius: 10px;
     text-decoration: none;
-    font-weight: bold;
-    margin-top: 12px;
-}
-
-.payment-shopee:hover {
-    opacity: .9;
-}
-
-.upload-preview {
-    display: none;
-    width: 100%;
-    max-height: 250px;
-    object-fit: contain;
-    margin-top: 10px;
-    border-radius: 10px;
-    border: 1px solid #ddd;
-    background: #fff;
-}
-
-.payment-check {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 15px;
-    font-weight: 600;
-    font-size: 13px;
-}
-
-.payment-check input {
-    width: 18px;
-    height: 18px;
-    flex-shrink: 0;
-}
-
-
-
-/* =====================================================
-   PAKET & FITUR EXCLUSIVE
-===================================================== */
-.package-note {
-    background: #fff8e8;
-    border: 1px solid #f0d99a;
-    color: #6b5a2a;
-    padding: 14px 15px;
-    border-radius: 12px;
-    font-size: 13px;
-    line-height: 1.65;
-    margin-bottom: 15px;
-}
-
-
-
-.package-option.selected-msainvitation {
-    border-width: 2px;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 14px rgba(0,0,0,.08);
-    position: relative;
-}
-
-.package-option.selected-msainvitation::after {
-    content: "✓ Paket Dipilih";
-    display: block;
+    font-weight: 700;
     margin-top: 8px;
-    font-size: 11px;
-    font-weight: 700;
 }
+.upload-preview { display: none; width: 100%; max-height: 230px; object-fit: contain; margin-top: 8px; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
+.payment-check { display: flex; gap: 8px; align-items: center; margin-top: 12px; font-size: 13px; font-weight: 700; }
+.payment-check input { width: 18px; height: 18px; }
 
-
-.addon-intro-msainvitation {
-    margin: 0 0 10px;
-    padding: 12px 14px;
-    border-radius: 12px;
+.summary-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 15px;
     background: #fafafa;
-    border: 1px solid #eee;
+    margin: 14px 0;
 }
+.summary-row { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; font-size: 14px; }
+.summary-total { display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--line); font-size: 17px; font-weight: 800; }
 
-.order-summary-msainvitation {
-    margin: 18px 0;
-    padding: 16px;
-    border: 1px solid #e5e7eb;
-    border-radius: 14px;
-    background: #fff;
-}
-
-.summary-total-msainvitation {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid #eee;
-    font-weight: 700;
-}
-
-.summary-total-msainvitation strong {
-    font-size: 18px;
-}
-
-.package-grid-msainvitation {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    align-items: stretch;
-    margin-bottom: 14px;
-}
-
-.package-grid-msainvitation .package-option {
-    margin-bottom: 0;
-    height: 100%;
-    box-sizing: border-box;
-}
-
-.package-poster-msainvitation {
-    display: block;
-    width: 100%;
-    max-width: 720px;
-    height: auto;
-    margin: 12px auto 18px;
-    border-radius: 14px;
-}
-
-@media (max-width: 700px) {
-    .package-grid-msainvitation {
-        grid-template-columns: 1fr;
-    }
-}
-
-.package-option {
-    border: 1px solid #ddd;
+.preview-box {
+    background: #0f172a;
+    color: #e2e8f0;
     border-radius: 12px;
     padding: 14px;
-    margin-bottom: 10px;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.package-option:hover {
-    border-color: #222;
-    background: #fafafa;
-}
-
-.package-option input {
-    width: auto;
-    margin-right: 8px;
-}
-
-.package-option.exclusive {
-    border-color: #d6b65d;
-    background: #fffaf0;
-}
-
-.package-option strong {
-    font-size: 14px;
-}
-
-.exclusive-box {
-    display: none;
-    margin-top: 15px;
-    padding: 18px;
-    border: 1px solid #ead9a8;
-    background: #fffdf7;
-    border-radius: 14px;
-}
-
-.exclusive-title {
-    font-weight: bold;
-    margin-bottom: 7px;
-}
-
-.feature-check {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 12px;
-    border: 1px solid #e5e5e5;
-    border-radius: 10px;
-    margin-bottom: 8px;
-    cursor: pointer;
-    background: #fff;
-    font-weight: normal;
-}
-
-.feature-check input {
-    width: 18px;
-    height: 18px;
-    flex-shrink: 0;
-    margin-top: 1px;
-}
-
-.feature-detail {
-    display: none;
-    margin: -2px 0 12px;
-    padding: 14px;
-    border: 1px dashed #ccc;
-    border-top: none;
-    border-radius: 0 0 10px 10px;
-    background: #fafafa;
-}
-
-.feature-description {
-    color: #777;
-    font-size: 12px;
-    line-height: 1.5;
+    font-size: 12.5px;
+    white-space: pre-wrap;
+    max-height: 280px;
+    overflow: auto;
     margin-bottom: 12px;
 }
 
-/* WHATSAPP */
-
+.action-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; }
 .btn-wa {
     width: 100%;
-    border: none;
-    padding: 16px;
+    border: 0;
+    padding: 15px;
     border-radius: 12px;
-    background: #25D366;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
+    background: var(--wa);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
     cursor: pointer;
-    transition: .2s;
+}
+.btn-wa:hover { background: var(--wa-hover); }
+
+.sticky-bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    background: rgba(255,255,255,.95);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--line);
+    padding: 10px 16px;
+    z-index: 50;
+}
+.sticky-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+.sticky-total strong { font-size: 17px; display: block; }
+.sticky-total span { font-size: 12px; color: var(--muted); }
+.sticky-cta {
+    border: 0;
+    background: var(--wa);
+    color: #fff;
+    padding: 11px 18px;
+    border-radius: 11px;
+    font-weight: 800;
+    cursor: pointer;
 }
 
-.btn-wa:hover {
-    background: #1ebe5d;
-    transform: translateY(-1px);
+.empty-form { text-align: center; padding: 28px 10px; color: var(--muted); }
+
+@media (max-width: 720px) {
+    .kategori { grid-template-columns: repeat(2, 1fr); }
+    .package-grid { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 1fr; gap: 0; }
+    .action-grid { grid-template-columns: 1fr; }
 }
-
-
-/* FOOTER */
-
-.footer {
-    text-align: center;
-    font-size: 12px;
-    color: #999;
-    padding-bottom: 20px;
-}
-
-
-/* MOBILE */
-
-@media(max-width:650px) {
-
-    body {
-        padding: 20px 10px;
-    }
-
-    .card {
-        padding: 18px;
-    }
-
-    .header h1 {
-        font-size: 25px;
-    }
-
-    .kategori {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .row {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .payment-buttons {
-        flex-direction: column;
-    }
-
-    .btn-copy-payment,
-    .btn-open-payment {
-        width: 100%;
-    }
-
-}
-
 </style>
-
 </head>
-
 <body>
-
-
 <div class="container">
+    <div class="header">
+        <h1>Form Order Undangan Website</h1>
+        <p>Pilih kategori, lengkapi data, cek preview pesan, lalu kirim langsung ke WhatsApp admin.</p>
+    </div>
 
+    <div class="stepper">
+        <div class="step done" id="step1">1. Kategori</div>
+        <div class="step" id="step2">2. Data & Paket</div>
+        <div class="step" id="step3">3. Bayar & Kirim</div>
+    </div>
 
-<!-- HEADER -->
+    <div class="card">
+        <div class="card-head">
+            <div class="card-title">1. Pilih Kategori Acara</div>
+            <button type="button" class="btn-ghost" onclick="resetDraft()">Reset Draft</button>
+        </div>
+        <div class="kategori">
+            <div class="kategori-item" onclick="pilihKategori('Pernikahan', this)"><span class="kategori-icon">💍</span>Pernikahan</div>
+            <div class="kategori-item" onclick="pilihKategori('Lamaran', this)"><span class="kategori-icon">💐</span>Lamaran</div>
+            <div class="kategori-item" onclick="pilihKategori('Tunangan', this)"><span class="kategori-icon">💎</span>Tunangan</div>
+            <div class="kategori-item" onclick="pilihKategori('Khitanan', this)"><span class="kategori-icon">✨</span>Khitanan</div>
+            <div class="kategori-item" onclick="pilihKategori('Aqiqah', this)"><span class="kategori-icon">👶</span>Aqiqah</div>
+            <div class="kategori-item" onclick="pilihKategori('Ulang Tahun', this)"><span class="kategori-icon">🎂</span>Ulang Tahun</div>
+            <div class="kategori-item" onclick="pilihKategori('Party & Dinner', this)"><span class="kategori-icon">🥂</span>Party & Dinner</div>
+            <div class="kategori-item" onclick="pilihKategori('Grand Opening', this)"><span class="kategori-icon">🎉</span>Grand Opening</div>
+            <div class="kategori-item" onclick="pilihKategori('Purnabakti', this)"><span class="kategori-icon">🏆</span>Purnabakti</div>
+            <div class="kategori-item" onclick="pilihKategori('Lainnya', this)"><span class="kategori-icon">📋</span>Lainnya</div>
+        </div>
+    </div>
 
-<div class="header">
+    <div class="card" id="cardForm">
+        <div class="card-head">
+            <div class="card-title">2. Isi Data & Paket</div>
+        </div>
+        <div class="status-bar">
+            <div>Kategori: <strong id="kategoriTerpilih">Belum dipilih</strong></div>
+            <div class="draft-badge" id="draftStatus">Draft otomatis aktif</div>
+        </div>
+        <div id="formDinamis">
+            <div class="empty-form">Pilih kategori acara di atas untuk membuka form.</div>
+        </div>
+    </div>
 
-    <h1>Form Order Undangan Website</h1>
-
-    <p>
-        Silakan pilih kategori acara dan lengkapi data pesanan
-        dengan benar sebelum dikirim.
-    </p>
-
+    <div class="card" id="cardKirim">
+        <div class="card-head">
+            <div class="card-title">3. Preview & Kirim Pesanan</div>
+            <button type="button" class="btn-ghost" onclick="updatePreviewWA()">Segarkan Preview</button>
+        </div>
+        <div class="preview-box" id="previewWA">Pilih kategori dan isi data untuk melihat preview pesan WhatsApp.</div>
+        <div class="action-grid">
+            <button type="button" class="btn-secondary" id="btnSalinWA" onclick="salinPesanWA()">📋 Salin Teks WA</button>
+            <button type="button" class="btn-wa" onclick="kirimWhatsApp()">💬 Kirim via WhatsApp</button>
+        </div>
+    </div>
 </div>
 
-
-<!-- ================================
-     KATEGORI
-================================ -->
-
-<div class="card">
-
-    <div class="card-title">
-        1. Pilih Kategori Acara
+<div class="sticky-bar">
+    <div class="sticky-inner">
+        <div class="sticky-total">
+            <span id="stickySub">Pilih paket & metode bayar</span>
+            <strong id="stickyTotal">Rp0</strong>
+        </div>
+        <button type="button" class="sticky-cta" onclick="document.getElementById('cardKirim').scrollIntoView({behavior:'smooth'})">Cek & Kirim</button>
     </div>
-
-    <div class="kategori">
-
-        <div
-            class="kategori-item"
-            onclick="pilihKategori('Pernikahan', this)"
-        >
-            <span class="kategori-icon">💍</span>
-            Pernikahan
-        </div>
-
-        <div
-            class="kategori-item"
-            onclick="pilihKategori('Lamaran', this)"
-        >
-            <span class="kategori-icon">💐</span>
-            Lamaran
-        </div>
-
-        <div
-            class="kategori-item"
-            onclick="pilihKategori('Tunangan', this)"
-        >
-            <span class="kategori-icon">💎</span>
-            Tunangan
-        </div>
-
-        <div
-            class="kategori-item"
-            onclick="pilihKategori('Khitanan', this)"
-        >
-            <span class="kategori-icon">✨</span>
-            Khitanan
-        </div>
-
-        <div
-            class="kategori-item"
-            onclick="pilihKategori('Aqiqah', this)"
-        >
-            <span class="kategori-icon">👶</span>
-            Aqiqah
-        </div>
-
-        <div
-            class="kategori-item"
-            onclick="pilihKategori('Ulang Tahun', this)"
-        >
-            <span class="kategori-icon">🎂</span>
-            Ulang Tahun
-        </div>
-
-        <div
-            class="kategori-item"
-            onclick="pilihKategori('Party & Dinner', this)"
-        >
-            <span class="kategori-icon">🥂</span>
-            Party & Dinner
-        </div>
-
-        <div
-            class="kategori-item"
-            onclick="pilihKategori('Grand Opening', this)"
-        >
-            <span class="kategori-icon">🎉</span>
-            Grand Opening
-        </div>
-
-        <div
-            class="kategori-item"
-            onclick="pilihKategori('Purnabakti', this)"
-        >
-            <span class="kategori-icon">🏆</span>
-            Purnabakti
-        </div>
-
-        <div
-            class="kategori-item"
-            onclick="pilihKategori('Lainnya', this)"
-        >
-            <span class="kategori-icon">📋</span>
-            Lainnya
-        </div>
-
-    </div>
-
 </div>
-
-
-<!-- ================================
-     FORM
-================================ -->
-
-<div class="card">
-
-    <div class="card-title">
-        2. Isi Data Pesanan
-    </div>
-
-    <div class="selected-category">
-
-        Kategori :
-        <strong id="kategoriTerpilih">
-            Belum dipilih
-        </strong>
-
-    </div>
-
-    <div id="formDinamis">
-
-        <div class="empty-form">
-            Silakan pilih kategori acara terlebih dahulu.
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- ================================
-     WHATSAPP
-================================ -->
-
-<div class="card">
-
-    <div class="card-title">
-        3. Kirim Pesanan
-    </div>
-
-    <div class="info">
-
-        Pastikan semua data yang diisi sudah benar.
-        Setelah tombol ditekan, data akan otomatis
-        dibuka di WhatsApp admin.
-
-    </div>
-
-    <button
-        class="btn-wa"
-        onclick="kirimWhatsApp()"
-    >
-        💬 Kirim Pesanan via WhatsApp
-    </button>
-
-</div>
-
-
-<div class="footer">
-    © 2026 MSA Invitation
-</div>
-
-
-</div>
-
-
 
 <script>
-function tampilkanHari(inputId, outputId) {
-    const input = document.getElementById(inputId);
-    const output = document.getElementById(outputId);
-    if (!input || !output) return;
-
-    if (!input.value) {
-        output.textContent = "";
-        output.style.display = "none";
-        return;
-    }
-
-    const date = new Date(input.value + "T00:00:00");
-    output.textContent = "Hari: " + date.toLocaleDateString("id-ID", {
-        weekday: "long"
-    });
-    output.style.display = "block";
-}
-
-function pasangAutoHari() {
-    document.querySelectorAll('input[type="date"]').forEach(input => {
-        if (input.dataset.hariTerpasang) return;
-
-        const output = document.createElement("div");
-        output.className = "auto-hari";
-        output.style.cssText =
-            "margin-top:6px;padding:8px 10px;" +
-            "background:#f8f9fa;border:1px solid #e5e7eb;" +
-            "border-radius:8px;font-size:13px;color:#555;" +
-            "display:none;";
-        input.insertAdjacentElement("afterend", output);
-
-        const update = () => {
-            if (!input.value) {
-                output.textContent = "";
-                output.style.display = "none";
-                return;
-            }
-            const date = new Date(input.value + "T00:00:00");
-            output.textContent = "Hari: " + date.toLocaleDateString("id-ID", {
-                weekday: "long"
-            });
-            output.style.display = "block";
-        };
-
-        input.addEventListener("change", update);
-        input.addEventListener("input", update);
-        input.dataset.hariTerpasang = "true";
-        update();
-    });
-}
-
-
-
-/* =====================================================
-   NOMOR WHATSAPP ADMIN
-   GANTI NOMOR DI BAWAH
-===================================================== */
-
 const NOMOR_ADMIN = "6281261233730";
-
+const DRAFT_KEY = "msa_order_draft_v4";
 
 let kategoriDipilih = "";
-
 let jumlahAcara = 0;
-
 let jumlahRekening = 0;
-
-
-/* =====================================================
-   FUNGSI INPUT
-===================================================== */
-
-function input(label, id, placeholder = "") {
-
-    return `
-
-        <div class="form-group">
-
-            <label>
-                ${label}
-            </label>
-
-            <input
-                type="text"
-                id="${id}"
-                placeholder="${placeholder}"
-            >
-
-        </div>
-
-    `;
-
-}
-
-
-function textarea(label, id, placeholder = "") {
-
-    return `
-
-        <div class="form-group">
-
-            <label>
-                ${label}
-            </label>
-
-            <textarea
-                id="${id}"
-                placeholder="${placeholder}"
-            ></textarea>
-
-        </div>
-
-    `;
-
-}
-
-
-function tanggal(label, id) {
-
-    return `
-
-        <div class="form-group">
-
-            <label>
-                ${label}
-            </label>
-
-            <input
-                type="date"
-                id="${id}"
-            >
-
-        </div>
-
-    `;
-
-}
-
-
-/* =====================================================
-   TEMA DARI KATALOG
-===================================================== */
-
+let jumlahLoveStory = 0;
+let jumlahTurutMengundang = 0;
+let addonLoveStoryCounter = 0;
+let kodeUnikPembayaran = null;
 let temaDariKatalog = "";
 let kategoriDariKatalog = "";
+
+const HARGA_PAKET = {
+    "Basic": 55000,
+    "Premium": 80000,
+    "Exclusive / Full Fitur": 130000,
+    "Full Fitur": 130000
+};
+
+const DATA_PEMBAYARAN = {
+    "Seabank": { jenis: "Bank", nomor: "901532794044", atasNama: "Arifin Septiyandi Anwar" },
+    "BSI": { jenis: "Bank", nomor: "7145424881", atasNama: "Arifin Septiyandi Anwar" },
+    "BCA": { jenis: "Bank", nomor: "1951871589", atasNama: "Arifin Septiyandi Anwar" },
+    "BANK ACEH": { jenis: "Bank", nomor: "03702200089571", atasNama: "Arifin Septiyandi Anwar" },
+    "BRI": { jenis: "Bank", nomor: "723301015616505", atasNama: "Arifin Septiyandi Anwar" },
+    "DANA": { jenis: "E-Wallet", nomor: "081261233730", atasNama: "Arifin Septiyandi Anwar", app: "dana://" },
+    "OVO": { jenis: "E-Wallet", nomor: "081261233730", atasNama: "Arifin Septiyandi Anwar", app: "ovo://" },
+    "GoPay": { jenis: "E-Wallet", nomor: "081261233730", atasNama: "Arifin Septiyandi Anwar" },
+    "LinkAja": { jenis: "E-Wallet", nomor: "081261233730", atasNama: "Arifin Septiyandi Anwar" },
+    "ShopeePay": { jenis: "E-Wallet", nomor: "081261233730", atasNama: "Arifin Septiyandi Anwar" }
+};
+
+function input(label, id, placeholder = "") {
+    return `<div class="form-group"><label for="${id}">${label}</label><input type="text" id="${id}" placeholder="${placeholder}"></div>`;
+}
+function textarea(label, id, placeholder = "") {
+    return `<div class="form-group"><label for="${id}">${label}</label><textarea id="${id}" placeholder="${placeholder}"></textarea></div>`;
+}
+function tanggal(label, id) {
+    return `<div class="form-group"><label for="${id}">${label}</label><input type="date" id="${id}"></div>`;
+}
+function getValue(id) {
+    const el = document.getElementById(id);
+    if (!el) return "-";
+    return (el.value || "").trim() || "-";
+}
+function rupiah(n) {
+    return "Rp" + Number(n || 0).toLocaleString("id-ID");
+}
+
+function fallbackAssetImage(img) {
+    try {
+        const list = JSON.parse(img.dataset.fallbacks || "[]");
+        const idx = Number(img.dataset.fbIdx || 0);
+        if (idx < list.length) {
+            img.dataset.fbIdx = String(idx + 1);
+            img.src = list[idx];
+            return;
+        }
+    } catch (_) {}
+    img.style.display = "none";
+}
+
+function bukaModalPoster(img) {
+    let modal = document.getElementById("posterModal");
+    if (!modal) {
+        modal = document.createElement("div");
+        modal.id = "posterModal";
+        modal.className = "poster-modal";
+        modal.innerHTML = `<img id="posterModalImg" alt="Preview Pricelist">`;
+        modal.addEventListener("click", () => modal.classList.remove("open"));
+        document.body.appendChild(modal);
+    }
+    document.getElementById("posterModalImg").src = img.currentSrc || img.src;
+    modal.classList.add("open");
+}
 
 function ambilParameterKatalog() {
     const params = new URLSearchParams(window.location.search);
@@ -955,11 +560,11 @@ function ambilParameterKatalog() {
 }
 
 function isiTemaDariKatalog() {
-    const inputTema = document.getElementById("tema");
-    if (!inputTema || !temaDariKatalog) return;
-    inputTema.value = temaDariKatalog;
-    inputTema.readOnly = true;
-    inputTema.style.background = "#f3f4f6";
+    const el = document.getElementById("tema");
+    if (!el || !temaDariKatalog) return;
+    el.value = temaDariKatalog;
+    el.readOnly = true;
+    el.style.background = "#f1f5f9";
     const info = document.getElementById("temaOtomatisInfo");
     if (info) info.style.display = "block";
 }
@@ -969,5079 +574,1329 @@ function pilihKategoriDariURL() {
     const item = Array.from(document.querySelectorAll(".kategori-item"))
         .find(el => el.textContent.trim().replace(/\s+/g, " ").includes(kategoriDariKatalog));
     if (!item) return false;
-    pilihKategori(kategoriDariKatalog, item);
+    pilihKategori(kategoriDariKatalog, item, false);
     return true;
 }
 
-/* =====================================================
-   PILIH KATEGORI
-===================================================== */
-
-function pilihKategori(kategori, element) {
-
+function pilihKategori(kategori, element, scrollToForm = true) {
     kategoriDipilih = kategori;
+    document.querySelectorAll(".kategori-item").forEach(i => i.classList.remove("active"));
+    if (element) element.classList.add("active");
+    document.getElementById("kategoriTerpilih").textContent = kategori;
+    document.getElementById("step2").classList.add("done");
 
-    document
-        .querySelectorAll(".kategori-item")
-        .forEach(item => {
-
-            item.classList.remove("active");
-
-        });
-
-
-    element.classList.add("active");
-
-
-    document
-        .getElementById("kategoriTerpilih")
-        .textContent = kategori;
-
-
-    jumlahAcara = 0;
-
-    jumlahRekening = 0;
-    jumlahLoveStory = 0;
-    jumlahTurutMengundang = 0;
-
-
+    jumlahAcara = jumlahRekening = jumlahLoveStory = jumlahTurutMengundang = addonLoveStoryCounter = 0;
     buatForm(kategori);
     isiTemaDariKatalog();
+    pasangAutoHari();
+    sinkronSemua();
+    simpanDraft();
 
+    if (scrollToForm) {
+        document.getElementById("cardForm").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 }
-
-
-/* =====================================================
-   BUAT FORM
-===================================================== */
 
 function buatForm(kategori) {
-
-    let html = "";
-
-
-    /* DATA PEMESAN */
-
-    html += `
-
-        <div id="temaDariKatalogBox" style="margin-bottom:18px;padding:14px 16px;border:1px solid #e5e7eb;border-radius:14px;background:#fafafa;">
-            <div style="font-weight:700;margin-bottom:7px;">🎨 Tema Undangan</div>
-            <div style="font-size:13px;color:#666;margin-bottom:8px;">Tema yang dipilih dari katalog akan otomatis masuk ke sini.</div>
-            <input type="text" id="tema" placeholder="Contoh: Art Blue Java / link tema" style="width:100%;box-sizing:border-box;">
-            <div id="temaOtomatisInfo" style="display:none;margin-top:7px;font-size:12px;color:#16803c;">✓ Tema dipilih otomatis dari katalog</div>
+    let html = `
+        <div class="info">
+            <strong>Tema Undangan:</strong> Otomatis terisi jika dibuka dari katalog.
+            <div style="margin-top:8px;">
+                <input type="text" id="tema" placeholder="Contoh: Art Blue Java / link tema">
+                <div id="temaOtomatisInfo" style="display:none;margin-top:6px;font-size:12px;color:#15803d;font-weight:700;">✓ Tema diambil dari katalog</div>
+            </div>
         </div>
 
-        <div class="section-title">
-            Paket Undangan
+        <div class="section-title">Paket Undangan</div>
+        <div class="package-grid">
+            <label class="package-option">
+                <input type="radio" name="paketUndangan" value="Basic" onchange="ubahPaket()">
+                <strong>Basic</strong><small> • Tanpa Foto</small>
+                <span class="package-price">Rp55.000</span>
+            </label>
+            <label class="package-option">
+                <input type="radio" name="paketUndangan" value="Premium" onchange="ubahPaket()">
+                <strong>Premium</strong><small> • Pakai Foto</small>
+                <span class="package-price">Rp80.000</span>
+            </label>
+            <label class="package-option exclusive">
+                <input type="radio" name="paketUndangan" value="Exclusive / Full Fitur" onchange="ubahPaket()">
+                <strong>✨ Exclusive</strong><small> • All-in</small>
+                <span class="package-price">Rp130.000</span>
+            </label>
         </div>
 
-        <div class="package-note">
-            <strong>💡 Pilih Paket Undangan</strong><br>
-            Silakan pilih paket yang sesuai dengan kebutuhan Anda.
-            Fitur tambahan berbayar dapat dipilih untuk <strong>Paket Basic dan Premium</strong>.
-        </div>
-
-        <div class="package-grid-msainvitation">
-<label class="package-option">
-            <input
-                type="radio"
-                name="paketUndangan"
-                value="Basic"
-                onchange="ubahPaket()"
-            >
-            <strong>Basic — Rp55.000</strong><br><small>Tanpa Foto</small>
-        </label>
-
-        <label class="package-option">
-            <input
-                type="radio"
-                name="paketUndangan"
-                value="Premium"
-                onchange="ubahPaket()"
-            >
-            <strong>Premium — Rp80.000</strong><br><small>Pakai Foto</small>
-        </label>
-
-        <label class="package-option exclusive">
-            <input
-                type="radio"
-                name="paketUndangan"
-                value="Exclusive / Full Fitur"
-                onchange="ubahPaket()"
-            >
-            <strong>✨ Exclusive / Full Fitur — Rp130.000<br><small>Semua fitur premium sudah tersedia dalam satu paket</small></strong>
-        </label>
-</div>
-
-
-        
-<img class="package-poster-msainvitation" src="assets/prince list (1).png" alt="Package Poster MSA Invitation"><div id="packageSelectedPrice" style="
-            margin:12px 0 16px;
-            padding:12px 14px;
-            border-radius:12px;
-            background:#fafafa;
-            border:1px solid #e5e7eb;
-            font-size:14px;
-            font-weight:700;
-            display:none;
-        ">
-            Harga Paket: Rp0
-        </div>
+        <img
+    class="package-poster"
+    src="assets/Harga Paket.jpeg"
+    data-fallbacks='["assets/prince list (1).png"]'
+    alt="Pricelist Paket MSA Invitation"
+    loading="lazy"
+    onclick="bukaModalPoster(this)"
+    onerror="fallbackAssetImage(this)"
+>
 
         <div id="exclusiveBox" class="exclusive-box">
-            <div class="exclusive-title">✨ Fitur Exclusive</div>
-            <div class="feature-description">
-                Pilih fitur tambahan yang ingin digunakan. Fitur di bawah ini hanya dapat dipilih setelah mengambil Paket Exclusive / Full Fitur.
-            </div>
-
-            <label class="feature-check">
-                <input type="checkbox" value="Love Story" onchange="toggleFiturExclusive(this)">
-                <span>💕 <strong>Love Story / Kisah Cinta</strong><br><small>Tambahkan perjalanan kisah cinta dalam bentuk timeline.</small></span>
-            </label>
-            <div id="detailLoveStory" class="feature-detail"></div>
-
-            <label class="feature-check">
-                <input type="checkbox" value="Profil Instagram" onchange="toggleFiturExclusive(this)">
-                <span>📱 <strong>Profil Instagram Mempelai</strong><br><small>Tambahkan akun Instagram mempelai.</small></span>
-            </label>
-            <div id="detailInstagram" class="feature-detail"></div>
-
-            <label class="feature-check">
-                <input type="checkbox" value="Turut Mengundang" onchange="toggleFiturExclusive(this)">
-                <span>💌 <strong>Turut Mengundang</strong><br><small>Tambahkan nama keluarga, kerabat, atau pihak yang turut mengundang.</small></span>
-            </label>
-            <div id="detailTurutMengundang" class="feature-detail"></div>
-
-            <label class="feature-check">
-                <input type="checkbox" value="Galeri Foto Tambahan" onchange="toggleFiturExclusive(this)">
-                <span>📸 <strong>Galeri Foto Tambahan</strong><br><small>Tambahkan catatan jumlah atau kebutuhan foto tambahan.</small></span>
-            </label>
-            <div id="detailGaleri" class="feature-detail"></div>
-
-            <label class="feature-check">
-                <input type="checkbox" value="Video Prewedding" onchange="toggleFiturExclusive(this)">
-                <span>🎥 <strong>Video Prewedding</strong><br><small>Tambahkan link video yang akan digunakan.</small></span>
-            </label>
-            <div id="detailVideo" class="feature-detail"></div>
-
-            <label class="feature-check">
-                <input type="checkbox" value="Live Streaming" onchange="toggleFiturExclusive(this)">
-                <span>📺 <strong>Live Streaming</strong><br><small>Tambahkan link live streaming jika tersedia.</small></span>
-            </label>
-            <div id="detailLive" class="feature-detail"></div>
-
-            <label class="feature-check">
-                <input type="checkbox" value="Dress Code" onchange="toggleFiturExclusive(this)">
-                <span>👗 <strong>Dress Code</strong><br><small>Tambahkan informasi dress code acara.</small></span>
-            </label>
-            <div id="detailDressCode" class="feature-detail"></div>
-
-            <div style="margin-top:16px;padding-top:14px;border-top:1px solid #ead9a8;">
-                <div style="font-weight:700;margin-bottom:7px;">🏦 Rekening Tambahan (Berbayar)</div>
-                <div class="feature-description">Tambahan rekening di luar rekening yang termasuk paket. Rp10.000 / rekening.</div>
+            <div style="font-weight:800;margin-bottom:8px;">✨ Fitur Exclusive (Sudah Termasuk Paket)</div>
+            ${renderCheckboxList()}
+            <div style="margin-top:12px;padding-top:12px;border-top:1px solid #fde68a;">
                 <label class="feature-check">
                     <input type="checkbox" name="fiturTambahanBerbayar" value="Rekening Tambahan" data-harga="10000" onchange="toggleFiturTambahan(this)">
-                    <span>Tambah Rekening / E-Wallet — <strong>Rp10.000 / rekening</strong><br><small>Tambahan rekening di luar rekening yang termasuk paket. Rp10.000 / rekening.</small></span>
+                    <span>🏦 <strong>Rekening Tambahan</strong> — Rp10.000 / rekening</span>
                 </label>
                 <div id="exclusiveAddonRekeningTambahan" class="feature-detail"></div>
+                <label class="feature-check">
+                    <input type="checkbox" name="fiturTambahanBerbayar" value="Acara Tambahan" data-harga="10000" onchange="toggleFiturTambahan(this)">
+                    <span>🗓️ <strong>Acara Tambahan</strong> — Rp10.000 / acara</span>
+                </label>
+                <div id="exclusiveAddonAcaraTambahan" class="feature-detail"></div>
             </div>
         </div>
 
-        
-
-        
-
-        <div class="section-title">
-            Data Pemesanan
+        <div class="section-title">Data Pemesan</div>
+        <div class="row">
+            ${input("Nama Pemesan *", "namaPemesan", "Nama lengkap pemesan")}
+            ${input("Nomor WhatsApp *", "noWa", "Contoh: 08123456789")}
         </div>
-
-        ${input(
-            "Nama Pemesan *",
-            "namaPemesan",
-            "Nama lengkap pemesan"
-        )}
-
-        ${input(
-            "Nomor WhatsApp *",
-            "noWa",
-            "Contoh: 08123456789"
-        )}
-
     `;
 
-
-    /* =================================================
-       PERNIKAHAN
-    ================================================= */
-
-    if (kategori === "Pernikahan") {
-
-        html += `
-
-           <div class="section-title">
-    Data Mempelai
-</div>
-
-<div class="info">
-    Pilih urutan nama mempelai yang ingin ditampilkan pada undangan.
-</div>
-
-
-<div class="form-group">
-
-    <label>
-        Penulisan Nama Mempelai *
-    </label>
-
-    <label
-        style="
-            display:flex;
-            align-items:center;
-            gap:10px;
-            border:1px solid #ddd;
-            padding:13px;
-            border-radius:10px;
-            margin-bottom:10px;
-            cursor:pointer;
-            font-weight:normal;
-        "
-    >
-
-        <input
-            type="radio"
-            name="urutanMempelai"
-            value="Mempelai Pria → Mempelai Wanita"
-            style="width:auto;"
-        >
-
-        <span>
-            Mempelai Pria → Mempelai Wanita
-        </span>
-
-    </label>
-
-
-    <label
-        style="
-            display:flex;
-            align-items:center;
-            gap:10px;
-            border:1px solid #ddd;
-            padding:13px;
-            border-radius:10px;
-            margin-bottom:10px;
-            cursor:pointer;
-            font-weight:normal;
-        "
-    >
-
-        <input
-            type="radio"
-            name="urutanMempelai"
-            value="Mempelai Wanita → Mempelai Pria"
-            style="width:auto;"
-        >
-
-        <span>
-            Mempelai Wanita → Mempelai Pria
-        </span>
-
-    </label>
-
-</div>
-
-
-<!-- DATA MEMPELAI -->
-
-<div class="row">
-
-    <div class="form-group">
-
-        <label>
-            Mempelai Pria
-        </label>
-
-        <div style="
-            border:1px solid #ddd;
-            border-radius:12px;
-            padding:15px;
-            background:#fafafa;
-        ">
-
-            <div style="
-                font-size:13px;
-                color:#777;
-                margin-bottom:8px;
-            ">
-                Nama Panggilan:
-            </div>
-
-            <input
-                type="text"
-                id="panggilanPria"
-                placeholder="Tulis nama panggilan"
-                style="margin-bottom:10px;"
-            >
-
-
-            <div style="
-                font-size:13px;
-                color:#777;
-                margin-bottom:8px;
-            ">
-                Nama Lengkap:
-            </div>
-
-            <input
-                type="text"
-                id="namaPria"
-                placeholder="Tulis nama lengkap"
-                style="margin-bottom:10px;"
-            >
-
-
-            <div style="
-                font-size:13px;
-                color:#777;
-                margin-bottom:8px;
-            ">
-                Putra ke () dari () Bersaudara:
-            </div>
-
-            <div class="row" style="gap:8px;">
-
-                <input
-                    type="text"
-                    id="anakKePria"
-                    placeholder="Contoh: 2"
-                >
-
-                <input
-                    type="text"
-                    id="jumlahSaudaraPria"
-                    placeholder="Contoh: 4"
-                >
-
-            </div>
-
-
-            <div style="
-                font-size:13px;
-                color:#777;
-                margin:12px 0 8px;
-            ">
-                Bpk () & Ibu ():
-            </div>
-
-            <textarea
-                id="ortuPria"
-                placeholder="Nama Bpk. & Ibu"
-                style="min-height:70px;"
-            ></textarea>
-
-        </div>
-
-    </div>
-
-
-    <div class="form-group">
-
-        <label>
-            Mempelai Wanita
-        </label>
-
-        <div style="
-            border:1px solid #ddd;
-            border-radius:12px;
-            padding:15px;
-            background:#fafafa;
-        ">
-
-            <div style="
-                font-size:13px;
-                color:#777;
-                margin-bottom:8px;
-            ">
-                Nama Panggilan:
-            </div>
-
-            <input
-                type="text"
-                id="panggilanWanita"
-                placeholder="Tulis nama panggilan"
-                style="margin-bottom:10px;"
-            >
-
-
-            <div style="
-                font-size:13px;
-                color:#777;
-                margin-bottom:8px;
-            ">
-                Nama Lengkap:
-            </div>
-
-            <input
-                type="text"
-                id="namaWanita"
-                placeholder="Tulis nama lengkap"
-                style="margin-bottom:10px;"
-            >
-
-
-            <div style="
-                font-size:13px;
-                color:#777;
-                margin-bottom:8px;
-            ">
-                Putri ke () dari () Bersaudara:
-            </div>
-
-            <div class="row" style="gap:8px;">
-
-                <input
-                    type="text"
-                    id="anakKeWanita"
-                    placeholder="Contoh: 1"
-                >
-
-                <input
-                    type="text"
-                    id="jumlahSaudaraWanita"
-                    placeholder="Contoh: 3"
-                >
-
-            </div>
-
-
-            <div style="
-                font-size:13px;
-                color:#777;
-                margin:12px 0 8px;
-            ">
-                Bpk () & Ibu ():
-            </div>
-
-            <textarea
-                id="ortuWanita"
-                placeholder="Nama Bpk. & Ibu"
-                style="min-height:70px;"
-            ></textarea>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-<div style="
-    background:#f8f9fa;
-    border:1px solid #e5e7eb;
-    border-radius:10px;
-    padding:12px;
-    margin:5px 0 18px;
-    font-size:13px;
-    color:#555;
-">
-    Contoh pengisian: Putra ke-2 dari 4 bersaudara.
-    Nama orang tua dapat ditulis Bpk. Ahmad & Ibu. Siti.
-</div>
-
-
-<div class="section-title">
-    Data Agama & Prosesi
-</div>
-
-
-            <div class="form-group">
-
-                <label>
-                    Agama
-                </label>
-
-                <select
-                    id="agama"
-                    onchange="ubahAgama()"
-                >
-
-                    <option value="">
-                        -- Pilih Agama --
-                    </option>
-
-                    <option value="Islam">
-                        Islam
-                    </option>
-
-                    <option value="Kristen">
-                        Kristen
-                    </option>
-
-                    <option value="Katolik">
-                        Katolik
-                    </option>
-
-                    <option value="Hindu">
-                        Hindu
-                    </option>
-
-                    <option value="Buddha">
-                        Buddha
-                    </option>
-
-                    <option value="Konghucu">
-                        Konghucu
-                    </option>
-
-                    <option value="Lainnya">
-                        Lainnya
-                    </option>
-
-                </select>
-
-            </div>
-
-
-            <div
-                id="boxProsesi"
-            ></div>
-
-
-            <div class="section-title">
-                Data Acara 2
-            </div>
-
-            <div class="form-group">
-                <label>
-                    Jenis Acara
-                </label>
-                <select id="jenisAcara2">
-                    <option value="Resepsi">Resepsi</option>
-                    <option value="Akad Nikah">Akad Nikah</option>
-                    <option value="Ngunduh Mantu">Ngunduh Mantu</option>
-                    <option value="Lamaran">Lamaran</option>
-                    <option value="Tunangan">Tunangan</option>
-                    <option value="Pemberkatan">Pemberkatan</option>
-                    <option value="Pengajian">Pengajian</option>
-                    <option value="Siraman">Siraman</option>
-                    <option value="Syukuran">Syukuran</option>
-                    <option value="Khitanan">Khitanan</option>
-                    <option value="Aqiqah">Aqiqah</option>
-                    <option value="Ulang Tahun">Ulang Tahun</option>
-                    <option value="Lainnya">Lainnya</option>
-                </select>
-            </div>
-
-            <div class="row">
-                ${tanggal(
-                    "Tanggal Acara 2",
-                    "tanggalResepsi"
-                )}
-
-                ${input(
-                    "Waktu Acara 2",
-                    "waktuResepsi",
-                    "Contoh: 11.00 - 14.00 WIB"
-                )}
-            </div>
-
-            ${input(
-                "Lokasi Acara 2",
-                "lokasiResepsi",
-                "Nama tempat"
-            )}
-
-            ${textarea(
-                "Alamat Acara 2",
-                "alamatResepsi",
-                "Alamat lengkap"
-            )}
-
-            ${input(
-                "Link Google Maps Acara 2",
-                "mapsResepsi",
-                "https://maps.google.com/..."
-            )}`;
-
-    }
-
-
-
-    /* =================================================
-       LAMARAN
-    ================================================= */
-
-    else if (kategori === "Lamaran") {
-
-        html += `
-
-            <div class="section-title">
-                Data Pasangan
-            </div>
-
-            <div class="row">
-
-                ${input(
-                    "Nama Pria",
-                    "namaPria"
-                )}
-
-                ${input(
-                    "Nama Wanita",
-                    "namaWanita"
-                )}
-
-            </div>
-
-            ${textarea(
-                "Nama Orang Tua / Keluarga",
-                "keluarga"
-            )}
-
-            <div class="section-title">
-                Detail Acara
-            </div>
-
-            <div class="row">
-
-                ${tanggal(
-                    "Tanggal Acara",
-                    "tanggalAcara"
-                )}
-
-                ${input(
-                    "Waktu Acara",
-                    "waktuAcara"
-                )}
-
-            </div>
-
-            ${input(
-                "Nama Tempat",
-                "tempat"
-            )}
-
-            ${textarea(
-                "Alamat Acara",
-                "alamat"
-            )}
-
-            ${input(
-                "Link Google Maps",
-                "maps"
-            )}
-
-        `;
-
-    }
-
-
-    /* =================================================
-       TUNANGAN
-    ================================================= */
-
-    else if (kategori === "Tunangan") {
-
-        html += `
-
-            <div class="section-title">
-                Data Pasangan
-            </div>
-
-            <div class="row">
-
-                ${input(
-                    "Nama Pria",
-                    "namaPria"
-                )}
-
-                ${input(
-                    "Nama Wanita",
-                    "namaWanita"
-                )}
-
-            </div>
-
-            ${textarea(
-                "Nama Orang Tua / Keluarga",
-                "keluarga"
-            )}
-
-            <div class="section-title">
-                Detail Acara
-            </div>
-
-            <div class="row">
-
-                ${tanggal(
-                    "Tanggal Acara",
-                    "tanggalAcara"
-                )}
-
-                ${input(
-                    "Waktu Acara",
-                    "waktuAcara"
-                )}
-
-            </div>
-
-            ${input(
-                "Nama Tempat",
-                "tempat"
-            )}
-
-            ${textarea(
-                "Alamat Acara",
-                "alamat"
-            )}
-
-            ${input(
-                "Link Google Maps",
-                "maps"
-            )}
-
-        `;
-
-    }
-
-
-    /* =================================================
-       KHITANAN
-    ================================================= */
-
-    else if (kategori === "Khitanan") {
-
-        html += `
-
-            <div class="section-title">
-                Data Anak
-            </div>
-
-            ${input(
-                "Nama Lengkap Anak",
-                "namaAnak"
-            )}
-
-            ${input(
-                "Anak ke-",
-                "anakKe",
-                "Contoh: 2"
-            )}
-
-            ${input(
-                "Nama Panggilan Anak",
-                "panggilanAnak"
-            )}
-
-            ${input(
-                "Nama Orang Tua",
-                "namaOrtu"
-            )}
-
-            <div class="section-title">
-                Detail Acara
-            </div>
-
-            <div class="row">
-
-                ${tanggal(
-                    "Tanggal Acara",
-                    "tanggalAcara"
-                )}
-
-                ${input(
-                    "Waktu Acara",
-                    "waktuAcara"
-                )}
-
-            </div>
-
-            ${input(
-                "Nama Tempat",
-                "tempat"
-            )}
-
-            ${textarea(
-                "Alamat Acara",
-                "alamat"
-            )}
-
-            ${input(
-                "Link Google Maps",
-                "maps"
-            )}
-
-        `;
-
-    }
-
-
-    /* =================================================
-       AQIQAH
-    ================================================= */
-
-    else if (kategori === "Aqiqah") {
-
-        html += `
-
-            <div class="section-title">
-                Data Anak
-            </div>
-
-            ${input(
-                "Nama Lengkap Anak",
-                "namaAnak"
-            )}
-
-            ${input(
-                "Anak ke-",
-                "anakKe",
-                "Contoh: 2"
-            )}
-
-            ${input(
-                "Nama Panggilan Anak",
-                "panggilanAnak"
-            )}
-
-            <div class="form-group">
-
-                <label>
-                    Jenis Kelamin
-                </label>
-
-                <select id="jenisKelamin">
-
-                    <option value="">
-                        -- Pilih --
-                    </option>
-
-                    <option value="Putra">
-                        Putra
-                    </option>
-
-                    <option value="Putri">
-                        Putri
-                    </option>
-
-                </select>
-
-            </div>
-
-            ${input(
-                "Nama Orang Tua",
-                "namaOrtu"
-            )}
-
-            <div class="section-title">
-                Detail Acara
-            </div>
-
-            <div class="row">
-
-                ${tanggal(
-                    "Tanggal Acara",
-                    "tanggalAcara"
-                )}
-
-                ${input(
-                    "Waktu Acara",
-                    "waktuAcara"
-                )}
-
-            </div>
-
-            ${input(
-                "Nama Tempat",
-                "tempat"
-            )}
-
-            ${textarea(
-                "Alamat Acara",
-                "alamat"
-            )}
-
-            ${input(
-                "Link Google Maps",
-                "maps"
-            )}
-
-        `;
-
-    }
-
-
-    /* =================================================
-       ULANG TAHUN
-    ================================================= */
-
-    else if (kategori === "Ulang Tahun") {
-
-        html += `
-
-            <div class="section-title">
-                Data Yang Berulang Tahun
-            </div>
-
-            ${input(
-                "Nama",
-                "nama"
-            )}
-
-            ${input(
-                "Usia",
-                "usia"
-            )}
-
-            <div class="section-title">
-                Detail Acara
-            </div>
-
-            <div class="row">
-
-                ${tanggal(
-                    "Tanggal Acara",
-                    "tanggalAcara"
-                )}
-
-                ${input(
-                    "Waktu Acara",
-                    "waktuAcara"
-                )}
-
-            </div>
-
-            ${input(
-                "Nama Tempat",
-                "tempat"
-            )}
-
-            ${textarea(
-                "Alamat Acara",
-                "alamat"
-            )}
-
-            ${input(
-                "Link Google Maps",
-                "maps"
-            )}
-
-        `;
-
-    }
-
-
-    /* =================================================
-       PARTY & DINNER
-    ================================================= */
-
-    else if (kategori === "Party & Dinner") {
-
-        html += `
-
-            <div class="section-title">
-                Detail Acara
-            </div>
-
-            ${input(
-                "Nama Acara",
-                "namaAcara"
-            )}
-
-            ${input(
-                "Host / Penyelenggara",
-                "host"
-            )}
-
-            <div class="row">
-
-                ${tanggal(
-                    "Tanggal Acara",
-                    "tanggalAcara"
-                )}
-
-                ${input(
-                    "Waktu Acara",
-                    "waktuAcara"
-                )}
-
-            </div>
-
-            ${input(
-                "Nama Tempat",
-                "tempat"
-            )}
-
-            ${textarea(
-                "Alamat Acara",
-                "alamat"
-            )}
-
-            ${input(
-                "Link Google Maps",
-                "maps"
-            )}
-
-        `;
-
-    }
-
-
-    /* =================================================
-       GRAND OPENING
-    ================================================= */
-
-    else if (kategori === "Grand Opening") {
-
-        html += `
-
-            <div class="section-title">
-                Data Usaha
-            </div>
-
-            ${input(
-                "Nama Usaha / Bisnis",
-                "namaUsaha"
-            )}
-
-            ${input(
-                "Jenis Usaha",
-                "jenisUsaha"
-            )}
-
-            ${input(
-                "Nama Pemilik",
-                "namaPemilik"
-            )}
-
-            <div class="section-title">
-                Detail Grand Opening
-            </div>
-
-            <div class="row">
-
-                ${tanggal(
-                    "Tanggal Acara",
-                    "tanggalAcara"
-                )}
-
-                ${input(
-                    "Waktu Acara",
-                    "waktuAcara"
-                )}
-
-            </div>
-
-            ${input(
-                "Nama Lokasi",
-                "tempat"
-            )}
-
-            ${textarea(
-                "Alamat",
-                "alamat"
-            )}
-
-            ${input(
-                "Link Google Maps",
-                "maps"
-            )}
-
-        `;
-
-    }
-
-
-    /* =================================================
-       PURNABAKTI
-    ================================================= */
-
-    else if (kategori === "Purnabakti") {
-
-        html += `
-
-            <div class="section-title">
-                Data Purnabakti
-            </div>
-
-            ${input(
-                "Nama Lengkap",
-                "nama"
-            )}
-
-            ${input(
-                "Jabatan",
-                "jabatan"
-            )}
-
-            ${input(
-                "Instansi / Sekolah",
-                "instansi"
-            )}
-
-            <div class="section-title">
-                Detail Acara
-            </div>
-
-            <div class="row">
-
-                ${tanggal(
-                    "Tanggal Acara",
-                    "tanggalAcara"
-                )}
-
-                ${input(
-                    "Waktu Acara",
-                    "waktuAcara"
-                )}
-
-            </div>
-
-            ${input(
-                "Nama Tempat",
-                "tempat"
-            )}
-
-            ${textarea(
-                "Alamat",
-                "alamat"
-            )}
-
-            ${input(
-                "Link Google Maps",
-                "maps"
-            )}
-
-        `;
-
-    }
-
-
-    /* =================================================
-       LAINNYA
-    ================================================= */
-
-    else {
-
-        html += `
-
-            <div class="section-title">
-                Detail Acara
-            </div>
-
-            ${input(
-                "Nama Acara",
-                "namaAcara"
-            )}
-
-            ${input(
-                "Nama Penyelenggara",
-                "penyelenggara"
-            )}
-
-            <div class="row">
-
-                ${tanggal(
-                    "Tanggal Acara",
-                    "tanggalAcara"
-                )}
-
-                ${input(
-                    "Waktu Acara",
-                    "waktuAcara"
-                )}
-
-            </div>
-
-            ${input(
-                "Nama Tempat",
-                "tempat"
-            )}
-
-            ${textarea(
-                "Alamat",
-                "alamat"
-            )}
-
-            ${input(
-                "Link Google Maps",
-                "maps"
-            )}
-
-        `;
-
-    }
-
-
-    /* =================================================
-       BAGIAN UMUM SEMUA KATEGORI
-    ================================================= */
+    html += renderKategoriFields(kategori);
 
     html += `
-
-
-        <div class="section-title">
-            Acara Tambahan
-        </div>
-
-        <div class="info">
-
-            Jika ada acara tambahan seperti pengajian,
-            siraman, makan bersama, doa bersama,
-            gathering, atau acara lainnya,
-            silakan tambahkan di sini.
-
-        </div>
-
-        <div id="acaraTambahan"></div>
-
-        <button
-            type="button"
-            class="btn-tambah"
-            onclick="tambahAcara()"
-        >
-            + Tambah Acara
-        </button>
-
-
-        <div class="section-title">
-            Rekening / E-Wallet
-        </div>
-
-        <div class="info">
-
-            Maksimal 2 rekening.
-            Bisa menggunakan Bank maupun E-Wallet.
-
-        </div>
-
+        <div class="section-title">Rekening / E-Wallet (Maks. 2)</div>
         <div id="rekeningContainer"></div>
+        <button type="button" class="btn-tambah" onclick="tambahRekening()">+ Tambah Rekening / E-Wallet</button>
 
-        <button
-            type="button"
-            class="btn-tambah"
-            onclick="tambahRekening()"
-        >
-            + Tambah Rekening / E-Wallet
-        </button>
+        <div class="section-title">Kirim Kado</div>
+        ${textarea("Alamat Pengiriman Kado", "alamatKado", "Alamat lengkap penerima kado...")}
 
+        <div class="section-title">Musik Undangan</div>
+        <label class="music-option"><input type="radio" name="musik" value="Judul Lagu" onchange="pilihMusik('judul')"><span>Judul Lagu</span></label>
+        <div id="musikJudul" class="music-detail">${input("Judul Lagu", "judulLagu", "Contoh: A Thousand Years")}</div>
+        <label class="music-option"><input type="radio" name="musik" value="Link YouTube" onchange="pilihMusik('youtube')"><span>Link YouTube</span></label>
+        <div id="musikYoutube" class="music-detail">${input("Link YouTube", "linkYoutube", "https://youtube.com/...")}</div>
+        <label class="music-option"><input type="radio" name="musik" value="Tidak Menggunakan Musik" onchange="pilihMusik('none')"><span>Tidak Menggunakan Musik</span></label>
 
-        <div class="section-title">
-            Kirim Kado
+        <div id="paidAddonBox" class="addon-box">
+            <div style="font-weight:800;margin-bottom:8px;">✨ Fitur Tambahan Berbayar</div>
+            ${renderAddonCheckboxList()}
         </div>
 
-        ${textarea(
-            "Alamat Pengiriman Kado",
-            "alamatKado",
-            "Tuliskan alamat lengkap untuk pengiriman kado..."
-        )}
-
-
-        <div class="section-title">
-            Musik Undangan
+        <div class="summary-box" id="ringkasanPesananMsainvitation">
+            <div style="font-weight:800;margin-bottom:8px;">🧾 Ringkasan Pesanan</div>
+            <div id="ringkasanIsiMsainvitation"></div>
+            <div class="summary-total"><span>Total Harga</span><strong id="ringkasanTotalMsainvitation">Rp0</strong></div>
         </div>
 
-        <label class="music-option">
-
-            <input
-                type="radio"
-                name="musik"
-                value="Judul Lagu"
-                onchange="pilihMusik('judul')"
-            >
-
-            <span>
-                Menggunakan Judul Lagu
-            </span>
-
-        </label>
-
-        <div
-            id="musikJudul"
-            class="music-detail"
-        >
-
-            ${input(
-                "Judul Lagu",
-                "judulLagu",
-                "Contoh: A Thousand Years"
-            )}
-
-        </div>
-
-
-        <label class="music-option">
-
-            <input
-                type="radio"
-                name="musik"
-                value="Link YouTube"
-                onchange="pilihMusik('youtube')"
-            >
-
-            <span>
-                Menggunakan Link YouTube
-            </span>
-
-        </label>
-
-        <div
-            id="musikYoutube"
-            class="music-detail"
-        >
-
-            ${input(
-                "Link YouTube",
-                "linkYoutube",
-                "https://youtube.com/..."
-            )}
-
-        </div>
-
-
-        <label class="music-option">
-
-            <input
-                type="radio"
-                name="musik"
-                value="Tidak Menggunakan Musik"
-            >
-
-            <span>
-                Tidak Menggunakan Musik
-            </span>
-
-        </label>
-
-<div id="paidAddonBox" style="display:none;margin:16px 0 20px;padding:16px;border:1px solid #e5e7eb;border-radius:14px;background:#fff;">
-            <div style="font-weight:700;font-size:16px;margin-bottom:6px;">✨ Fitur Tambahan Berbayar</div>
-            <div style="font-size:13px;line-height:1.6;color:#666;margin-bottom:12px;">
-                Ingin tetap menggunakan Paket Basic atau Premium tetapi membutuhkan fitur tambahan?
-                Silakan centang fitur yang diinginkan. <strong>Biaya fitur akan ditambahkan ke total order.</strong>
+        <div class="section-title">Pembayaran</div>
+        <div class="payment-box">
+            <div class="form-group">
+                <label for="metodePembayaran">Metode Pembayaran *</label>
+                <select id="metodePembayaran" onchange="ubahMetodePembayaran()">
+                    <option value="">-- Pilih Metode --</option>
+                    <option value="Bank">Transfer Bank</option>
+                    <option value="E-Wallet">E-Wallet</option>
+                    <option value="Shopee">Shopee</option>
+                    <option value="QRIS">QRIS</option>
+                </select>
             </div>
-            <div style="padding:10px 12px;border-radius:10px;background:#fafafa;border:1px solid #eee;font-size:12px;color:#666;margin-bottom:12px;">
-                <strong>Catatan:</strong> Fitur ini bersifat opsional. Paket Exclusive / Full Fitur tetap menjadi pilihan terbaik jika ingin menggunakan banyak fitur premium sekaligus.
-            </div>
-
-            <label class="feature-check">
-                <input type="checkbox" name="fiturTambahanBerbayar" value="Love Story" data-harga="30000" onchange="toggleFiturTambahan(this)">
-                <span>💕 <strong>Love Story / Kisah Cinta</strong><br><small>Rp30.000</small></span>
-            </label>
-            <div id="addonLoveStory" class="feature-detail">
-                <div class="addon-love-story-box">
-                    <div style="font-weight:700;margin-bottom:8px;">💕 Data Love Story</div>
-                    <div id="addonLoveStoryContainer"></div>
-                    <button type="button" class="btn-add" onclick="tambahAddonLoveStory()">
-                        + Tambah Cerita
-                    </button>
+            <div id="pilihanBank" class="payment-detail">
+                <div class="form-group"><label for="bankPembayaran">Pilih Bank</label>
+                    <select id="bankPembayaran" onchange="tampilkanRekeningPembayaran()">
+                        <option value="">-- Pilih Bank --</option>
+                        <option value="Seabank">Seabank</option><option value="BSI">BSI</option><option value="BCA">BCA</option><option value="BANK ACEH">BANK ACEH</option><option value="BRI">BRI</option>
+                    </select>
                 </div>
             </div>
-
-            <label class="feature-check">
-                <input type="checkbox" name="fiturTambahanBerbayar" value="Profil Instagram" data-harga="5000" onchange="toggleFiturTambahan(this)">
-                <span>📱 <strong>Profil Instagram Mempelai</strong><br><small>Rp5.000</small></span>
-            </label>
-            <div id="addonInstagram" class="feature-detail"></div>
-
-            <label class="feature-check">
-                <input type="checkbox" name="fiturTambahanBerbayar" value="Turut Mengundang" data-harga="10000" onchange="toggleFiturTambahan(this)">
-                <span>💌 <strong>Turut Mengundang</strong><br><small>Rp10.000</small></span>
-            </label>
-            <div id="addonTurutMengundang" class="feature-detail"></div>
-
-            <label class="feature-check">
-                <input type="checkbox" name="fiturTambahanBerbayar" value="Galeri Foto" data-harga="5000" onchange="toggleFiturTambahan(this)">
-                <span>📸 <strong>Galeri Foto</strong><br><small>Tambahan foto di luar foto yang termasuk paket. Rp5.000 / foto.</small></span>
-            </label>
-            <div id="addonGaleri" class="feature-detail"></div>
-
-            <label class="feature-check">
-                <input type="checkbox" name="fiturTambahanBerbayar" value="Video Prewedding" data-harga="50000" onchange="toggleFiturTambahan(this)">
-                <span>🎥 <strong>Video Prewedding</strong><br><small>Rp50.000</small></span>
-            </label>
-            <div id="addonVideo" class="feature-detail"></div>
-
-            <label class="feature-check">
-                <input type="checkbox" name="fiturTambahanBerbayar" value="Live Streaming" data-harga="25000" onchange="toggleFiturTambahan(this)">
-                <span>📺 <strong>Live Streaming</strong><br><small>Rp25.000</small></span>
-            </label>
-            <div id="addonLive" class="feature-detail"></div>
-
-            <label class="feature-check">
-                <input type="checkbox" name="fiturTambahanBerbayar" value="Dress Code" data-harga="5000" onchange="toggleFiturTambahan(this)">
-                <span>👗 <strong>Dress Code</strong><br><small>Rp5.000</small></span>
-            </label>
-            <div id="addonDressCode" class="feature-detail"></div>
-
-            <label class="feature-check">
-                <input type="checkbox" name="fiturTambahanBerbayar" value="Rekening Tambahan" data-harga="10000" onchange="toggleFiturTambahan(this)">
-                <span>🏦 <strong>Rekening Tambahan</strong><br><small>Rp10.000 / rekening</small></span>
-            </label>
-            <div id="addonRekeningTambahan" class="feature-detail"></div>
-
-            <div id="paidAddonTotal" style="margin-top:22px;padding-top:16px;border-top:1px solid #eee;font-weight:800;text-align:left;">
-                <strong>Total Fitur Tambahan: Rp0</strong>
-            </div>
-            <div id="packageGrandTotal" style="margin-top:10px;font-size:15px;font-weight:800;text-align:left;">
-                <strong>Total Harga Order: Rp0</strong>
-            </div>
-        </div>
-
-
-<div id="ringkasanPesananMsainvitation" class="order-summary-msainvitation">
-    <div class="section-title">🧾 Ringkasan Pesanan</div>
-    <div id="ringkasanIsiMsainvitation">
-        <div style="font-size:13px;color:#777;">Pilih paket untuk melihat ringkasan harga.</div>
-    </div>
-    <div class="summary-total-msainvitation">
-        <span>TOTAL HARGA</span>
-        <strong id="ringkasanTotalMsainvitation">Rp0</strong>
-    </div>
-</div>
-
-<div class="section-title">
-    Pembayaran
-</div>
-
-<div class="payment-box">
-
-    <div class="form-group">
-
-        <label>
-            Metode Pembayaran *
-        </label>
-
-        <select
-            id="metodePembayaran"
-            onchange="ubahMetodePembayaran()"
-        >
-
-            <option value="">
-                -- Pilih Metode Pembayaran --
-            </option>
-
-            <option value="Bank">
-                Transfer Bank
-            </option>
-
-            <option value="E-Wallet">
-                E-Wallet
-            </option>
-
-            <option value="Shopee">
-                Pembayaran via Shopee
-            </option>
-
-            <option value="QRIS">
-                Pembayaran via QRIS
-            </option>
-
-        </select>
-
-    </div>
-
-
-    <div
-        id="pilihanBank"
-        class="payment-detail"
-    >
-
-        <div class="form-group">
-
-            <label>
-                Pilih Bank
-            </label>
-
-            <select
-                id="bankPembayaran"
-                onchange="tampilkanRekeningPembayaran()"
-            >
-
-                <option value="">
-                    -- Pilih Bank --
-                </option>
-
-                <option value="Seabank">
-                    Seabank
-                </option>
-
-                <option value="BSI">
-                    BSI
-                </option>
-
-                <option value="BCA">
-                    BCA
-                </option>
-
-                <option value="BANK ACEH">
-                    BANK ACEH
-                </option>
-
-                <option value="BRI">
-                    BRI
-                </option>
-
-            </select>
-
-        </div>
-
-    </div>
-
-
-    <div
-        id="pilihanEwallet"
-        class="payment-detail"
-    >
-
-        <div class="form-group">
-
-            <label>
-                Pilih E-Wallet
-            </label>
-
-            <select
-                id="ewalletPembayaran"
-                onchange="tampilkanRekeningPembayaran()"
-            >
-
-                <option value="">
-                    -- Pilih E-Wallet --
-                </option>
-
-                <option value="DANA">
-                    DANA
-                </option>
-
-                <option value="OVO">
-                    OVO
-                </option>
-
-                <option value="GoPay">
-                    GoPay
-                </option>
-
-                <option value="LinkAja">
-                    LinkAja
-                </option>
-
-                <option value="ShopeePay">
-                    ShopeePay
-                </option>
-
-            </select>
-
-        </div>
-
-    </div>
-
-
-    <div
-        id="detailPembayaran"
-        class="payment-detail"
-    ></div>
-
-
-    <div
-        id="pembayaranShopee"
-        class="payment-detail"
-    >
-
-        <p>
-            Untuk pembayaran melalui Shopee,
-            silakan klik tombol berikut:
-        </p>
-
-        <a
-            href="https://shopee.co.id/product/99830023/41450563672/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="payment-shopee"
-        >
-            Bayar via Shopee
-        </a>
-
-    </div>
-
-    <div id="pembayaranQRIS" class="payment-detail">
-        <div class="payment-info" style="text-align:center;">
-            <div class="payment-name">Pembayaran via QRIS</div>
-            <p>Silakan scan QRIS berikut untuk melakukan pembayaran.</p>
-            <img
-                src="assets/qris.png"
-                alt="QRIS Pembayaran"
-                style="display:block;width:260px;max-width:100%;margin:15px auto;border-radius:12px;"
-                onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
-            >
-            <div style="display:none;padding:12px;border-radius:10px;background:#fff7ed;color:#9a3412;">
-                QRIS belum tersedia. Silakan tambahkan file <strong>assets/qris.png</strong>.
-            </div>
-        </div>
-    </div>
-
-
-    <div id="dataPembayaran" class="payment-detail">
-
-        <div id="paymentAutoSummary" style="margin:12px 0;padding:14px;border:1px solid #e5e7eb;border-radius:10px;background:#fafafa;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
-                <span>Total Harga</span>
-                <strong id="totalHargaOtomatis">Rp0</strong>
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
-                <span>Kode Unik</span>
-                <strong id="kodeUnikOtomatis">---</strong>
-            </div>
-            <div style="padding-top:10px;border-top:1px dashed #d1d5db;">
-                <div style="display:flex;justify-content:space-between;align-items:center;font-size:17px;">
-                    <span><strong>Total Pembayaran</strong></span>
-                    <strong id="totalPembayaranOtomatis">Rp0</strong>
+            <div id="pilihanEwallet" class="payment-detail">
+                <div class="form-group"><label for="ewalletPembayaran">Pilih E-Wallet</label>
+                    <select id="ewalletPembayaran" onchange="tampilkanRekeningPembayaran()">
+                        <option value="">-- Pilih E-Wallet --</option>
+                        <option value="DANA">DANA</option><option value="OVO">OVO</option><option value="GoPay">GoPay</option><option value="LinkAja">LinkAja</option><option value="ShopeePay">ShopeePay</option>
+                    </select>
                 </div>
-                <button type="button" id="btnSalinNominal" onclick="salinNominalPembayaran()"
-                    style="width:100%;margin-top:10px;border:0;border-radius:8px;padding:10px 12px;cursor:pointer;font-weight:700;">
-                    📋 Salin Nominal Pembayaran
-                </button>
+            </div>
+            <div id="detailPembayaran" class="payment-detail"></div>
+            <div id="pembayaranShopee" class="payment-detail">
+                <a href="https://shopee.co.id/product/99830023/41450563672/" target="_blank" rel="noopener noreferrer" class="payment-shopee">Bayar via Shopee</a>
+            </div>
+            <div id="pembayaranQRIS" class="payment-detail">
+                <div class="payment-info" style="text-align:center;">
+                    <strong>Scan QRIS</strong>
+                    <img src="assets/qris.png" alt="QRIS" style="display:block;width:240px;max-width:100%;margin:10px auto;border-radius:10px;" onerror="this.style.display='none'">
+                </div>
+            </div>
+            <div id="dataPembayaran" class="payment-detail">
+                <div class="summary-box">
+                    <div class="summary-row"><span>Total Harga</span><strong id="totalHargaOtomatis">Rp0</strong></div>
+                    <div class="summary-row"><span>Kode Unik</span><strong id="kodeUnikOtomatis">---</strong></div>
+                    <div class="summary-total"><span>Total Transfer</span><strong id="totalPembayaranOtomatis">Rp0</strong></div>
+                    <button type="button" id="btnSalinNominal" class="btn-copy" style="width:100%;margin-top:10px;" onclick="salinNominalPembayaran()">📋 Salin Nominal Transfer</button>
+                </div>
+                <input type="hidden" id="nominalPembayaran" value="0">
+                ${input("Nama Pengirim", "namaPengirimPembayaran", "Nama pemilik rekening / e-wallet")}
+                <div class="form-group">
+                    <label for="buktiPembayaran">Bukti Pembayaran</label>
+                    <input type="file" id="buktiPembayaran" accept="image/*" onchange="previewBuktiPembayaran(this)">
+                    <img id="previewBukti" class="upload-preview" alt="Preview bukti">
+                </div>
+                <label class="payment-check"><input type="checkbox" id="sudahBayar"><span>Saya sudah melakukan pembayaran</span></label>
             </div>
         </div>
 
-        <input type="hidden" id="nominalPembayaran" name="nominalPembayaran" value="0">
-
-        ${input(
-            "Nama Pengirim",
-            "namaPengirimPembayaran",
-            "Nama pemilik rekening/e-wallet"
-        )}
-
-
-        <div class="form-group">
-
-            <label>
-                Bukti Pembayaran
-            </label>
-
-            <input
-                type="file"
-                id="buktiPembayaran"
-                accept="image/*"
-                onchange="previewBuktiPembayaran(this)"
-            >
-
-            <img
-                id="previewBukti"
-                class="upload-preview"
-                alt="Preview bukti pembayaran"
-            >
-
-        </div>
-
-
-        <label class="payment-check">
-
-            <input
-                type="checkbox"
-                id="sudahBayar"
-            >
-
-            <span>
-                Saya sudah melakukan pembayaran
-            </span>
-
-        </label>
-
-    </div>
-
-</div>
-        <div class="section-title">
-            Catatan Tambahan
-        </div>
-
-        ${textarea(
-            "Catatan / Permintaan Khusus",
-            "catatan",
-            "Tulis permintaan atau catatan lainnya..."
-        )}
-
+        <div class="section-title">Catatan Tambahan</div>
+        ${textarea("Catatan / Permintaan Khusus", "catatan", "Tulis permintaan khusus jika ada...")}
     `;
 
-
-    document
-        .getElementById("formDinamis")
-        .innerHTML = html;
-
+    document.getElementById("formDinamis").innerHTML = html;
 }
 
+function renderCheckboxList() {
+    const items = [
+        ["Love Story", "detailLoveStory", "💕 Love Story"],
+        ["Profil Instagram", "detailInstagram", "📱 Profil Instagram"],
+        ["Turut Mengundang", "detailTurutMengundang", "💌 Turut Mengundang"],
+        ["Galeri Foto Tambahan", "detailGaleri", "📸 Galeri Foto Tambahan"],
+        ["Video Prewedding", "detailVideo", "🎥 Video Prewedding"],
+        ["Live Streaming", "detailLive", "📺 Live Streaming"],
+        ["Dress Code", "detailDressCode", "👗 Dress Code"]
+    ];
+    return items.map(([val, id, label]) => `
+        <label class="feature-check"><input type="checkbox" value="${val}" onchange="toggleFiturExclusive(this)"><span><strong>${label}</strong></span></label>
+        <div id="${id}" class="feature-detail"></div>
+    `).join("");
+}
 
+function renderAddonCheckboxList() {
+    const items = [
+        ["Love Story", 30000, "addonLoveStory", "💕 Love Story — Rp30.000"],
+        ["Profil Instagram", 5000, "addonInstagram", "📱 Profil Instagram — Rp5.000 / IG"],
+        ["Turut Mengundang", 10000, "addonTurutMengundang", "💌 Turut Mengundang — Rp10.000"],
+        ["Galeri Foto", 5000, "addonGaleri", "📸 Galeri Foto — Rp5.000 / foto"],
+        ["Video Prewedding", 50000, "addonVideo", "🎥 Video Prewedding — Rp50.000"],
+        ["Live Streaming", 25000, "addonLive", "📺 Live Streaming — Rp25.000"],
+        ["Dress Code", 5000, "addonDressCode", "👗 Dress Code — Rp5.000"],
+        ["Rekening Tambahan", 10000, "addonRekeningTambahan", "🏦 Rekening Tambahan — Rp10.000 / rekening"],
+        ["Acara Tambahan", 10000, "addonAcaraTambahan", "🗓️ Acara Tambahan — Rp10.000 / acara"]
+    ];
+    return items.map(([val, harga, id, label]) => `
+        <label class="feature-check"><input type="checkbox" name="fiturTambahanBerbayar" value="${val}" data-harga="${harga}" onchange="toggleFiturTambahan(this)"><span><strong>${label}</strong></span></label>
+        <div id="${id}" class="feature-detail"></div>
+    `).join("");
+}
 
-/* =====================================================
-   PAKET & FITUR EXCLUSIVE
-===================================================== */
+function renderKategoriFields(kategori) {
+    if (kategori === "Pernikahan") {
+        return `
+            <div class="section-title">Data Mempelai</div>
+            <div class="row">
+                <label class="feature-check"><input type="radio" name="urutanMempelai" value="Mempelai Pria → Mempelai Wanita"><span>Pria → Wanita</span></label>
+                <label class="feature-check"><input type="radio" name="urutanMempelai" value="Mempelai Wanita → Mempelai Pria"><span>Wanita → Pria</span></label>
+            </div>
+            <div class="row">
+                <div class="acara-box">
+                    <strong>Mempelai Pria</strong>
+                    ${input("Panggilan", "panggilanPria", "Contoh: Budi")}${input("Nama Lengkap", "namaPria", "Nama lengkap pria")}
+                    <div class="row">${input("Putra ke-", "anakKePria", "2")}${input("Dari bersaudara", "jumlahSaudaraPria", "4")}</div>
+                    ${textarea("Orang Tua Pria", "ortuPria", "Bpk. ... & Ibu ...")}
+                </div>
+                <div class="acara-box">
+                    <strong>Mempelai Wanita</strong>
+                    ${input("Panggilan", "panggilanWanita", "Contoh: Sari")}${input("Nama Lengkap", "namaWanita", "Nama lengkap wanita")}
+                    <div class="row">${input("Putri ke-", "anakKeWanita", "1")}${input("Dari bersaudara", "jumlahSaudaraWanita", "3")}</div>
+                    ${textarea("Orang Tua Wanita", "ortuWanita", "Bpk. ... & Ibu ...")}
+                </div>
+            </div>
+            <div class="section-title">Acara 1 & Acara 2</div>
+            <div class="form-group"><label for="agama">Agama</label>
+                <select id="agama" onchange="ubahAgama()">
+                    <option value="">-- Pilih --</option><option value="Islam">Islam</option><option value="Kristen">Kristen</option><option value="Katolik">Katolik</option><option value="Hindu">Hindu</option><option value="Buddha">Buddha</option><option value="Konghucu">Konghucu</option><option value="Lainnya">Lainnya</option>
+                </select>
+            </div>
+            <div id="boxProsesi"></div>
+            <div class="acara-box">
+                <strong>Acara 2</strong>
+                <div class="row">
+                    <div class="form-group"><label for="jenisAcara2">Pilihan Acara 2</label>
+                        <select id="jenisAcara2" onchange="sinkronNamaAcara2()">
+                            <option value="">-- Pilih --</option>
+                            <option value="Resepsi">Resepsi</option>
+                            <option value="Ngunduh Mantu">Ngunduh Mantu</option>
+                            <option value="Syukuran">Syukuran</option>
+                            <option value="Pemberkatan">Pemberkatan</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    ${input("Nama Acara 2", "namaAcara2", "Contoh: Resepsi / Ngunduh Mantu")}
+                </div>
+                <div class="row">${tanggal("Tanggal Acara 2", "tanggalResepsi")}${input("Waktu Acara 2", "waktuResepsi", "11.00 - 14.00 WIB")}</div>
+                ${input("Lokasi Acara 2", "lokasiResepsi", "Nama gedung / rumah")}
+                ${textarea("Alamat Acara 2", "alamatResepsi", "Alamat lengkap")}
+                ${input("Link Google Maps Acara 2", "mapsResepsi", "https://maps.google.com/...")}
+            </div>
+        `;
+    }
+    if (kategori === "Lamaran" || kategori === "Tunangan") {
+        return `<div class="section-title">Data Pasangan</div><div class="row">${input("Nama Pria", "namaPria")}${input("Nama Wanita", "namaWanita")}</div>${textarea("Keluarga", "keluarga")}${renderDetailAcaraUmum()}`;
+    }
+    if (kategori === "Khitanan") {
+        return `<div class="section-title">Data Anak</div><div class="row">${input("Nama Anak", "namaAnak")}${input("Panggilan", "panggilanAnak")}</div><div class="row">${input("Anak ke-", "anakKe")}${input("Orang Tua", "namaOrtu")}</div>${renderDetailAcaraUmum()}`;
+    }
+    if (kategori === "Aqiqah") {
+        return `<div class="section-title">Data Anak</div><div class="row">${input("Nama Anak", "namaAnak")}${input("Panggilan", "panggilanAnak")}</div><div class="row">${input("Anak ke-", "anakKe")}<div class="form-group"><label for="jenisKelamin">Jenis Kelamin</label><select id="jenisKelamin"><option value="">-- Pilih --</option><option value="Putra">Putra</option><option value="Putri">Putri</option></select></div></div>${input("Orang Tua", "namaOrtu")}${renderDetailAcaraUmum()}`;
+    }
+    if (kategori === "Ulang Tahun") {
+        return `<div class="section-title">Data Ulang Tahun</div><div class="row">${input("Nama", "nama")}${input("Usia", "usia")}</div>${renderDetailAcaraUmum()}`;
+    }
+    if (kategori === "Party & Dinner") {
+        return `<div class="section-title">Data Acara</div><div class="row">${input("Nama Acara", "namaAcara")}${input("Host", "host")}</div>${renderDetailAcaraUmum()}`;
+    }
+    if (kategori === "Grand Opening") {
+        return `<div class="section-title">Data Usaha</div>${input("Nama Usaha", "namaUsaha")}<div class="row">${input("Jenis Usaha", "jenisUsaha")}${input("Pemilik", "namaPemilik")}</div>${renderDetailAcaraUmum()}`;
+    }
+    if (kategori === "Purnabakti") {
+        return `<div class="section-title">Data Purnabakti</div>${input("Nama", "nama")}<div class="row">${input("Jabatan", "jabatan")}${input("Instansi", "instansi")}</div>${renderDetailAcaraUmum()}`;
+    }
+    return `<div class="section-title">Data Acara</div><div class="row">${input("Nama Acara", "namaAcara")}${input("Penyelenggara", "penyelenggara")}</div>${renderDetailAcaraUmum()}`;
+}
+
+function sinkronNamaAcara2() {
+    const sel = document.getElementById("jenisAcara2");
+    const inp = document.getElementById("namaAcara2");
+    if (!sel || !inp) return;
+    if (sel.value && sel.value !== "Lainnya" && !inp.value.trim()) {
+        inp.value = sel.value;
+    }
+}
+
+function renderDetailAcaraUmum() {
+    return `<div class="section-title">Detail Acara</div><div class="row">${tanggal("Tanggal Acara", "tanggalAcara")}${input("Waktu Acara", "waktuAcara", "Contoh: 10.00 WIB")}</div>${input("Tempat / Lokasi", "tempat")}${textarea("Alamat", "alamat")}${input("Link Google Maps", "maps", "https://maps.google.com/...")}`;
+}
 
 function ubahPaket() {
     const paket = document.querySelector('input[name="paketUndangan"]:checked')?.value || "";
     const box = document.getElementById("exclusiveBox");
-    const addonBox = document.getElementById("paidAddonBox");
-
-    if (!box || !addonBox) return;
+    const addon = document.getElementById("paidAddonBox");
+    document.querySelectorAll(".package-option").forEach(opt => {
+        opt.classList.toggle("selected", !!opt.querySelector("input:checked"));
+    });
+    if (!box || !addon) return;
 
     if (paket === "Exclusive / Full Fitur") {
         box.style.display = "block";
-        addonBox.style.display = "none";
-
-        addonBox.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
-        addonBox.querySelectorAll(".feature-detail").forEach(el => {
-            el.innerHTML = "";
-            el.style.display = "none";
-        });
-
+        addon.style.display = "none";
+        addon.querySelectorAll("input[type=checkbox]").forEach(cb => cb.checked = false);
+        addon.querySelectorAll(".feature-detail").forEach(el => { el.innerHTML = ""; el.style.display = "none"; });
     } else if (paket === "Basic" || paket === "Premium") {
         box.style.display = "none";
-        addonBox.style.display = "block";
-
-        box.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
-        ["detailLoveStory", "detailInstagram", "detailTurutMengundang", "detailGaleri", "detailVideo", "detailLive", "detailDressCode"].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) { el.innerHTML = ""; el.style.display = "none"; }
-        });
-
+        addon.style.display = "block";
+        box.querySelectorAll("input[type=checkbox]").forEach(cb => cb.checked = false);
+        box.querySelectorAll(".feature-detail").forEach(el => { el.innerHTML = ""; el.style.display = "none"; });
     } else {
-        box.style.display = "none";
-        addonBox.style.display = "none";
+        box.style.display = addon.style.display = "none";
     }
-
-    hitungTotalFiturTambahan();
+    sinkronSemua();
 }
 
-function toggleFiturTambahan(checkbox) {
-    const isExclusive = !!checkbox.closest("#exclusiveBox");
-    const detailMap = {
-        "Love Story": "addonLoveStory",
-        "Profil Instagram": "addonInstagram",
-        "Turut Mengundang": "addonTurutMengundang",
-        "Galeri Foto": "addonGaleri",
-        "Video Prewedding": "addonVideo",
-        "Live Streaming": "addonLive",
-        "Dress Code": "addonDressCode",
-        "Rekening Tambahan": isExclusive ? "exclusiveAddonRekeningTambahan" : "addonRekeningTambahan"
+function toggleFiturExclusive(cb) {
+    const map = {
+        "Love Story": "detailLoveStory", "Profil Instagram": "detailInstagram",
+        "Turut Mengundang": "detailTurutMengundang", "Galeri Foto Tambahan": "detailGaleri",
+        "Video Prewedding": "detailVideo", "Live Streaming": "detailLive", "Dress Code": "detailDressCode"
     };
-
-    const detail = document.getElementById(detailMap[checkbox.value]);
-
-    if (detail) {
-        detail.style.display = checkbox.checked ? "block" : "none";
-        if (!checkbox.checked) detail.innerHTML = "";
+    const el = document.getElementById(map[cb.value]);
+    if (!el) return;
+    if (!cb.checked) { el.innerHTML = ""; el.style.display = "none"; sinkronSemua(); return; }
+    el.style.display = "block";
+    if (cb.value === "Love Story") {
+        el.innerHTML = `<div id="loveStoryContainer"></div><button type="button" class="btn-tambah" onclick="tambahLoveStory()">+ Tambah Kisah</button>`;
+        tambahLoveStory();
+    } else if (cb.value === "Profil Instagram") {
+        el.innerHTML = `${input("IG Pria", "instagramPria", "@pria")}${input("IG Wanita", "instagramWanita", "@wanita")}`;
+    } else if (cb.value === "Turut Mengundang") {
+        el.innerHTML = buatFormTurutMengundang("exclusive");
+        tambahPihakTurutMengundang("exclusive", "lain");
+    } else if (cb.value === "Galeri Foto Tambahan") {
+        el.innerHTML = input("Keterangan Galeri", "keteranganGaleri", "Contoh: 20 foto prewedding");
+    } else if (cb.value === "Video Prewedding") {
+        el.innerHTML = input("Link Video", "linkVideoPrewedding", "https://...");
+    } else if (cb.value === "Live Streaming") {
+        el.innerHTML = input("Link Live Streaming", "linkLiveStreaming", "https://...");
+    } else if (cb.value === "Dress Code") {
+        el.innerHTML = textarea("Dress Code", "dressCode", "Contoh: Formal / Pastel");
     }
+    sinkronSemua();
+}
 
-    if (checkbox.checked && detail) {
-        if (checkbox.value === "Rekening Tambahan") {
-            const jumlah = 1;
-            let html = `
-                <div class="feature-description">Rp10.000 / rekening.</div>
-                <input type="hidden" id="jumlahRekeningTambahan" value="1">
-                <div id="${isExclusive ? "exclusive" : "addon"}RekeningTambahanContainer" class="rekeningTambahanContainer"></div>
-                <button type="button" class="btn-tambah btnTambahRekeningTambahan" onclick="tambahRekeningTambahan(this)">+ Tambah Rekening 2</button>
-            `;
-            detail.innerHTML = html;
-            renderRekeningTambahan(jumlah);
-            return hitungTotalFiturTambahan();
-        }
-
-        if (checkbox.value === "Love Story") {
-            detail.innerHTML = `
-                <div class="feature-description">Isi setiap bagian kisah cinta sesuai urutan. Anda dapat menambahkan beberapa cerita.</div>
-                <div id="addonLoveStoryContainer"></div>
-                <button type="button" class="btn-tambah" onclick="tambahAddonLoveStory()">+ Tambah Cerita Love Story</button>
-            `;
-            addonLoveStoryCounter = 0;
-            tambahAddonLoveStory();
-        }
-
-        if (checkbox.value === "Profil Instagram") {
-            detail.innerHTML = `
-                ${input("Instagram Pria", "addonInstagramPria", "Contoh: @nama_pria")}
-                ${input("Instagram Wanita", "addonInstagramWanita", "Contoh: @nama_wanita")}
-            `;
-        }
-
-        if (checkbox.value === "Turut Mengundang") {
-            detail.innerHTML = buatFormTurutMengundang("addon");
-            tambahPihakTurutMengundang("addon", "laki");
-            tambahPihakTurutMengundang("addon", "perempuan");
-        }
-
-        if (checkbox.value === "Galeri Foto") {
-            detail.innerHTML = `
-                ${input("Jumlah Foto Tambahan", "jumlahFotoTambahan", "Contoh: 5")}
-                <div class="feature-description">Harga dihitung Rp5.000 / foto per foto.</div>
-            `;
-        }
-
-        if (checkbox.value === "Video Prewedding") {
-            detail.innerHTML = `${input("Link Video Prewedding", "addonLinkVideo", "Masukkan link video")}`;
-        }
-
-        if (checkbox.value === "Live Streaming") {
-            detail.innerHTML = `${input("Link Live Streaming", "addonLinkLive", "Masukkan link live streaming")}`;
-        }
-
-        if (checkbox.value === "Dress Code") {
-            detail.innerHTML = `${input("Dress Code", "addonDressCodeValue", "Contoh: Formal / Batik")}`;
-        }
+function toggleFiturTambahan(cb) {
+    const isEx = !!cb.closest("#exclusiveBox");
+    const map = {
+        "Love Story": "addonLoveStory", "Profil Instagram": "addonInstagram",
+        "Turut Mengundang": "addonTurutMengundang", "Galeri Foto": "addonGaleri",
+        "Video Prewedding": "addonVideo", "Live Streaming": "addonLive", "Dress Code": "addonDressCode",
+        "Rekening Tambahan": isEx ? "exclusiveAddonRekeningTambahan" : "addonRekeningTambahan",
+        "Acara Tambahan": isEx ? "exclusiveAddonAcaraTambahan" : "addonAcaraTambahan"
+    };
+    const el = document.getElementById(map[cb.value]);
+    if (!el) return;
+    if (!cb.checked) { el.innerHTML = ""; el.style.display = "none"; sinkronSemua(); return; }
+    el.style.display = "block";
+    if (cb.value === "Rekening Tambahan") {
+        const prefix = isEx ? "exclusive" : "addon";
+        el.innerHTML = `<div id="${prefix}RekeningTambahanContainer" class="rekeningTambahanContainer"></div><button type="button" class="btn-tambah btnTambahRekeningTambahan" onclick="tambahRekeningTambahan(this)">+ Tambah Rekening 2</button>`;
+        renderRekeningTambahan(1, `${prefix}RekeningTambahanContainer`);
+    } else if (cb.value === "Acara Tambahan") {
+        const prefix = isEx ? "exclusive" : "addon";
+        el.innerHTML = `<div id="${prefix}AcaraTambahanContainer" class="acaraTambahanAddonContainer"></div><button type="button" class="btn-tambah btnTambahAcaraTambahan" onclick="tambahAcaraAddon(this)">+ Tambah Acara</button><div class="feature-desc" style="margin-top:8px;">Rp10.000 / acara</div>`;
+        tambahAcaraAddon(el.querySelector(".btnTambahAcaraTambahan"));
+    } else if (cb.value === "Love Story") {
+        el.innerHTML = `<div id="addonLoveStoryContainer"></div><button type="button" class="btn-tambah" onclick="tambahAddonLoveStory()">+ Tambah Kisah</button>`;
+        addonLoveStoryCounter = 0;
+        tambahAddonLoveStory();
+    } else if (cb.value === "Profil Instagram") {
+        el.innerHTML = `${input("IG Pria", "addonInstagramPria", "@pria")}${input("IG Wanita", "addonInstagramWanita", "@wanita")}<div class="feature-desc">Rp5.000 / IG (dihitung otomatis dari jumlah IG yang diisi)</div>`;
+    } else if (cb.value === "Turut Mengundang") {
+        el.innerHTML = buatFormTurutMengundang("addon");
+        tambahPihakTurutMengundang("addon", "lain");
+    } else if (cb.value === "Galeri Foto") {
+        el.innerHTML = `${input("Jumlah Foto Tambahan", "jumlahFotoTambahan", "Contoh: 5")}<div class="feature-desc">Rp5.000 / foto</div>`;
+    } else if (cb.value === "Video Prewedding") {
+        el.innerHTML = input("Link Video", "addonLinkVideo", "https://...");
+    } else if (cb.value === "Live Streaming") {
+        el.innerHTML = input("Link Live Streaming", "addonLinkLive", "https://...");
+    } else if (cb.value === "Dress Code") {
+        el.innerHTML = input("Dress Code", "addonDressCodeValue", "Contoh: Batik");
     }
+    sinkronSemua();
+}
 
-    hitungTotalFiturTambahan();
+function tambahAcaraAddon(btn) {
+    const c = btn?.closest(".feature-detail")?.querySelector(".acaraTambahanAddonContainer");
+    if (!c) return;
+    const n = c.querySelectorAll(".acara-box").length;
+    if (n >= 10) return alert("Maksimal 10 acara tambahan.");
+    jumlahAcara++;
+    const idx = jumlahAcara;
+    const box = document.createElement("div");
+    box.className = "acara-box";
+    box.id = "acara-" + idx;
+    box.innerHTML = `<div class="acara-header"><strong>Acara Tambahan ${n + 1}</strong><button type="button" class="btn-hapus" onclick="this.closest('.acara-box').remove();sinkronSemua()">Hapus</button></div>${input("Nama Acara", "namaAcaraTambahan" + idx)}<div class="row">${tanggal("Tanggal", "tanggalAcaraTambahan" + idx)}${input("Waktu", "waktuAcaraTambahan" + idx)}</div>${input("Lokasi", "lokasiAcaraTambahan" + idx)}${textarea("Alamat", "alamatAcaraTambahan" + idx)}${input("Google Maps", "mapsAcaraTambahan" + idx)}`;
+    c.appendChild(box);
+    pasangAutoHari();
+    sinkronSemua();
+}
+
+function hitungJumlahAcaraTambahan() {
+    return document.querySelectorAll(".acaraTambahanAddonContainer .acara-box").length;
+}
+
+function hitungJumlahIGAddon() {
+    const pria = (document.getElementById("addonInstagramPria")?.value || "").trim();
+    const wanita = (document.getElementById("addonInstagramWanita")?.value || "").trim();
+    const count = (pria ? 1 : 0) + (wanita ? 1 : 0);
+    return count > 0 ? count : 1;
 }
 
 function renderRekeningTambahan(jumlah, containerId) {
-    const container = containerId
-        ? document.getElementById(containerId)
-        : document.querySelector('.feature-detail[style*="display: block"] .rekeningTambahanContainer');
-    if (!container) return;
-    const jumlahAman = Math.max(1, Math.min(10, Number(jumlah) || 1));
+    const c = document.getElementById(containerId);
+    if (!c) return;
     let html = "";
-    for (let i = 1; i <= jumlahAman; i++) {
-        html += `
-            <div class="rekening-box" style="margin-top:10px;padding:12px;border:1px solid #e5e7eb;border-radius:10px;">
-                <strong>Rekening Tambahan ${i}</strong>
-                ${input("Bank / E-Wallet", "rekeningTambahanBank" + i, "Contoh: BCA / Mandiri / DANA")}
-                ${input("Nomor Rekening / E-Wallet", "rekeningTambahanNomor" + i, "Masukkan nomor rekening")}
-                ${input("Atas Nama", "rekeningTambahanNama" + i, "Nama pemilik rekening")}
-            </div>`;
+    for (let i = 1; i <= jumlah; i++) {
+        html += `<div class="rekening-box"><strong>Rekening Tambahan ${i}</strong>${input("Bank / E-Wallet", "rekeningTambahanBank" + i)}${input("Nomor", "rekeningTambahanNomor" + i)}${input("Atas Nama", "rekeningTambahanNama" + i)}</div>`;
     }
-    container.innerHTML = html;
-    updateTombolTambahRekening(container);
+    c.innerHTML = html;
+    updateTombolTambahRekening(c);
 }
 
-function tambahRekeningTambahan(button) {
-    const detail = button?.closest('.feature-detail');
-    const container = detail?.querySelector('.rekeningTambahanContainer');
-    if (!container) return;
-
-    const jumlahSaatIni = container.querySelectorAll('.rekening-box').length;
-    if (jumlahSaatIni >= 10) return;
-
-    const i = jumlahSaatIni + 1;
-    const box = document.createElement('div');
-    box.className = 'rekening-box';
-    box.style.cssText = 'margin-top:10px;padding:12px;border:1px solid #e5e7eb;border-radius:10px;';
-    box.innerHTML = `
-        <strong>Rekening Tambahan ${i}</strong>
-        ${input("Bank / E-Wallet", "rekeningTambahanBank" + i, "Contoh: BCA / Mandiri / DANA")}
-        ${input("Nomor Rekening / E-Wallet", "rekeningTambahanNomor" + i, "Masukkan nomor rekening")}
-        ${input("Atas Nama", "rekeningTambahanNama" + i, "Nama pemilik rekening")}
-    `;
-    container.appendChild(box);
-    updateTombolTambahRekening(container);
-    hitungTotalFiturTambahan();
-    updateNominalPembayaranOtomatis();
-    renderRingkasanPesananMsainvitation();
+function tambahRekeningTambahan(btn) {
+    const c = btn?.closest(".feature-detail")?.querySelector(".rekeningTambahanContainer");
+    if (!c) return;
+    const n = c.querySelectorAll(".rekening-box").length;
+    if (n >= 10) return;
+    const i = n + 1;
+    const box = document.createElement("div");
+    box.className = "rekening-box";
+    box.innerHTML = `<strong>Rekening Tambahan ${i}</strong>${input("Bank / E-Wallet", "rekeningTambahanBank" + i)}${input("Nomor", "rekeningTambahanNomor" + i)}${input("Atas Nama", "rekeningTambahanNama" + i)}`;
+    c.appendChild(box);
+    updateTombolTambahRekening(c);
+    sinkronSemua();
 }
 
-function updateTombolTambahRekening(container) {
-    const detail = container?.closest('.feature-detail');
-    const btn = detail?.querySelector('.btnTambahRekeningTambahan');
-    if (!container || !btn) return;
-    const jumlah = container.querySelectorAll('.rekening-box').length;
-    if (jumlah >= 10) {
-        btn.style.display = 'none';
-    } else {
-        btn.style.display = 'block';
-        btn.textContent = '+ Tambah Rekening ' + (jumlah + 1);
-    }
+function updateTombolTambahRekening(c) {
+    const btn = c?.closest(".feature-detail")?.querySelector(".btnTambahRekeningTambahan");
+    if (!btn) return;
+    const n = c.querySelectorAll(".rekening-box").length;
+    btn.style.display = n >= 10 ? "none" : "block";
+    btn.textContent = `+ Tambah Rekening ${n + 1}`;
 }
 
-function hitungTotalFiturTambahan() {
-    let totalAddon = 0;
-
-    document.querySelectorAll('#paidAddonBox input[name="fiturTambahanBerbayar"]:checked, #exclusiveBox input[name="fiturTambahanBerbayar"]:checked').forEach(cb => {
-        let harga = Number(cb.dataset.harga || 0);
-
-        if (cb.value === "Galeri Foto") {
-            let jumlah = parseInt(document.getElementById("jumlahFotoTambahan")?.value || "1", 10);
-            if (isNaN(jumlah) || jumlah < 1) jumlah = 1;
-            harga *= jumlah;
-        }
-
-        if (cb.value === "Rekening Tambahan") {
-            const jumlah = Math.max(1, document.querySelectorAll(".rekening-box").length);
-            harga *= jumlah;
-        }
-
-        totalAddon += harga;
-    });
-
-    const paket = document.querySelector('input[name="paketUndangan"]:checked')?.value || "";
-    const hargaPaket = {
-        "Basic": 55000,
-        "Premium": 80000,
-        "Exclusive / Full Fitur": 130000
-    };
-
-    const base = hargaPaket[paket] || 0;
-    const grandTotal = base + totalAddon;
-
-    const addonEl = document.getElementById("paidAddonTotal");
-    if (addonEl) {
-        addonEl.textContent =
-            "Total Fitur Tambahan: Rp" + totalAddon.toLocaleString("id-ID");
-    }
-
-    const packageEl = document.getElementById("packageSelectedPrice");
-    if (packageEl) {
-        if (paket) {
-            packageEl.textContent =
-                "Harga Paket: Rp" + base.toLocaleString("id-ID");
-            packageEl.style.display = "block";
-        } else {
-            packageEl.style.display = "none";
-        }
-    }
-
-    const grandEl = document.getElementById("packageGrandTotal");
-    if (grandEl) {
-        grandEl.textContent =
-            "Total Harga: Rp" + grandTotal.toLocaleString("id-ID");
-    }
+function hitungJumlahRekeningTambahan() {
+    return document.querySelectorAll(".rekeningTambahanContainer .rekening-box").length;
 }
-
-function toggleFiturExclusive(checkbox) {
-    const detailMap = {
-        "Love Story": "detailLoveStory",
-        "Profil Instagram": "detailInstagram",
-        "Turut Mengundang": "detailTurutMengundang",
-        "Galeri Foto Tambahan": "detailGaleri",
-        "Video Prewedding": "detailVideo",
-        "Live Streaming": "detailLive",
-        "Dress Code": "detailDressCode",
-        "Rekening Tambahan": "exclusiveAddonRekeningTambahan"
-    };
-
-    const detail = document.getElementById(detailMap[checkbox.value]);
-    if (!detail) return;
-
-    if (!checkbox.checked) {
-        detail.innerHTML = "";
-        detail.style.display = "none";
-        return;
-    }
-
-    detail.style.display = "block";
-
-    if (checkbox.value === "Love Story") {
-        detail.innerHTML = `
-            <div class="feature-description">Isi setiap bagian kisah cinta sesuai urutan. Anda dapat menambahkan beberapa cerita.</div>
-            <div id="loveStoryContainer"></div>
-            <button type="button" class="btn-tambah" onclick="tambahLoveStory()">+ Tambah Cerita Love Story</button>
-        `;
-        tambahLoveStory();
-    }
-
-    if (checkbox.value === "Profil Instagram") {
-        detail.innerHTML = `
-            ${input("Instagram Mempelai Pria", "instagramPria", "Contoh: @namapria")}
-            ${input("Instagram Mempelai Wanita", "instagramWanita", "Contoh: @namawanita")}
-        `;
-    }
-
-    if (checkbox.value === "Turut Mengundang") {
-        detail.innerHTML = buatFormTurutMengundang("exclusive");
-        tambahPihakTurutMengundang("exclusive", "laki");
-        tambahPihakTurutMengundang("exclusive", "perempuan");
-    }
-
-    if (checkbox.value === "Galeri Foto Tambahan") {
-        detail.innerHTML = `${input("Keterangan Galeri", "keteranganGaleri", "Contoh: Tambahkan 20 foto prewedding / keluarga")}`;
-    }
-
-    if (checkbox.value === "Video Prewedding") {
-        detail.innerHTML = `${input("Link Video", "linkVideoPrewedding", "Contoh: https://youtube.com/...")}`;
-    }
-
-    if (checkbox.value === "Live Streaming") {
-        detail.innerHTML = `${input("Link Live Streaming", "linkLiveStreaming", "Contoh: https://youtube.com/live/...")}`;
-    }
-
-    if (checkbox.value === "Rekening Tambahan") {
-        detail.innerHTML = `
-            <div class="feature-description">Rp10.000 / rekening.</div>
-            <input type="hidden" id="jumlahRekeningTambahanExclusive" value="1">
-            <div id="exclusiveRekeningTambahanContainer" class="rekeningTambahanContainer"></div>
-            <button type="button" class="btn-tambah btnTambahRekeningTambahan" onclick="tambahRekeningTambahan(this)">+ Tambah Rekening 2</button>
-        `;
-        renderRekeningTambahan(1, "exclusiveRekeningTambahanContainer");
-        hitungTotalFiturTambahan();
-        updateNominalPembayaranOtomatis();
-    }
-
-    if (checkbox.value === "Dress Code") {
-        detail.innerHTML = `${textarea("Informasi Dress Code", "dressCode", "Contoh: Pria memakai kemeja putih, wanita memakai warna pastel...")}`;
-    }
-}
-
-let jumlahLoveStory = 0;
-let jumlahTurutMengundang = 0;
 
 function tambahLoveStory() {
     jumlahLoveStory++;
-    const container = document.getElementById("loveStoryContainer");
-    if (!container) return;
-
+    const c = document.getElementById("loveStoryContainer");
+    if (!c) return;
     const box = document.createElement("div");
     box.className = "acara-box";
     box.id = "love-story-" + jumlahLoveStory;
-    box.innerHTML = `
-        <div class="acara-header">
-            <strong>Kisah ${jumlahLoveStory}</strong>
-            <button type="button" class="btn-hapus" onclick="hapusLoveStory('${box.id}')">Hapus</button>
-        </div>
-        ${input("Judul / Tahapan", "loveJudul" + jumlahLoveStory, "Contoh: Awal Bertemu")}
-        ${input("Tanggal / Periode", "loveTanggal" + jumlahLoveStory, "Contoh: Mei 2024")}
-        ${textarea("Cerita", "loveCerita" + jumlahLoveStory, "Ceritakan kisah pada tahap ini...")}
-    `;
-    container.appendChild(box);
+    box.innerHTML = `<div class="acara-header"><strong>Kisah ${jumlahLoveStory}</strong><button type="button" class="btn-hapus" onclick="this.closest('.acara-box').remove();sinkronSemua()">Hapus</button></div>${input("Judul", "loveJudul" + jumlahLoveStory, "Awal Bertemu")}${input("Periode", "loveTanggal" + jumlahLoveStory, "Mei 2024")}${textarea("Cerita", "loveCerita" + jumlahLoveStory)}`;
+    c.appendChild(box);
 }
 
-function hapusLoveStory(id) {
-    document.getElementById(id)?.remove();
+function tambahAddonLoveStory() {
+    const c = document.getElementById("addonLoveStoryContainer");
+    if (!c) return;
+    addonLoveStoryCounter++;
+    const box = document.createElement("div");
+    box.className = "acara-box";
+    box.innerHTML = `<div class="acara-header"><strong>Cerita ${addonLoveStoryCounter}</strong><button type="button" class="btn-hapus" onclick="this.closest('.acara-box').remove();sinkronSemua()">Hapus</button></div><input type="text" name="addonLoveStoryJudul[]" placeholder="Judul cerita" style="margin-bottom:8px;"><input type="text" name="addonLoveStoryTanggal[]" placeholder="Tanggal / periode" style="margin-bottom:8px;"><textarea name="addonLoveStoryCerita[]" placeholder="Tulis cerita..."></textarea>`;
+    c.appendChild(box);
 }
 
 function buatFormTurutMengundang(prefix) {
     return `
-        <div class="feature-description">
-            <strong>Susunan Turut Mengundang</strong><br>
-            Tulis satu nama pada setiap baris. Tekan Enter untuk membuat nama berikutnya.
-        </div>
-
-        <div class="section-title" style="margin-top:18px;">Pihak Laki-Laki</div>
-        <textarea id="${prefix}TurutLaki"
-            placeholder="Contoh:&#10;Bpk. Ahmad&#10;Ibu. Siti"
-            style="min-height:120px;"></textarea>
-        <div class="feature-description">
-            Satu baris untuk satu nama.
-        </div>
-
-        <div class="section-title" style="margin-top:24px;">Pihak Perempuan</div>
-        <textarea id="${prefix}TurutPerempuan"
-            placeholder="Contoh:&#10;Ibu. Aminah&#10;Bpk. Hendra"
-            style="min-height:120px;"></textarea>
-        <div class="feature-description">
-            Satu baris untuk satu nama.
-        </div>
-
-        <div class="section-title" style="margin-top:24px;">Pihak Lainnya</div>
-        <div class="feature-description">
-            Opsional. Tambahkan kelompok atau pihak khusus seperti saksi nikah, wali, keluarga, dan lainnya.
-            Di setiap kolom, tulis satu nama pada setiap baris.
-        </div>
+        ${textarea("Pihak Laki-Laki (1 nama / baris)", prefix + "TurutLaki")}
+        ${textarea("Pihak Perempuan (1 nama / baris)", prefix + "TurutPerempuan")}
         <div id="${prefix}TurutLainContainer"></div>
-        <button type="button" class="btn-tambah"
-            onclick="tambahPihakTurutMengundang('${prefix}', 'lain')">
-            + Tambah Pihak Lainnya
-        </button>
+        <button type="button" class="btn-tambah" onclick="tambahPihakTurutMengundang('${prefix}', 'lain')">+ Tambah Pihak Lainnya</button>
     `;
 }
 
-function tambahPihakTurutMengundang(prefix, kategori) {
-    if (kategori !== "lain") return;
-
+function tambahPihakTurutMengundang(prefix, kat) {
+    if (kat !== "lain") return;
     jumlahTurutMengundang++;
-
-    const container = document.getElementById(prefix + "TurutLainContainer");
-    if (!container) return;
-
+    const c = document.getElementById(prefix + "TurutLainContainer");
+    if (!c) return;
     const box = document.createElement("div");
     box.className = "acara-box";
-    box.id = prefix + "-turut-lain-" + jumlahTurutMengundang;
-
-    box.innerHTML = `
-        <div class="acara-header">
-            <strong>Pihak Lainnya</strong>
-            <button type="button" class="btn-hapus"
-                onclick="this.closest('.acara-box').remove()">
-                Hapus
-            </button>
-        </div>
-
-        ${input(
-            "Judul / Keterangan Pihak",
-            prefix + "TurutLainJudul_" + jumlahTurutMengundang,
-            "Contoh: Saksi Nikah"
-        )}
-
-        <label>Daftar Nama</label>
-        <textarea id="${prefix}TurutLainNama_${jumlahTurutMengundang}"
-            placeholder="Contoh:&#10;Bpk. Ahmad&#10;Ibu. Siti"
-            style="min-height:120px;"></textarea>
-
-        <div class="feature-description">
-            Tulis satu nama pada setiap baris.
-        </div>
-    `;
-
-    container.appendChild(box);
+    box.innerHTML = `<div class="acara-header"><strong>Pihak Lainnya</strong><button type="button" class="btn-hapus" onclick="this.closest('.acara-box').remove();sinkronSemua()">Hapus</button></div>${input("Judul Pihak", prefix + "TurutLainJudul_" + jumlahTurutMengundang, "Saksi Nikah")}${textarea("Daftar Nama (1 nama / baris)", prefix + "TurutLainNama_" + jumlahTurutMengundang)}`;
+    c.appendChild(box);
 }
 
-function pecahDaftarBaris(nilai) {
-    return (nilai || "")
-        .split(/\r?\n/)
-        .map(item => item.trim())
-        .filter(Boolean);
-}
+function pecahBaris(v) { return (v || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean); }
 
 function ambilDataTurutMengundang(prefix) {
-    const hasil = {
-        laki: pecahDaftarBaris(document.getElementById(prefix + "TurutLaki")?.value),
-        perempuan: pecahDaftarBaris(document.getElementById(prefix + "TurutPerempuan")?.value),
-        lain: []
-    };
-
+    const lain = [];
     document.querySelectorAll("#" + prefix + "TurutLainContainer .acara-box").forEach(box => {
-        const judulInput = box.querySelector('input[id^="' + prefix + 'TurutLainJudul_"]');
-        const namaTextarea = box.querySelector('textarea[id^="' + prefix + 'TurutLainNama_"]');
-        const daftar = pecahDaftarBaris(namaTextarea?.value);
-
-        if (daftar.length) {
-            hasil.lain.push({
-                judul: judulInput?.value.trim() || "Pihak Lainnya",
-                nama: daftar
-            });
-        }
+        const judul = box.querySelector('input[id^="' + prefix + 'TurutLainJudul_"]')?.value.trim() || "Pihak Lainnya";
+        const nama = pecahBaris(box.querySelector('textarea[id^="' + prefix + 'TurutLainNama_"]')?.value);
+        if (nama.length) lain.push({ judul, nama });
     });
-
-    return hasil;
-}
-
-function formatPesanTurutMengundang(data, indent = "   ") {
-    let hasil = "";
-
-    const tambahBagian = (judul, daftar) => {
-        if (daftar && daftar.length) {
-            hasil += indent + judul + ":\n";
-            daftar.forEach((nama, index) => {
-                hasil += indent + (index + 1) + ". " + nama + "\n";
-            });
-        }
+    return {
+        laki: pecahBaris(document.getElementById(prefix + "TurutLaki")?.value),
+        perempuan: pecahBaris(document.getElementById(prefix + "TurutPerempuan")?.value),
+        lain
     };
-
-    tambahBagian("Pihak Laki-Laki", data?.laki || []);
-    tambahBagian("Pihak Perempuan", data?.perempuan || []);
-
-    (data?.lain || []).forEach((bagian) => {
-        tambahBagian(bagian.judul || "Pihak Lainnya", bagian.nama || []);
-    });
-
-    return hasil || indent + "-\n";
 }
 
-function ambilFiturExclusive() {
-    const paket = document.querySelector('input[name="paketUndangan"]:checked')?.value || "-";
-    const data = { paket, fitur: [] };
-
-    if (paket !== "Exclusive / Full Fitur") return data;
-
-    document.querySelectorAll('#exclusiveBox input[type="checkbox"]:checked').forEach(cb => {
-        const item = { nama: cb.value };
-
-        if (cb.value === "Love Story") {
-            item.data = [];
-            document.querySelectorAll('#loveStoryContainer .acara-box').forEach(box => {
-                const judul = box.querySelector('input[id^="loveJudul"]');
-                const tanggal = box.querySelector('input[id^="loveTanggal"]');
-                const cerita = box.querySelector('textarea[id^="loveCerita"]');
-                item.data.push({
-                    judul: judul?.value.trim() || "-",
-                    tanggal: tanggal?.value.trim() || "-",
-                    cerita: cerita?.value.trim() || "-"
-                });
-            });
-        }
-
-        if (cb.value === "Profil Instagram") {
-            item.data = { pria: getValue("instagramPria"), wanita: getValue("instagramWanita") };
-        }
-
-        if (cb.value === "Turut Mengundang") {
-            item.data = ambilDataTurutMengundang("exclusive");
-        }
-
-        if (cb.value === "Galeri Foto Tambahan") item.data = getValue("keteranganGaleri");
-        if (cb.value === "Video Prewedding") item.data = getValue("linkVideoPrewedding");
-        if (cb.value === "Live Streaming") item.data = getValue("linkLiveStreaming");
-        if (cb.value === "Dress Code") item.data = getValue("dressCode");
-
-        data.fitur.push(item);
-    });
-
-    return data;
+function formatTurutMengundang(data) {
+    let out = "";
+    const add = (title, arr) => {
+        if (!arr?.length) return;
+        out += `  • ${title}: ${arr.join(", ")}\n`;
+    };
+    add("Laki-laki", data?.laki);
+    add("Perempuan", data?.perempuan);
+    (data?.lain || []).forEach(x => add(x.judul, x.nama));
+    return out || "  • -\n";
 }
-
-
-let addonLoveStoryCounter = 0;
-
-function tambahAddonLoveStory(data = {}) {
-    const container = document.getElementById("addonLoveStoryContainer");
-    if (!container) return;
-
-    addonLoveStoryCounter++;
-
-    const box = document.createElement("div");
-    box.className = "acara-box";
-    box.style.cssText = "margin-top:10px;padding:12px;border:1px solid #e5e7eb;border-radius:10px;";
-
-    box.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <strong>Cerita ${addonLoveStoryCounter}</strong>
-            <button type="button"
-                onclick="this.closest('.acara-box').remove()"
-                style="border:0;background:#fee2e2;color:#b91c1c;border-radius:6px;padding:5px 8px;cursor:pointer;">
-                Hapus
-            </button>
-        </div>
-
-        <input
-            type="text"
-            name="addonLoveStoryJudul[]"
-            placeholder="Judul cerita, contoh: Awal Bertemu"
-            value="${(data.judul || "").replace(/"/g, '&quot;')}"
-            style="width:100%;margin-bottom:8px;"
-        >
-
-        <input
-            type="text"
-            name="addonLoveStoryTanggal[]"
-            placeholder="Tanggal / waktu, contoh: Mei 2024"
-            value="${(data.tanggal || "").replace(/"/g, '&quot;')}"
-            style="width:100%;margin-bottom:8px;"
-        >
-
-        <textarea
-            name="addonLoveStoryCerita[]"
-            placeholder="Tulis cerita di sini..."
-            rows="4"
-            style="width:100%;"
-        >${data.cerita || ""}</textarea>
-    `;
-
-    container.appendChild(box);
-}
-
-function ambilAddonLoveStory() {
-    const data = [];
-
-    document.querySelectorAll("#addonLoveStoryContainer .acara-box").forEach(box => {
-        const judul = box.querySelector('[name="addonLoveStoryJudul[]"]')?.value.trim() || "-";
-        const tanggal = box.querySelector('[name="addonLoveStoryTanggal[]"]')?.value.trim() || "-";
-        const cerita = box.querySelector('[name="addonLoveStoryCerita[]"]')?.value.trim() || "-";
-
-        data.push({ judul, tanggal, cerita });
-    });
-
-    return data;
-}
-
-
-document.addEventListener("change", function(e) {
-    if (!e.target.matches('#paidAddonBox input[name="fiturTambahanBerbayar"]')) return;
-
-    if (e.target.value === "Love Story") {
-        const detail = document.getElementById("addonLoveStory");
-        if (detail) detail.style.display = e.target.checked ? "block" : "none";
-
-        if (e.target.checked) {
-            const container = document.getElementById("addonLoveStoryContainer");
-            if (container && container.children.length === 0) {
-                tambahAddonLoveStory();
-            }
-        }
-    }
-});
-
-function ambilFiturTambahanBerbayar() {
-    const paket = document.querySelector('input[name="paketUndangan"]:checked')?.value || "-";
-    const data = { fitur: [], total: 0 };
-
-    if (paket !== "Basic" && paket !== "Premium") return data;
-
-    document.querySelectorAll('#paidAddonBox input[name="fiturTambahanBerbayar"]:checked, #exclusiveBox input[name="fiturTambahanBerbayar"]:checked').forEach(cb => {
-        let harga = Number(cb.dataset.harga || 0);
-        let jumlah = 1;
-
-        if (cb.value === "Galeri Foto") {
-            jumlah = parseInt(document.getElementById("jumlahFotoTambahan")?.value || "1", 10);
-            if (isNaN(jumlah) || jumlah < 1) jumlah = 1;
-            harga *= jumlah;
-        }
-
-        const item = { nama: cb.value, harga, jumlah };
-
-        if (cb.value === "Love Story") {
-            item.data = ambilAddonLoveStory();
-        } else if (cb.value === "Profil Instagram") {
-            item.data = {
-                pria: getValue("addonInstagramPria"),
-                wanita: getValue("addonInstagramWanita")
-            };
-        } else if (cb.value === "Turut Mengundang") {
-            item.data = ambilDataTurutMengundang("addon");
-        } else if (cb.value === "Galeri Foto") {
-            item.data = jumlah + " foto";
-        } else if (cb.value === "Video Prewedding") {
-            item.data = getValue("addonLinkVideo");
-        } else if (cb.value === "Live Streaming") {
-            item.data = getValue("addonLinkLive");
-        } else if (cb.value === "Dress Code") {
-            item.data = getValue("addonDressCodeValue");
-        } else if (cb.value === "Rekening Tambahan") {
-            const jumlah = Math.max(1, document.querySelectorAll(".rekening-box").length);
-            item.jumlah = jumlah;
-            item.harga = jumlah * 10000;
-            item.data = [];
-            for (let i = 1; i <= jumlah; i++) {
-                item.data.push({
-                    bank: getValue("rekeningTambahanBank" + i),
-                    nomor: getValue("rekeningTambahanNomor" + i),
-                    atasNama: getValue("rekeningTambahanNama" + i)
-                });
-            }
-        }
-
-        data.fitur.push(item);
-        data.total += harga;
-    });
-
-    return data;
-}
-
-document.addEventListener("input", function(e) {
-    if (e.target && e.target.id === "jumlahFotoTambahan") {
-        hitungTotalFiturTambahan();
-    }
-});
-
-/* =====================================================
-   AGAMA → PROSESI
-===================================================== */
 
 function ubahAgama() {
-
-    const agama =
-        document.getElementById("agama").value;
-
-    const box =
-        document.getElementById("boxProsesi");
-
-
-    if (!agama) {
-
-        box.innerHTML = "";
-
-        return;
-
-    }
-
-
-    let prosesiDefault = "";
-
-
-    if (agama === "Islam") {
-
-        prosesiDefault = "Akad Nikah";
-
-    }
-
-    else if (
-        agama === "Kristen" ||
-        agama === "Katolik"
-    ) {
-
-        prosesiDefault = "Pemberkatan";
-
-    }
-
-
+    const agama = document.getElementById("agama")?.value || "";
+    const box = document.getElementById("boxProsesi");
+    if (!box) return;
+    if (!agama) { box.innerHTML = ""; return; }
+    const def = agama === "Islam" ? "Akad Nikah" : (agama === "Kristen" || agama === "Katolik") ? "Pemberkatan" : "";
     box.innerHTML = `
-
-        <div class="form-group">
-
-            <label>
-                Jenis Prosesi
-            </label>
-
-            <select
-                id="jenisProsesi"
-                onchange="tampilkanProsesi()"
-            >
-
-                <option value="">
-                    -- Pilih Prosesi --
-                </option>
-
-                <option
-                    value="Akad Nikah"
-                    ${prosesiDefault === "Akad Nikah" ? "selected" : ""}
-                >
-                    Akad Nikah
-                </option>
-
-                <option
-                    value="Pemberkatan"
-                    ${prosesiDefault === "Pemberkatan" ? "selected" : ""}
-                >
-                    Pemberkatan
-                </option>
-
-                <option value="Upacara Keagamaan">
-                    Upacara Keagamaan
-                </option>
-
-                <option value="Prosesi Lainnya">
-                    Prosesi Lainnya
-                </option>
-
-                <option value="Tidak Ada">
-                    Tidak Ada / Lewati
-                </option>
-
-            </select>
-
+        <div class="acara-box">
+            <strong>Acara 1</strong>
+            <div class="form-group"><label for="jenisProsesi">Pilihan Acara 1</label>
+                <select id="jenisProsesi" onchange="tampilkanProsesi()">
+                    <option value="">-- Pilih --</option>
+                    <option value="Akad Nikah" ${def === "Akad Nikah" ? "selected" : ""}>Akad Nikah</option>
+                    <option value="Pemberkatan" ${def === "Pemberkatan" ? "selected" : ""}>Pemberkatan</option>
+                    <option value="Upacara Keagamaan">Upacara Keagamaan</option>
+                    <option value="Tidak Ada">Tidak Ada</option>
+                </select>
+            </div>
+            <div id="detailProsesi"></div>
         </div>
-
-        <div id="detailProsesi"></div>
-
     `;
-
-
     tampilkanProsesi();
-
 }
-
-
-/* =====================================================
-   DETAIL PROSESI
-===================================================== */
 
 function tampilkanProsesi() {
-
-    const jenis =
-        document.getElementById("jenisProsesi")?.value;
-
-    const box =
-        document.getElementById("detailProsesi");
-
-
+    const jenis = document.getElementById("jenisProsesi")?.value;
+    const box = document.getElementById("detailProsesi");
     if (!box) return;
-
-
-    if (
-        !jenis ||
-        jenis === "Tidak Ada"
-    ) {
-
-        box.innerHTML = "";
-
-        return;
-
-    }
-
-
-    let labelJenis = jenis;
-
-
-    if (jenis === "Akad Nikah") {
-
-        labelJenis = "Akad Nikah";
-
-    }
-
-    else if (jenis === "Pemberkatan") {
-
-        labelJenis = "Pemberkatan";
-
-    }
-
-
-    box.innerHTML = `
-
-        <div class="row">
-
-            ${tanggal(
-                "Tanggal " + labelJenis,
-                "tanggalProsesi"
-            )}
-
-            ${input(
-                "Waktu " + labelJenis,
-                "waktuProsesi",
-                "Contoh: 09.00 WIB"
-            )}
-
-        </div>
-
-        ${input(
-            "Lokasi " + labelJenis,
-            "lokasiProsesi",
-            "Nama tempat"
-        )}
-
-        ${textarea(
-            "Alamat " + labelJenis,
-            "alamatProsesi",
-            "Alamat lengkap"
-        )}
-
-        ${input(
-            "Link Google Maps",
-            "mapsProsesi",
-            "https://maps.google.com/..."
-        )}
-
-    `;
-
+    if (!jenis || jenis === "Tidak Ada") { box.innerHTML = ""; return; }
+    box.innerHTML = `<div class="row">${tanggal("Tanggal Acara 1 (" + jenis + ")", "tanggalProsesi")}${input("Waktu Acara 1", "waktuProsesi", "09.00 WIB")}</div>${input("Lokasi Acara 1", "lokasiProsesi")}${textarea("Alamat Acara 1", "alamatProsesi")}${input("Link Google Maps Acara 1", "mapsProsesi")}`;
+    pasangAutoHari();
 }
-
-
-/* =====================================================
-   TAMBAH ACARA
-===================================================== */
-
-function tambahAcara() {
-
-    if (jumlahAcara >= 10) {
-
-        alert(
-            "Maksimal 10 acara tambahan."
-        );
-
-        return;
-
-    }
-
-
-    jumlahAcara++;
-
-
-    const container =
-        document.getElementById(
-            "acaraTambahan"
-        );
-
-
-    const box =
-        document.createElement("div");
-
-
-    box.className =
-        "acara-box";
-
-
-    box.id =
-        "acara-" + jumlahAcara;
-
-
-    box.innerHTML = `
-
-        <div class="acara-header">
-
-            <strong>
-                Acara Tambahan ${jumlahAcara}
-            </strong>
-
-            <button
-                type="button"
-                class="btn-hapus"
-                onclick="hapusAcara('${box.id}')"
-            >
-                Hapus
-            </button>
-
-        </div>
-
-
-        ${input(
-            "Nama Acara",
-            "namaAcaraTambahan" + jumlahAcara,
-            "Contoh: Pengajian"
-        )}
-
-
-        <div class="row">
-
-            ${tanggal(
-                "Tanggal",
-                "tanggalAcaraTambahan" + jumlahAcara
-            )}
-
-            ${input(
-                "Waktu",
-                "waktuAcaraTambahan" + jumlahAcara,
-                "Contoh: 19.00 WIB"
-            )}
-
-        </div>
-
-
-        ${input(
-            "Lokasi",
-            "lokasiAcaraTambahan" + jumlahAcara,
-            "Nama tempat"
-        )}
-
-
-        ${textarea(
-            "Alamat",
-            "alamatAcaraTambahan" + jumlahAcara,
-            "Alamat lengkap"
-        )}
-
-
-        ${input(
-            "Link Google Maps",
-            "mapsAcaraTambahan" + jumlahAcara,
-            "https://maps.google.com/..."
-        )}
-
-    `;
-
-
-    container.appendChild(box);
-
-}
-
-
-/* =====================================================
-   HAPUS ACARA
-===================================================== */
-
-function hapusAcara(id) {
-
-    const element =
-        document.getElementById(id);
-
-    if (element) {
-
-        element.remove();
-
-    }
-
-}
-
-
-/* =====================================================
-   TAMBAH REKENING
-===================================================== */
 
 function tambahRekening() {
-
-    if (jumlahRekening >= 2) {
-
-        alert(
-            "Maksimal 2 rekening / e-wallet."
-        );
-
-        return;
-
-    }
-
-
+    if (jumlahRekening >= 2) return alert("Maksimal 2 rekening / e-wallet.");
     jumlahRekening++;
-
-
-    const container =
-        document.getElementById(
-            "rekeningContainer"
-        );
-
-
-    const box =
-        document.createElement("div");
-
-
-    box.className =
-        "rekening-box";
-
-
-    box.id =
-        "rekening-" + jumlahRekening;
-
-
-    box.innerHTML = `
-
-        <div class="acara-header">
-
-            <strong>
-                Rekening ${jumlahRekening}
-            </strong>
-
-            <button
-                type="button"
-                class="btn-hapus"
-                onclick="hapusRekening('${box.id}')"
-            >
-                Hapus
-            </button>
-
-        </div>
-
-
-        <div class="form-group">
-
-            <label>
-                Jenis
-            </label>
-
-            <select
-                id="jenisRekening${jumlahRekening}"
-            >
-
-                <option value="">
-                    -- Pilih Jenis --
-                </option>
-
-                <option value="Bank">
-                    Bank
-                </option>
-
-                <option value="E-Wallet">
-                    E-Wallet
-                </option>
-
-            </select>
-
-        </div>
-
-
-        ${input(
-            "Nama Bank / E-Wallet",
-            "namaRekening" + jumlahRekening,
-            "Contoh: BCA / BRI / DANA / OVO"
-        )}
-
-
-        ${input(
-            "Nomor Rekening / E-Wallet",
-            "nomorRekening" + jumlahRekening,
-            "Masukkan nomor"
-        )}
-
-
-        ${input(
-            "Atas Nama",
-            "atasNama" + jumlahRekening,
-            "Nama pemilik rekening"
-        )}
-
-    `;
-
-
-    container.appendChild(box);
-
+    const box = document.createElement("div");
+    box.className = "rekening-box";
+    box.id = "rekening-" + jumlahRekening;
+    box.innerHTML = `<div class="acara-header"><strong>Rekening ${jumlahRekening}</strong><button type="button" class="btn-hapus" onclick="this.closest('.rekening-box').remove();sinkronSemua()">Hapus</button></div><div class="row"><div class="form-group"><label for="jenisRekening${jumlahRekening}">Jenis</label><select id="jenisRekening${jumlahRekening}"><option value="">-- Pilih --</option><option value="Bank">Bank</option><option value="E-Wallet">E-Wallet</option></select></div>${input("Nama Bank / E-Wallet", "namaRekening" + jumlahRekening)}</div><div class="row">${input("Nomor", "nomorRekening" + jumlahRekening)}${input("Atas Nama", "atasNama" + jumlahRekening)}</div>`;
+    document.getElementById("rekeningContainer").appendChild(box);
 }
-
-
-/* =====================================================
-   HAPUS REKENING
-===================================================== */
-
-function hapusRekening(id) {
-
-    const element =
-        document.getElementById(id);
-
-    if (element) {
-
-        element.remove();
-
-    }
-
-}
-
-/* =====================================================
-   DATA PEMBAYARAN
-===================================================== */
-
-const DATA_PEMBAYARAN = {
-
-    "Seabank": {
-        jenis: "Bank",
-        nomor: "901532794044",
-        atasNama: "Arifin Septiyandi Anwar"
-    },
-
-    "BSI": {
-        jenis: "Bank",
-        nomor: "7145424881",
-        atasNama: "Arifin Septiyandi Anwar"
-    },
-
-    "BCA": {
-        jenis: "Bank",
-        nomor: "1951871589",
-        atasNama: "Arifin Septiyandi Anwar"
-    },
-
-    "BANK ACEH": {
-        jenis: "Bank",
-        nomor: "03702200089571",
-        atasNama: "Arifin Septiyandi Anwar"
-    },
-
-    "BRI": {
-        jenis: "Bank",
-        nomor: "723301015616505",
-        atasNama: "Arifin Septiyandi Anwar"
-    },
-
-    "DANA": {
-        jenis: "E-Wallet",
-        nomor: "081261233730",
-        atasNama: "Arifin Septiyandi Anwar",
-        app: "dana://"
-    },
-
-    "OVO": {
-        jenis: "E-Wallet",
-        nomor: "081261233730",
-        atasNama: "Arifin Septiyandi Anwar",
-        app: "ovo://"
-    },
-
-    "GoPay": {
-        jenis: "E-Wallet",
-        nomor: "081261233730",
-        atasNama: "Arifin Septiyandi Anwar"
-    },
-
-    "LinkAja": {
-        jenis: "E-Wallet",
-        nomor: "081261233730",
-        atasNama: "Arifin Septiyandi Anwar"
-    },
-
-    "ShopeePay": {
-        jenis: "E-Wallet",
-        nomor: "081261233730",
-        atasNama: "Arifin Septiyandi Anwar"
-    }
-
-};
-
-
-/* =====================================================
-   UBAH METODE PEMBAYARAN
-===================================================== */
-
-function ubahMetodePembayaran() {
-
-    const metode =
-        document.getElementById(
-            "metodePembayaran"
-        )?.value;
-
-    const bank =
-        document.getElementById(
-            "pilihanBank"
-        );
-
-    const ewallet =
-        document.getElementById(
-            "pilihanEwallet"
-        );
-
-    const shopee =
-        document.getElementById(
-            "pembayaranShopee"
-        );
-
-    const qris =
-        document.getElementById(
-            "pembayaranQRIS"
-        );
-
-    const data =
-        document.getElementById(
-            "dataPembayaran"
-        );
-
-    const detail =
-        document.getElementById(
-            "detailPembayaran"
-        );
-
-
-    if (!bank || !ewallet || !shopee || !qris) {
-        return;
-    }
-
-
-    bank.style.display = "none";
-    ewallet.style.display = "none";
-    shopee.style.display = "none";
-    qris.style.display = "none";
-
-
-    detail.innerHTML = "";
-    detail.style.display = "none";
-
-
-    if (data) {
-        data.style.display = "none";
-    }
-
-
-    if (metode === "Bank") {
-
-        bank.style.display = "block";
-
-    }
-
-
-    else if (metode === "E-Wallet") {
-
-        ewallet.style.display = "block";
-
-    }
-
-
-    else if (metode === "Shopee") {
-
-        shopee.style.display = "block";
-
-        if (data) {
-            data.style.display = "block";
-        }
-
-    }
-
-    else if (metode === "QRIS") {
-
-        qris.style.display = "block";
-
-        if (data) {
-            data.style.display = "block";
-        }
-
-    }
-
-}
-
-
-/* =====================================================
-   TAMPILKAN REKENING PEMBAYARAN
-===================================================== */
-
-function tampilkanRekeningPembayaran() {
-
-    const metode =
-        document.getElementById(
-            "metodePembayaran"
-        )?.value;
-
-
-    let nama = "";
-
-
-    if (metode === "Bank") {
-
-        nama =
-            document.getElementById(
-                "bankPembayaran"
-            )?.value;
-
-    }
-
-    else if (metode === "E-Wallet") {
-
-        nama =
-            document.getElementById(
-                "ewalletPembayaran"
-            )?.value;
-
-    }
-
-
-    const data =
-        DATA_PEMBAYARAN[nama];
-
-
-    const detail =
-        document.getElementById(
-            "detailPembayaran"
-        );
-
-    const dataPembayaran =
-        document.getElementById(
-            "dataPembayaran"
-        );
-
-
-    if (!detail || !data) {
-
-        if (detail) {
-            detail.innerHTML = "";
-            detail.style.display = "none";
-        }
-
-        if (dataPembayaran) {
-            dataPembayaran.style.display = "none";
-        }
-
-        return;
-
-    }
-
-
-    detail.style.display = "block";
-
-
-    detail.innerHTML = `
-
-        <div class="payment-info">
-
-            <div class="payment-name">
-                ${nama}
-            </div>
-
-            <div class="payment-number">
-                ${data.nomor}
-            </div>
-
-            <div class="payment-owner">
-                A/N ${data.atasNama}
-            </div>
-
-            <div class="payment-buttons">
-
-                <button
-                    type="button"
-                    class="btn-copy-payment"
-                    onclick="salinPembayaran('${data.nomor}')"
-                >
-                    Salin Nomor
-                </button>
-
-                ${
-                    data.app
-                    ?
-                    `
-                    <button
-                        type="button"
-                        class="btn-open-payment"
-                        onclick="bukaAplikasiPembayaran('${data.app}')"
-                    >
-                        Buka Aplikasi
-                    </button>
-                    `
-                    :
-                    ""
-                }
-
-            </div>
-
-        </div>
-
-    `;
-
-
-    if (dataPembayaran) {
-        dataPembayaran.style.display = "block";
-    }
-
-}
-
-
-/* =====================================================
-   SALIN NOMOR
-===================================================== */
-
-function salinPembayaran(nomor) {
-
-    navigator.clipboard
-        .writeText(nomor)
-        .then(() => {
-
-            alert(
-                "Nomor pembayaran berhasil disalin."
-            );
-
-        })
-        .catch(() => {
-
-            alert(
-                "Gagal menyalin nomor."
-            );
-
-        });
-
-}
-
-
-/* =====================================================
-   BUKA APLIKASI
-===================================================== */
-
-function bukaAplikasiPembayaran(link) {
-
-    window.location.href = link;
-
-}
-
-
-/* =====================================================
-   PREVIEW BUKTI PEMBAYARAN
-===================================================== */
-
-function previewBuktiPembayaran(inputFile) {
-
-    const preview =
-        document.getElementById(
-            "previewBukti"
-        );
-
-
-    if (
-        !preview ||
-        !inputFile.files ||
-        !inputFile.files[0]
-    ) {
-
-        return;
-
-    }
-
-
-    const file =
-        inputFile.files[0];
-
-
-    if (!file.type.startsWith("image/")) {
-
-        alert(
-            "Bukti pembayaran harus berupa gambar."
-        );
-
-        inputFile.value = "";
-
-        preview.style.display = "none";
-
-        return;
-
-    }
-
-
-    if (file.size > 5 * 1024 * 1024) {
-
-        alert(
-            "Ukuran bukti pembayaran maksimal 5 MB."
-        );
-
-        inputFile.value = "";
-
-        preview.style.display = "none";
-
-        return;
-
-    }
-
-
-    const reader =
-        new FileReader();
-
-
-    reader.onload = function(event) {
-
-        preview.src =
-            event.target.result;
-
-        preview.style.display =
-            "block";
-
-    };
-
-
-    reader.readAsDataURL(file);
-
-}
-/* =====================================================
-   MUSIK
-===================================================== */
 
 function pilihMusik(type) {
-
-    const judul =
-        document.getElementById(
-            "musikJudul"
-        );
-
-    const youtube =
-        document.getElementById(
-            "musikYoutube"
-        );
-
-
-    if (judul) {
-
-        judul.style.display = "none";
-
-    }
-
-
-    if (youtube) {
-
-        youtube.style.display = "none";
-
-    }
-
-
-    if (type === "judul" && judul) {
-
-        judul.style.display = "block";
-
-    }
-
-
-    if (type === "youtube" && youtube) {
-
-        youtube.style.display = "block";
-
-    }
-
+    document.getElementById("musikJudul").style.display = type === "judul" ? "block" : "none";
+    document.getElementById("musikYoutube").style.display = type === "youtube" ? "block" : "none";
 }
 
-
-/* =====================================================
-   AMBIL VALUE
-===================================================== */
-
-function getValue(id) {
-
-    const el =
-        document.getElementById(id);
-
-
-    if (!el) {
-
-        return "-";
-
-    }
-
-
-    return el.value.trim() || "-";
-
+function ubahMetodePembayaran() {
+    const m = document.getElementById("metodePembayaran")?.value;
+    ["pilihanBank", "pilihanEwallet", "pembayaranShopee", "pembayaranQRIS", "detailPembayaran", "dataPembayaran"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = "none";
+    });
+    if (m === "Bank") document.getElementById("pilihanBank").style.display = "block";
+    else if (m === "E-Wallet") document.getElementById("pilihanEwallet").style.display = "block";
+    else if (m === "Shopee") { document.getElementById("pembayaranShopee").style.display = "block"; document.getElementById("dataPembayaran").style.display = "block"; }
+    else if (m === "QRIS") { document.getElementById("pembayaranQRIS").style.display = "block"; document.getElementById("dataPembayaran").style.display = "block"; }
+    sinkronSemua();
 }
 
+function tampilkanRekeningPembayaran() {
+    const m = document.getElementById("metodePembayaran")?.value;
+    const nama = m === "Bank" ? document.getElementById("bankPembayaran")?.value : m === "E-Wallet" ? document.getElementById("ewalletPembayaran")?.value : "";
+    const d = DATA_PEMBAYARAN[nama];
+    const detail = document.getElementById("detailPembayaran");
+    const dataBox = document.getElementById("dataPembayaran");
+    if (!d) { detail.style.display = "none"; dataBox.style.display = "none"; return; }
+    detail.style.display = "block";
+    detail.innerHTML = `<div class="payment-info"><strong>${nama}</strong><div class="payment-number">${d.nomor}</div><div style="font-size:13px;color:var(--muted)">A/N ${d.atasNama}</div><div class="payment-buttons"><button type="button" class="btn-copy" onclick="salinTeks('${d.nomor}', this)">Salin Nomor</button>${d.app ? `<button type="button" class="btn-open" onclick="location.href='${d.app}'">Buka Aplikasi</button>` : ""}</div></div>`;
+    dataBox.style.display = "block";
+    sinkronSemua();
+}
 
-/* =====================================================
-   FORMAT TANGGAL
-===================================================== */
+function salinTeks(teks, btn) {
+    navigator.clipboard?.writeText(teks).then(() => {
+        if (!btn) return;
+        const orig = btn.textContent;
+        btn.textContent = "✓ Tersalin";
+        setTimeout(() => btn.textContent = orig, 1500);
+    });
+}
+
+function previewBuktiPembayaran(inputFile) {
+    const img = document.getElementById("previewBukti");
+    const f = inputFile.files?.[0];
+    if (!img || !f) return;
+    if (!f.type.startsWith("image/")) { alert("File harus berupa gambar."); inputFile.value = ""; return; }
+    if (f.size > 5 * 1024 * 1024) { alert("Maksimal 5 MB."); inputFile.value = ""; return; }
+    const r = new FileReader();
+    r.onload = e => { img.src = e.target.result; img.style.display = "block"; };
+    r.readAsDataURL(f);
+}
+
+function pasangAutoHari() {
+    document.querySelectorAll('input[type="date"]').forEach(el => {
+        if (el.dataset.hariDone) return;
+        const badge = document.createElement("div");
+        badge.style.cssText = "margin-top:5px;font-size:12px;color:var(--muted);";
+        el.insertAdjacentElement("afterend", badge);
+        const upd = () => {
+            if (!el.value) { badge.textContent = ""; return; }
+            const d = new Date(el.value + "T00:00:00");
+            badge.textContent = "Hari: " + d.toLocaleDateString("id-ID", { weekday: "long" });
+        };
+        el.addEventListener("change", upd);
+        el.dataset.hariDone = "1";
+        upd();
+    });
+}
 
 function formatHari(id) {
     const el = document.getElementById(id);
-    if (!el || !el.value) return "-";
-
-    const date = new Date(el.value + "T00:00:00");
-    return date.toLocaleDateString("id-ID", {
-        weekday: "long"
-    });
+    return el?.value ? new Date(el.value + "T00:00:00").toLocaleDateString("id-ID", { weekday: "long" }) : "-";
 }
-
 function formatTanggal(id) {
-
-    const el =
-        document.getElementById(id);
-
-
-    if (!el || !el.value) {
-
-        return "-";
-
-    }
-
-
-    const date =
-        new Date(
-            el.value + "T00:00:00"
-        );
-
-
-    return date.toLocaleDateString(
-        "id-ID",
-        {
-            day: "2-digit",
-            month: "long",
-            year: "numeric"
-        }
-    );
-
-}
-
-
-/* =====================================================
-   AMBIL ACARA TAMBAHAN
-===================================================== */
-
-function ambilAcaraTambahan() {
-
-    const data = [];
-
-
-    for (
-        let i = 1;
-        i <= jumlahAcara;
-        i++
-    ) {
-
-        const box =
-            document.getElementById(
-                "acara-" + i
-            );
-
-
-        if (!box) {
-
-            continue;
-
-        }
-
-
-        data.push({
-
-            nama:
-                getValue(
-                    "namaAcaraTambahan" + i
-                ),
-
-            tanggal:
-                formatTanggal(
-                    "tanggalAcaraTambahan" + i
-                ),
-
-            waktu:
-                getValue(
-                    "waktuAcaraTambahan" + i
-                ),
-
-            lokasi:
-                getValue(
-                    "lokasiAcaraTambahan" + i
-                ),
-
-            alamat:
-                getValue(
-                    "alamatAcaraTambahan" + i
-                ),
-
-            maps:
-                getValue(
-                    "mapsAcaraTambahan" + i
-                )
-
-        });
-
-    }
-
-
-    return data;
-
-}
-
-
-/* =====================================================
-   AMBIL REKENING
-===================================================== */
-
-function ambilRekening() {
-
-    const data = [];
-
-
-    for (
-        let i = 1;
-        i <= jumlahRekening;
-        i++
-    ) {
-
-        const box =
-            document.getElementById(
-                "rekening-" + i
-            );
-
-
-        if (!box) {
-
-            continue;
-
-        }
-
-
-        data.push({
-
-            jenis:
-                getValue(
-                    "jenisRekening" + i
-                ),
-
-            nama:
-                getValue(
-                    "namaRekening" + i
-                ),
-
-            nomor:
-                getValue(
-                    "nomorRekening" + i
-                ),
-
-            atasNama:
-                getValue(
-                    "atasNama" + i
-                )
-
-        });
-
-    }
-
-
-    return data;
-
-}
-
-
-/* =====================================================
-   DATA ACARA UTAMA KE WHATSAPP
-===================================================== */
-
-function buatDataUtama() {
-
-    let pesan = "";
-
-
-    if (kategoriDipilih === "Pernikahan") {
-
-        pesan +=
-    "*DATA PENGANTIN*\n\n";
-
-
-const urutanMempelai =
-    document.querySelector(
-        'input[name="urutanMempelai"]:checked'
-    )?.value || "-";
-
-pesan +=
-    "Urutan Nama : " +
-    urutanMempelai +
-    "\n\n";
-
-
-pesan +=
-    "Nama Pria : " +
-    getValue("namaPria") +
-    "\n";
-
-
-        pesan +=
-            "Nama Wanita : " +
-            getValue("namaWanita") +
-            "\n";
-
-
-        pesan +=
-            "Panggilan Pria : " +
-            getValue("panggilanPria") +
-            "\n";
-
-
-        pesan +=
-            "Panggilan Wanita : " +
-            getValue("panggilanWanita") +
-            "\n\n";
-
-        const anakKePria = getValue("anakKePria");
-        const jumlahSaudaraPria = getValue("jumlahSaudaraPria");
-        const anakKeWanita = getValue("anakKeWanita");
-        const jumlahSaudaraWanita = getValue("jumlahSaudaraWanita");
-
-        if (anakKePria !== "-") {
-            pesan += "Urutan Putra : " + anakKePria;
-            if (jumlahSaudaraPria !== "-") {
-                pesan += " dari " + jumlahSaudaraPria + " bersaudara";
-            }
-            pesan += "\n";
-        }
-
-        if (anakKeWanita !== "-") {
-            pesan += "Urutan Putri : " + anakKeWanita;
-            if (jumlahSaudaraWanita !== "-") {
-                pesan += " dari " + jumlahSaudaraWanita + " bersaudara";
-            }
-            pesan += "\n";
-        }
-
-        pesan += "\n";
-
-
-        pesan +=
-            "Orang Tua Pria : " +
-            getValue("ortuPria") +
-            "\n";
-
-
-        pesan +=
-            "Orang Tua Wanita : " +
-            getValue("ortuWanita") +
-            "\n\n";
-
-
-        pesan +=
-            "*AGAMA & PROSESI*\n\n";
-
-
-        pesan +=
-            "Agama : " +
-            getValue("agama") +
-            "\n";
-
-
-        pesan +=
-            "Jenis Prosesi : " +
-            getValue("jenisProsesi") +
-            "\n";
-
-
-        if (
-            getValue("jenisProsesi") !==
-            "Tidak Ada"
-        ) {
-
-            pesan +=
-                "Hari : " + formatHari("tanggalProsesi") + "\n" +"Tanggal : " +
-                formatTanggal(
-                    "tanggalProsesi"
-                ) +
-                "\n";
-
-
-            pesan +=
-                "Waktu : " +
-                getValue("waktuProsesi") +
-                "\n";
-
-
-            pesan +=
-                "Lokasi : " +
-                getValue("lokasiProsesi") +
-                "\n";
-
-
-            pesan +=
-                "Alamat : " +
-                getValue("alamatProsesi") +
-                "\n";
-
-
-            pesan +=
-                "Google Maps : " +
-                getValue("mapsProsesi") +
-                "\n";
-
-        }
-
-
-        pesan += "\n";
-
-
-        pesan +=
-            "*RESEPSI*\n\n";
-
-
-        pesan +=
-            "Hari : " + formatHari("tanggalResepsi") + "\n" +"Tanggal : " +
-            formatTanggal(
-                "tanggalResepsi"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Waktu : " +
-            getValue(
-                "waktuResepsi"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Lokasi : " +
-            getValue(
-                "lokasiResepsi"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Alamat : " +
-            getValue(
-                "alamatResepsi"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Google Maps : " +
-            getValue(
-                "mapsResepsi"
-            ) +
-            "\n";
-
-    }
-
-
-    else if (
-        kategoriDipilih === "Lamaran" ||
-        kategoriDipilih === "Tunangan"
-    ) {
-
-        pesan +=
-            "*DATA PASANGAN*\n\n";
-
-
-        pesan +=
-            "Nama Pria : " +
-            getValue("namaPria") +
-            "\n";
-
-
-        pesan +=
-            "Nama Wanita : " +
-            getValue("namaWanita") +
-            "\n";
-
-
-        pesan +=
-            "Keluarga : " +
-            getValue("keluarga") +
-            "\n\n";
-
-
-        pesan +=
-            "*DETAIL ACARA*\n\n";
-
-
-        pesan +=
-            "Hari : " + formatHari("tanggalAcara") + "\n" +"Tanggal : " +
-            formatTanggal(
-                "tanggalAcara"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Waktu : " +
-            getValue(
-                "waktuAcara"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Tempat : " +
-            getValue(
-                "tempat"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Alamat : " +
-            getValue(
-                "alamat"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Google Maps : " +
-            getValue(
-                "maps"
-            ) +
-            "\n";
-
-    }
-
-
-    else if (
-        kategoriDipilih === "Khitanan"
-    ) {
-
-        pesan +=
-            "*DATA ANAK*\n\n";
-
-
-        pesan +=
-            "Nama Anak : " +
-            getValue(
-                "namaAnak"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Anak ke- : " +
-            getValue(
-                "anakKe"
-            ) +
-            "\n";
-
-        pesan +=
-            "Nama Panggilan : " +
-            getValue(
-                "panggilanAnak"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Nama Orang Tua : " +
-            getValue(
-                "namaOrtu"
-            ) +
-            "\n\n";
-
-
-        pesan +=
-            "*DETAIL ACARA*\n\n";
-
-
-        pesan +=
-            "Hari : " + formatHari("tanggalAcara") + "\n" +"Tanggal : " +
-            formatTanggal(
-                "tanggalAcara"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Waktu : " +
-            getValue(
-                "waktuAcara"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Tempat : " +
-            getValue(
-                "tempat"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Alamat : " +
-            getValue(
-                "alamat"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Google Maps : " +
-            getValue(
-                "maps"
-            ) +
-            "\n";
-
-    }
-
-
-    else if (
-        kategoriDipilih === "Aqiqah"
-    ) {
-
-        pesan +=
-            "*DATA ANAK*\n\n";
-
-
-        pesan +=
-            "Nama Anak : " +
-            getValue(
-                "namaAnak"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Anak ke- : " +
-            getValue(
-                "anakKe"
-            ) +
-            "\n";
-
-        pesan +=
-            "Nama Panggilan : " +
-            getValue(
-                "panggilanAnak"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Jenis Kelamin : " +
-            getValue(
-                "jenisKelamin"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Nama Orang Tua : " +
-            getValue(
-                "namaOrtu"
-            ) +
-            "\n\n";
-
-
-        pesan +=
-            "*DETAIL ACARA*\n\n";
-
-
-        pesan +=
-            "Hari : " + formatHari("tanggalAcara") + "\n" +"Tanggal : " +
-            formatTanggal(
-                "tanggalAcara"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Waktu : " +
-            getValue(
-                "waktuAcara"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Tempat : " +
-            getValue(
-                "tempat"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Alamat : " +
-            getValue(
-                "alamat"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Google Maps : " +
-            getValue(
-                "maps"
-            ) +
-            "\n";
-
-    }
-
-
-    else if (
-        kategoriDipilih === "Ulang Tahun"
-    ) {
-
-        pesan +=
-            "*DATA ULANG TAHUN*\n\n";
-
-
-        pesan +=
-            "Nama : " +
-            getValue(
-                "nama"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Usia : " +
-            getValue(
-                "usia"
-            ) +
-            "\n\n";
-
-
-        pesan +=
-            "*DETAIL ACARA*\n\n";
-
-
-        pesan +=
-            "Hari : " + formatHari("tanggalAcara") + "\n" +"Tanggal : " +
-            formatTanggal(
-                "tanggalAcara"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Waktu : " +
-            getValue(
-                "waktuAcara"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Tempat : " +
-            getValue(
-                "tempat"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Alamat : " +
-            getValue(
-                "alamat"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Google Maps : " +
-            getValue(
-                "maps"
-            ) +
-            "\n";
-
-    }
-
-
-    else if (
-        kategoriDipilih === "Party & Dinner"
-    ) {
-
-        pesan +=
-            "*DETAIL PARTY & DINNER*\n\n";
-
-
-        pesan +=
-            "Nama Acara : " +
-            getValue(
-                "namaAcara"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Host : " +
-            getValue(
-                "host"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Hari : " + formatHari("tanggalAcara") + "\n" +"Tanggal : " +
-            formatTanggal(
-                "tanggalAcara"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Waktu : " +
-            getValue(
-                "waktuAcara"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Tempat : " +
-            getValue(
-                "tempat"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Alamat : " +
-            getValue(
-                "alamat"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Google Maps : " +
-            getValue(
-                "maps"
-            ) +
-            "\n";
-
-    }
-
-
-    else if (
-        kategoriDipilih === "Grand Opening"
-    ) {
-
-        pesan +=
-            "*DATA GRAND OPENING*\n\n";
-
-
-        pesan +=
-            "Nama Usaha : " +
-            getValue(
-                "namaUsaha"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Jenis Usaha : " +
-            getValue(
-                "jenisUsaha"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Nama Pemilik : " +
-            getValue(
-                "namaPemilik"
-            ) +
-            "\n\n";
-
-
-        pesan +=
-            "*DETAIL ACARA*\n\n";
-
-
-        pesan +=
-            "Hari : " + formatHari("tanggalAcara") + "\n" +"Tanggal : " +
-            formatTanggal(
-                "tanggalAcara"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Waktu : " +
-            getValue(
-                "waktuAcara"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Lokasi : " +
-            getValue(
-                "tempat"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Alamat : " +
-            getValue(
-                "alamat"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Google Maps : " +
-            getValue(
-                "maps"
-            ) +
-            "\n";
-
-    }
-
-
-    else if (
-        kategoriDipilih === "Purnabakti"
-    ) {
-
-        pesan +=
-            "*DATA PURNABAKTI*\n\n";
-
-
-        pesan +=
-            "Nama : " +
-            getValue(
-                "nama"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Jabatan : " +
-            getValue(
-                "jabatan"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Instansi : " +
-            getValue(
-                "instansi"
-            ) +
-            "\n\n";
-
-
-        pesan +=
-            "*DETAIL ACARA*\n\n";
-
-
-        pesan +=
-            "Hari : " + formatHari("tanggalAcara") + "\n" +"Tanggal : " +
-            formatTanggal(
-                "tanggalAcara"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Waktu : " +
-            getValue(
-                "waktuAcara"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Tempat : " +
-            getValue(
-                "tempat"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Alamat : " +
-            getValue(
-                "alamat"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Google Maps : " +
-            getValue(
-                "maps"
-            ) +
-            "\n";
-
-    }
-
-
-    else {
-
-        pesan +=
-            "*DETAIL ACARA*\n\n";
-
-
-        pesan +=
-            "Nama Acara : " +
-            getValue(
-                "namaAcara"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Penyelenggara : " +
-            getValue(
-                "penyelenggara"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Hari : " + formatHari("tanggalAcara") + "\n" +"Tanggal : " +
-            formatTanggal(
-                "tanggalAcara"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Waktu : " +
-            getValue(
-                "waktuAcara"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Tempat : " +
-            getValue(
-                "tempat"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Alamat : " +
-            getValue(
-                "alamat"
-            ) +
-            "\n";
-
-
-        pesan +=
-            "Google Maps : " +
-            getValue(
-                "maps"
-            ) +
-            "\n";
-
-    }
-
-
-    return pesan;
-
-}
-
-
-/* =====================================================
-   KIRIM WHATSAPP
-===================================================== */
-
-
-/* =========================================================
-   TOTAL PEMBAYARAN OTOMATIS + KODE UNIK
-   ========================================================= */
-let kodeUnikPembayaran = null;
-
-function rupiahOtomatis(n) {
-    return "Rp" + Number(n || 0).toLocaleString("id-ID");
-}
-
-function ambilHargaPaketOtomatis() {
-    const paket = document.querySelector('input[name="paketUndangan"]:checked');
-    if (!paket) return 0;
-
-    const hargaMap = {
-        "Basic": 55000,
-        "Premium": 80000,
-        "Exclusive / Full Fitur": 130000,
-        "Full Fitur": 130000
-    };
-
-    return hargaMap[paket.value] || 0;
-}
-
-function ambilHargaFiturTambahanOtomatis() {
-    let total = 0;
-
-    document.querySelectorAll('input[name="fiturTambahanBerbayar"]:checked').forEach(cb => {
-        const harga = Number(cb.dataset.harga || 0);
-        total += harga;
-    });
-
-    // Galeri Foto: Rp5.000 per foto
-    // Form saat ini menggunakan jumlahFotoTambahan.
-    // Selector lama tetap didukung agar fungsi lain tidak berubah.
-    const galeri = document.querySelector('input[name="fiturTambahanBerbayar"][value="Galeri Foto"]');
-    if (galeri?.checked) {
-        const field = document.querySelector(
-            '#jumlahFotoTambahan, input[name="jumlahFotoTambahan"], #jumlahGaleriTambahan, input[name="jumlahGaleriTambahan"]'
-        );
-        const jumlah = Math.max(1, Number(field?.value || 1));
-        total -= Number(galeri.dataset.harga || 5000);
-        total += jumlah * 5000;
-    }
-
-    // Rekening tambahan: Rp10.000 / rekening
-    const rekening = document.querySelector(
-        'input[name="fiturTambahanBerbayar"][value*="Rekening"]:checked, input[name="fiturTambahanBerbayar"][value*="rekening"]:checked'
-    );
-    if (rekening?.checked) {
-        // Jumlah rekening mengikuti jumlah box rekening yang benar-benar ditambahkan.
-        // Rekening 1 = Rp10.000, setiap rekening berikutnya menambah Rp10.000.
-        const jumlahBox = document.querySelectorAll('.rekening-box').length;
-        const field = document.querySelector(
-            '#jumlahRekeningTambahan, input[name="jumlahRekeningTambahan"]'
-        );
-        const jumlah = jumlahBox > 0
-            ? jumlahBox
-            : Math.max(1, Number(field?.value || 1));
-        total -= Number(rekening.dataset.harga || 10000);
-        total += jumlah * 10000;
-    }
-
-    return total;
+    const el = document.getElementById(id);
+    return el?.value ? new Date(el.value + "T00:00:00").toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" }) : "-";
 }
 
 function buatKodeUnikPembayaran() {
-    if (kodeUnikPembayaran !== null) return kodeUnikPembayaran;
-
-    // 3 digit, 001-999. Dibuat sekali selama order/form ini dibuka.
-    kodeUnikPembayaran = Math.floor(Math.random() * 999) + 1;
+    if (kodeUnikPembayaran === null) kodeUnikPembayaran = Math.floor(Math.random() * 999) + 1;
     return kodeUnikPembayaran;
 }
 
+function hitungRincianHarga() {
+    const paketVal = document.querySelector('input[name="paketUndangan"]:checked')?.value || "";
+    const hargaPaket = HARGA_PAKET[paketVal] || 0;
+    const rows = [];
+    let addonTotal = 0;
 
-function formatRupiahPembayaran(n) {
-    return "Rp" + Number(n || 0).toLocaleString("id-ID");
+    if (paketVal) rows.push({ label: `Paket ${paketVal}`, amount: hargaPaket });
+
+    document.querySelectorAll('#paidAddonBox input[name="fiturTambahanBerbayar"]:checked, #exclusiveBox input[name="fiturTambahanBerbayar"]:checked').forEach(cb => {
+        let unit = Number(cb.dataset.harga || 0);
+        let qty = 1;
+        if (cb.value === "Galeri Foto") qty = Math.max(1, Number(document.getElementById("jumlahFotoTambahan")?.value || 1));
+        if (cb.value === "Rekening Tambahan") qty = Math.max(1, hitungJumlahRekeningTambahan());
+        if (cb.value === "Acara Tambahan") qty = Math.max(1, hitungJumlahAcaraTambahan());
+        if (cb.value === "Profil Instagram" && !cb.closest("#exclusiveBox")) qty = hitungJumlahIGAddon();
+        const sub = unit * qty;
+        addonTotal += sub;
+        rows.push({ label: `${cb.value}${qty > 1 ? ` (${qty})` : ""}`, amount: sub });
+    });
+
+    const totalHarga = hargaPaket + addonTotal;
+    const kode = buatKodeUnikPembayaran();
+    const totalBayar = totalHarga + kode;
+    return { paketVal, hargaPaket, addonTotal, totalHarga, kode, totalBayar, rows };
+}
+
+function sinkronSemua() {
+    const r = hitungRincianHarga();
+    const isi = document.getElementById("ringkasanIsiMsainvitation");
+    const tot = document.getElementById("ringkasanTotalMsainvitation");
+    if (isi) {
+        isi.innerHTML = r.rows.length
+            ? r.rows.map(x => `<div class="summary-row"><span>${x.label}</span><strong>${rupiah(x.amount)}</strong></div>`).join("")
+            : `<div style="font-size:13px;color:var(--muted)">Belum ada paket dipilih.</div>`;
+    }
+    if (tot) tot.textContent = rupiah(r.totalHarga);
+
+    const tEl = document.getElementById("totalHargaOtomatis");
+    const kEl = document.getElementById("kodeUnikOtomatis");
+    const bEl = document.getElementById("totalPembayaranOtomatis");
+    if (tEl) tEl.textContent = rupiah(r.totalHarga);
+    if (kEl) kEl.textContent = String(r.kode).padStart(3, "0");
+    if (bEl) bEl.textContent = rupiah(r.totalBayar);
+
+    const nom = document.getElementById("nominalPembayaran");
+    if (nom) nom.value = r.totalBayar;
+
+    const metode = document.getElementById("metodePembayaran")?.value;
+    document.getElementById("stickyTotal").textContent = metode ? rupiah(r.totalBayar) : rupiah(r.totalHarga);
+    document.getElementById("stickySub").textContent = metode ? `Termasuk kode unik ${String(r.kode).padStart(3, "0")}` : (r.paketVal || "Pilih paket");
+
+    const hasBayar = !!document.getElementById("sudahBayar")?.checked;
+    document.getElementById("step3").classList.toggle("done", hasBayar || !!metode);
+
+    updatePreviewWA();
 }
 
 async function salinNominalPembayaran() {
-    const hasil = updateNominalPembayaranOtomatis();
-    const nominal = String(hasil.totalBayar);
-
-    try {
-        await navigator.clipboard.writeText(nominal);
-
-        const btn = document.getElementById("btnSalinNominal");
-        if (btn) {
-            const teksAwal = btn.innerHTML;
-            btn.innerHTML = "✓ Nominal Tersalin";
-            setTimeout(() => {
-                btn.innerHTML = teksAwal;
-            }, 1800);
-        }
-    } catch (err) {
-        // Fallback untuk browser yang tidak mengizinkan navigator.clipboard.
-        const input = document.createElement("input");
-        input.value = nominal;
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand("copy");
-        input.remove();
-
-        const btn = document.getElementById("btnSalinNominal");
-        if (btn) {
-            const teksAwal = btn.innerHTML;
-            btn.innerHTML = "✓ Nominal Tersalin";
-            setTimeout(() => {
-                btn.innerHTML = teksAwal;
-            }, 1800);
-        }
-    }
+    const r = hitungRincianHarga();
+    const btn = document.getElementById("btnSalinNominal");
+    await navigator.clipboard?.writeText(String(r.totalBayar));
+    if (btn) { const old = btn.textContent; btn.textContent = "✓ Tersalin"; setTimeout(() => btn.textContent = old, 1500); }
 }
 
-function updateNominalPembayaranOtomatis() {
-    const totalHarga = ambilHargaPaketOtomatis() + ambilHargaFiturTambahanOtomatis();
-    const kode = buatKodeUnikPembayaran();
-    const totalBayar = totalHarga + kode;
+function susunPesanWA() {
+    const r = hitungRincianHarga();
+    const lines = [];
+    lines.push("✨ *ORDER UNDANGAN — MSA INVITATION*");
+    lines.push("────────────────────────");
+    lines.push(`• Kategori: ${kategoriDipilih || "-"}`);
+    lines.push(`• Pemesan: ${getValue("namaPemesan")}`);
+    lines.push(`• WhatsApp: ${getValue("noWa")}`);
+    lines.push(`• Tema: ${getValue("tema")}`);
+    lines.push("");
 
-    const totalEl = document.getElementById("totalHargaOtomatis");
-    const kodeEl = document.getElementById("kodeUnikOtomatis");
-    const bayarEl = document.getElementById("totalPembayaranOtomatis");
+    lines.push("📦 *PAKET & RINCIAN*");
+    lines.push(`• Paket: ${r.paketVal || "-"} (${rupiah(r.hargaPaket)})`);
+    if (r.rows.length > 1) {
+        r.rows.slice(1).forEach(x => lines.push(`• Add-on ${x.label}: ${rupiah(x.amount)}`));
+    }
+    lines.push(`• Total Harga: ${rupiah(r.totalHarga)}`);
+    lines.push("");
 
-    if (totalEl) totalEl.textContent = formatRupiahPembayaran(totalHarga);
-    if (kodeEl) kodeEl.textContent = String(kode).padStart(3, "0");
-    if (bayarEl) bayarEl.textContent = formatRupiahPembayaran(totalBayar);
+    lines.push("💍 *DETAIL ACARA*");
+    if (kategoriDipilih === "Pernikahan") {
+        const urutan = document.querySelector('input[name="urutanMempelai"]:checked')?.value || "-";
+        lines.push(`• Urutan: ${urutan}`);
+        lines.push(`• Pria: ${getValue("namaPria")} (${getValue("panggilanPria")}) — Ortu: ${getValue("ortuPria")}`);
+        lines.push(`• Wanita: ${getValue("namaWanita")} (${getValue("panggilanWanita")}) — Ortu: ${getValue("ortuWanita")}`);
+        if (getValue("agama") !== "-") lines.push(`• Agama: ${getValue("agama")}`);
 
-    const nominalInputs = [
-        document.getElementById("nominalPembayaran"),
-        document.getElementById("nominal"),
-        document.querySelector('input[name="nominalPembayaran"]')
-    ].filter(Boolean);
+        if (getValue("tanggalProsesi") !== "-" || getValue("lokasiProsesi") !== "-") {
+            lines.push(`• Acara 1 (${getValue("jenisProsesi")}): ${formatHari("tanggalProsesi")}, ${formatTanggal("tanggalProsesi")} (${getValue("waktuProsesi")})`);
+            lines.push(`  - Lokasi: ${getValue("lokasiProsesi")}`);
+            lines.push(`  - Alamat: ${getValue("alamatProsesi")}`);
+            if (getValue("mapsProsesi") !== "-") lines.push(`  - Maps: ${getValue("mapsProsesi")}`);
+        }
 
-    nominalInputs.forEach(input => {
-        input.value = totalBayar;
-        input.setAttribute("readonly", "readonly");
-    });
+        const labelAcara2 = getValue("namaAcara2") !== "-" ? getValue("namaAcara2") : getValue("jenisAcara2");
+        lines.push(`• Acara 2 (${labelAcara2}): ${formatHari("tanggalResepsi")}, ${formatTanggal("tanggalResepsi")} (${getValue("waktuResepsi")})`);
+        lines.push(`  - Lokasi: ${getValue("lokasiResepsi")}`);
+        lines.push(`  - Alamat: ${getValue("alamatResepsi")}`);
+        if (getValue("mapsResepsi") !== "-") lines.push(`  - Maps: ${getValue("mapsResepsi")}`);
+    } else {
+        lines.push(`• Tanggal: ${formatHari("tanggalAcara")}, ${formatTanggal("tanggalAcara")} (${getValue("waktuAcara")})`);
+        lines.push(`• Lokasi: ${getValue("tempat")}`);
+        lines.push(`• Alamat: ${getValue("alamat")}`);
+        if (getValue("maps") !== "-") lines.push(`• Maps: ${getValue("maps")}`);
+    }
 
-    // Simpan untuk dipakai ketika membuat pesan WhatsApp.
-    window.totalHargaOtomatis = totalHarga;
-    window.kodeUnikPembayaran = kode;
-    window.totalPembayaranOtomatis = totalBayar;
+    const isExclusive = document.getElementById("exclusiveBox")?.style.display === "block";
 
-    return { totalHarga, kode, totalBayar };
+    // Instagram (Exclusive & Add-on)
+    const igPria = isExclusive ? getValue("instagramPria") : getValue("addonInstagramPria");
+    const igWanita = isExclusive ? getValue("instagramWanita") : getValue("addonInstagramWanita");
+    if (igPria !== "-" || igWanita !== "-") {
+        lines.push("", "📱 *INSTAGRAM*");
+        if (igPria !== "-") lines.push(`• Pria: ${igPria}`);
+        if (igWanita !== "-") lines.push(`• Wanita: ${igWanita}`);
+    }
+
+    // Fitur tambahan / detail Exclusive & Add-on
+    const galeri = isExclusive
+        ? getValue("keteranganGaleri")
+        : (getValue("jumlahFotoTambahan") !== "-" ? `${getValue("jumlahFotoTambahan")} foto` : "-");
+    const videoPrewed = isExclusive ? getValue("linkVideoPrewedding") : getValue("addonLinkVideo");
+    const liveStream = isExclusive ? getValue("linkLiveStreaming") : getValue("addonLinkLive");
+    const dressCode = isExclusive ? getValue("dressCode") : getValue("addonDressCodeValue");
+
+    const extras = [];
+    if (galeri !== "-") extras.push(`• Galeri: ${galeri}`);
+    if (videoPrewed !== "-") extras.push(`• Video Prewedding: ${videoPrewed}`);
+    if (liveStream !== "-") extras.push(`• Live Streaming: ${liveStream}`);
+    if (dressCode !== "-") extras.push(`• Dress Code: ${dressCode}`);
+    if (extras.length) lines.push("", "✨ *FITUR LAINNYA*", ...extras);
+
+    const loveEx = Array.from(document.querySelectorAll("#loveStoryContainer .acara-box")).map((b, i) =>
+        `  ${i + 1}. ${b.querySelector('input[id^="loveJudul"]')?.value || "-"} (${b.querySelector('input[id^="loveTanggal"]')?.value || "-"}): ${b.querySelector('textarea[id^="loveCerita"]')?.value || "-"}`
+    );
+    const loveAdd = Array.from(document.querySelectorAll("#addonLoveStoryContainer .acara-box")).map((b, i) =>
+        `  ${i + 1}. ${b.querySelector('[name="addonLoveStoryJudul[]"]')?.value || "-"} (${b.querySelector('[name="addonLoveStoryTanggal[]"]')?.value || "-"}): ${b.querySelector('[name="addonLoveStoryCerita[]"]')?.value || "-"}`
+    );
+    const stories = loveEx.length ? loveEx : loveAdd;
+    if (stories.length) { lines.push("", "💕 *LOVE STORY*", ...stories); }
+
+    const turutPrefix = isExclusive ? "exclusive" : "addon";
+    const turutData = ambilDataTurutMengundang(turutPrefix);
+    if (turutData.laki.length || turutData.perempuan.length || turutData.lain.length) {
+        lines.push("", "💌 *TURUT MENGUNDANG*", formatTurutMengundang(turutData).trimEnd());
+    }
+
+    // Rekening Tambahan (Exclusive & Add-on)
+    const rekTambahanBoxes = Array.from(document.querySelectorAll(".rekeningTambahanContainer .rekening-box"));
+    if (rekTambahanBoxes.length) {
+        lines.push("", "🏦 *REKENING TAMBAHAN*");
+        rekTambahanBoxes.forEach((b, i) => {
+            const idx = i + 1;
+            const bank = getValue("rekeningTambahanBank" + idx);
+            const no = getValue("rekeningTambahanNomor" + idx);
+            const an = getValue("rekeningTambahanNama" + idx);
+            if (bank !== "-" || no !== "-" || an !== "-") {
+                lines.push(`  ${idx}. ${bank} - ${no} (A/N ${an})`);
+            }
+        });
+    }
+
+    // Acara Tambahan (dari Fitur Tambahan Berbayar)
+    const acaraBoxes = Array.from(document.querySelectorAll(".acaraTambahanAddonContainer .acara-box"));
+    if (acaraBoxes.length) {
+        lines.push("", "🗓️ *ACARA TAMBAHAN*");
+        acaraBoxes.forEach((b, i) => {
+            const idx = b.id.replace("acara-", "");
+            lines.push(`  ${i + 1}. ${getValue("namaAcaraTambahan" + idx)} — ${formatHari("tanggalAcaraTambahan" + idx)}, ${formatTanggal("tanggalAcaraTambahan" + idx)} (${getValue("waktuAcaraTambahan" + idx)})`);
+            lines.push(`     Lokasi: ${getValue("lokasiAcaraTambahan" + idx)} | Alamat: ${getValue("alamatAcaraTambahan" + idx)}`);
+            if (getValue("mapsAcaraTambahan" + idx) !== "-") lines.push(`     Maps: ${getValue("mapsAcaraTambahan" + idx)}`);
+        });
+    }
+
+    const rekBoxes = Array.from(document.querySelectorAll("#rekeningContainer .rekening-box"));
+    if (rekBoxes.length) {
+        lines.push("", "🏦 *REKENING AMPLOP*");
+        rekBoxes.forEach((b, i) => {
+            const idx = b.id.replace("rekening-", "");
+            lines.push(`  ${i + 1}. ${getValue("namaRekening" + idx)} - ${getValue("nomorRekening" + idx)} (A/N ${getValue("atasNama" + idx)})`);
+        });
+    }
+
+    const musik = document.querySelector('input[name="musik"]:checked')?.value || "Belum dipilih";
+    const detailMusik = musik === "Judul Lagu" ? getValue("judulLagu") : musik === "Link YouTube" ? getValue("linkYoutube") : "";
+    lines.push("", "🎵 *MUSIK*: " + musik + (detailMusik ? ` (${detailMusik})` : ""));
+    if (getValue("alamatKado") !== "-") lines.push("🎁 *KADO*: " + getValue("alamatKado"));
+    if (getValue("catatan") !== "-") lines.push("📝 *CATATAN*: " + getValue("catatan"));
+
+    const buktiCount = document.getElementById("buktiPembayaran")?.files?.length || 0;
+    if (buktiCount > 0) lines.push("🧾 *BUKTI*: File dipilih (kirim foto di chat WA)");
+
+    const metode = getValue("metodePembayaran");
+    const bankOrEw = metode === "Bank" ? getValue("bankPembayaran") : metode === "E-Wallet" ? getValue("ewalletPembayaran") : metode;
+    lines.push("", "💳 *PEMBAYARAN*");
+    lines.push(`• Metode: ${metode}${bankOrEw !== "-" ? ` (${bankOrEw})` : ""}`);
+    lines.push(`• Kode Unik: ${String(r.kode).padStart(3, "0")}`);
+    lines.push(`• Total Transfer: ${rupiah(r.totalBayar)}`);
+    if (getValue("namaPengirimPembayaran") !== "-") lines.push(`• Pengirim: ${getValue("namaPengirimPembayaran")}`);
+    lines.push(`• Status: ${document.getElementById("sudahBayar")?.checked ? "Sudah bayar" : "Belum bayar"}`);
+    lines.push("────────────────────────");
+    return lines.join("\n");
 }
 
-document.addEventListener("change", function(e) {
-    if (
-        e.target.matches('input[name="paketUndangan"]') ||
-        e.target.matches('input[name="fiturTambahanBerbayar"]') ||
-        e.target.matches('#jumlahFotoTambahan, input[name="jumlahFotoTambahan"]') ||
-        e.target.matches('#jumlahGaleriTambahan, input[name="jumlahGaleriTambahan"]')
-    ) {
-        updateNominalPembayaranOtomatis();
+function updatePreviewWA() {
+    const el = document.getElementById("previewWA");
+    if (el) el.textContent = susunPesanWA();
+}
+
+async function salinPesanWA() {
+    await navigator.clipboard?.writeText(susunPesanWA());
+    const btn = document.getElementById("btnSalinWA");
+    const old = btn.textContent;
+    btn.textContent = "✓ Teks Tersalin";
+    setTimeout(() => btn.textContent = old, 1600);
+}
+
+function validasiForm() {
+    document.querySelectorAll(".input-error").forEach(e => e.classList.remove("input-error"));
+    if (!kategoriDipilih) { alert("Pilih kategori acara terlebih dahulu."); return false; }
+    const wajib = ["namaPemesan", "noWa"];
+    for (const id of wajib) {
+        const el = document.getElementById(id);
+        if (!el || !el.value.trim()) {
+            el?.classList.add("input-error");
+            el?.scrollIntoView({ behavior: "smooth", block: "center" });
+            alert("Mohon lengkapi field wajib yang ditandai merah.");
+            return false;
+        }
     }
-});
-
-document.addEventListener("input", function(e) {
-    if (
-        e.target.matches('#jumlahFotoTambahan, input[name="jumlahFotoTambahan"]') ||
-        e.target.matches('#jumlahGaleriTambahan, input[name="jumlahGaleriTambahan"]')
-    ) {
-        updateNominalPembayaranOtomatis();
-    }
-});
-
-document.addEventListener("DOMContentLoaded", function() {
-    ambilParameterKatalog();
-    pilihKategoriDariURL();
-    setTimeout(updateNominalPembayaranOtomatis, 100);
-});
-
-
-function formatRingkasanPembayaranWhatsApp() {
-    const p = updateNominalPembayaranOtomatis();
-    return [
-        "",
-        "PEMBAYARAN",
-        "Total Harga: " + rupiahOtomatis(p.totalHarga),
-        "Kode Unik: " + String(p.kode).padStart(3, "0"),
-        "Total Pembayaran: " + rupiahOtomatis(p.totalBayar)
-    ].join("\n");
+    return true;
 }
 
 function kirimWhatsApp() {
+    if (!validasiForm()) return;
+    const url = "https://wa.me/" + NOMOR_ADMIN + "?text=" + encodeURIComponent(susunPesanWA());
+    window.open(url, "_blank");
+}
 
-    if (!kategoriDipilih) {
+function simpanDraft() {
+    if (!kategoriDipilih) return;
+    const fields = {};
+    document.querySelectorAll("#formDinamis input[type=text], #formDinamis input[type=date], #formDinamis textarea, #formDinamis select").forEach(el => {
+        if (el.id) fields[el.id] = el.value;
+    });
+    const paket = document.querySelector('input[name="paketUndangan"]:checked')?.value || "";
+    const isEx = document.getElementById("exclusiveBox")?.style.display === "block";
+    const checkedEx = Array.from(document.querySelectorAll('#exclusiveBox input[type=checkbox]:checked')).map(cb => cb.value);
+    const checkedAddon = Array.from(document.querySelectorAll('#paidAddonBox input[name="fiturTambahanBerbayar"]:checked')).map(cb => cb.value);
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({ kategori: kategoriDipilih, paket, fields, isEx, checkedEx, checkedAddon }));
+    const badge = document.getElementById("draftStatus");
+    if (badge) badge.textContent = "Draft tersimpan";
+}
 
-        alert(
-            "Silakan pilih kategori acara terlebih dahulu."
-        );
-
-        return;
-
-    }
-
-
-    if (
-        getValue("namaPemesan") === "-"
-    ) {
-
-        alert(
-            "Silakan isi Nama Pemesan."
-        );
-
-        return;
-
-    }
-
-
-    if (
-        getValue("noWa") === "-"
-    ) {
-
-        alert(
-            "Silakan isi Nomor WhatsApp."
-        );
-
-        return;
-
-    }
-
-
-    let pesan = "";
-
-
-    pesan +=
-        "*FORM ORDER UNDANGAN WEBSITE*";
-
-    pesan +=
-        "\n━━━━━━━━━━━━━━━━━━━━\n\n";
-
-
-    pesan +=
-        "*KATEGORI ACARA*\n";
-
-    pesan +=
-        kategoriDipilih;
-
-    pesan += "\n\n";
-
-
-    pesan +=
-        "*DATA PEMESAN*\n\n";
-
-
-    pesan +=
-        "Nama Pemesan : " +
-        getValue(
-            "namaPemesan"
-        ) +
-        "\n";
-
-
-    pesan +=
-        "No. WhatsApp : " +
-        getValue(
-            "noWa"
-        ) +
-        "\n";
-
-
-    pesan +=
-        "Tema : " +
-        getValue(
-            "tema"
-        ) +
-        "\n\n";
-
-    /* =========================================
-       PAKET & FITUR EXCLUSIVE
-    ========================================= */
-    const fiturExclusive = ambilFiturExclusive();
-    pesan += "*PAKET UNDANGAN*\n";
-    pesan += "Paket : " + fiturExclusive.paket + "\n";
-
-    const hargaPaket = {
-        "Basic": 55000,
-        "Premium": 80000,
-        "Exclusive / Full Fitur": 130000
-    };
-    const hargaDasarPaket = hargaPaket[fiturExclusive.paket] || 0;
-    pesan += "Harga Paket : Rp" + hargaDasarPaket.toLocaleString("id-ID") + "\n";
-
-    const fiturTambahan = ambilFiturTambahanBerbayar();
-
-    if (fiturTambahan.fitur.length > 0) {
-        pesan += "\n*FITUR TAMBAHAN BERBAYAR*\n";
-
-        fiturTambahan.fitur.forEach((fitur, index) => {
-            pesan += "\n" + (index + 1) + ". " + fitur.nama +
-                " - Rp" + fitur.harga.toLocaleString("id-ID") + "\n";
-
-            if (fitur.data) {
-                if (fitur.nama === "Love Story" && Array.isArray(fitur.data)) {
-                    fitur.data.forEach((story, storyIndex) => {
-                        pesan += "   Kisah " + (storyIndex + 1) + " : " + story.judul + "\n";
-                        pesan += "   Tanggal/Periode : " + story.tanggal + "\n";
-                        pesan += "   Cerita : " + story.cerita + "\n";
-                    });
-                } else if (fitur.nama === "Profil Instagram") {
-                    pesan += "   Instagram Pria : " + fitur.data.pria + "\n";
-                    pesan += "   Instagram Wanita : " + fitur.data.wanita + "\n";
-                } else if (fitur.nama === "Turut Mengundang" && fitur.data && !Array.isArray(fitur.data)) {
-                    pesan += formatPesanTurutMengundang(fitur.data);
-                } else {
-                    pesan += "   Detail : " + fitur.data + "\n";
+function muatDraft() {
+    try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (!raw) return false;
+        const d = JSON.parse(raw);
+        if (!d.kategori) return false;
+        const item = Array.from(document.querySelectorAll(".kategori-item"))
+            .find(el => el.textContent.trim().includes(d.kategori));
+        if (!item) return false;
+        pilihKategori(d.kategori, item, false);
+        if (d.paket) {
+            const r = document.querySelector(`input[name="paketUndangan"][value="${d.paket}"]`);
+            if (r) { r.checked = true; ubahPaket(); }
+        }
+        if (d.isEx && Array.isArray(d.checkedEx)) {
+            d.checkedEx.forEach(val => {
+                const cb = document.querySelector(`#exclusiveBox input[type=checkbox][value="${val}"]`);
+                if (cb && !cb.checked) {
+                    cb.checked = true;
+                    if (cb.name === "fiturTambahanBerbayar") toggleFiturTambahan(cb);
+                    else toggleFiturExclusive(cb);
                 }
-            }
+            });
+        } else if (Array.isArray(d.checkedAddon)) {
+            d.checkedAddon.forEach(val => {
+                const cb = document.querySelector(`#paidAddonBox input[name="fiturTambahanBerbayar"][value="${val}"]`);
+                if (cb && !cb.checked) { cb.checked = true; toggleFiturTambahan(cb); }
+            });
+        }
+        Object.entries(d.fields || {}).forEach(([id, val]) => {
+            const el = document.getElementById(id);
+            if (el && !el.readOnly) el.value = val;
         });
-
-        pesan += "Total Fitur Tambahan : Rp" +
-            fiturTambahan.total.toLocaleString("id-ID") + "\n";
-    }
-
-    const totalOrder = hargaDasarPaket + fiturTambahan.total;
-    pesan += "Total Harga Order : Rp" +
-        totalOrder.toLocaleString("id-ID") + "\n";
-
-
-    if (fiturExclusive.fitur.length > 0) {
-        pesan += "\n*FITUR EXCLUSIVE*\n";
-
-        fiturExclusive.fitur.forEach((fitur, index) => {
-            pesan += "\n" + (index + 1) + ". " + fitur.nama + "\n";
-
-            if (fitur.nama === "Love Story" && Array.isArray(fitur.data)) {
-                fitur.data.forEach((story, storyIndex) => {
-                    pesan += "   Kisah " + (storyIndex + 1) + " : " + story.judul + "\n";
-                    pesan += "   Tanggal/Periode : " + story.tanggal + "\n";
-                    pesan += "   Cerita : " + story.cerita + "\n";
-                });
-            } else if (fitur.nama === "Profil Instagram") {
-                pesan += "   Instagram Pria : " + fitur.data.pria + "\n";
-                pesan += "   Instagram Wanita : " + fitur.data.wanita + "\n";
-            } else if (fitur.nama === "Turut Mengundang" && fitur.data && !Array.isArray(fitur.data)) {
-                pesan += formatPesanTurutMengundang(fitur.data);
-            } else if (fitur.data) {
-                pesan += "   Detail : " + fitur.data + "\n";
-            }
-        });
-    }
-
-    pesan += "\n";
-
-
-    pesan +=
-        buatDataUtama();
-
-
-    /* =========================================
-       ACARA TAMBAHAN
-    ========================================= */
-
-    const acaraTambahan =
-        ambilAcaraTambahan();
-
-
-    if (
-        acaraTambahan.length > 0
-    ) {
-
-        pesan +=
-            "\n\n*ACARA TAMBAHAN*\n";
-
-
-        acaraTambahan.forEach(
-            (acara, index) => {
-
-                pesan +=
-                    "\n" +
-                    (index + 1) +
-                    ". " +
-                    acara.nama +
-                    "\n";
-
-                pesan +=
-                    "Tanggal : " +
-                    acara.tanggal +
-                    "\n";
-
-                pesan +=
-                    "Waktu : " +
-                    acara.waktu +
-                    "\n";
-
-                pesan +=
-                    "Lokasi : " +
-                    acara.lokasi +
-                    "\n";
-
-                pesan +=
-                    "Alamat : " +
-                    acara.alamat +
-                    "\n";
-
-                pesan +=
-                    "Google Maps : " +
-                    acara.maps +
-                    "\n";
-
-            }
-        );
-
-    }
-
-
-    /* =========================================
-       REKENING
-    ========================================= */
-
-    const rekening =
-        ambilRekening();
-
-
-    if (
-        rekening.length > 0
-    ) {
-
-        pesan +=
-            "\n*REKENING / E-WALLET*\n";
-
-
-        rekening.forEach(
-            (rek, index) => {
-
-                pesan +=
-                    "\n" +
-                    (index + 1) +
-                    ". " +
-                    rek.jenis +
-                    "\n";
-
-                pesan +=
-                    "Nama : " +
-                    rek.nama +
-                    "\n";
-
-                pesan +=
-                    "Nomor : " +
-                    rek.nomor +
-                    "\n";
-
-                pesan +=
-                    "Atas Nama : " +
-                    rek.atasNama +
-                    "\n";
-
-            }
-        );
-
-    }
-
-/* =========================================
-   PEMBAYARAN
-========================================= */
-
-const metodePembayaran =
-    getValue("metodePembayaran");
-
-if (
-    metodePembayaran !== "-"
-) {
-
-    pesan +=
-        "\n*PEMBAYARAN*\n";
-
-
-    pesan +=
-        "Metode : " +
-        metodePembayaran +
-        "\n";
-
-
-    let pembayaranNama = "-";
-
-
-    if (
-        metodePembayaran === "Bank"
-    ) {
-
-        pembayaranNama =
-            getValue(
-                "bankPembayaran"
-            );
-
-    }
-
-    else if (
-        metodePembayaran === "E-Wallet"
-    ) {
-
-        pembayaranNama =
-            getValue(
-                "ewalletPembayaran"
-            );
-
-    }
-
-    else if (
-        metodePembayaran === "Shopee"
-    ) {
-
-        pembayaranNama =
-            "Shopee";
-
-    }
-
-    else if (
-        metodePembayaran === "QRIS"
-    ) {
-
-        pembayaranNama =
-            "QRIS";
-
-    }
-
-
-    pesan +=
-        "Pembayaran : " +
-        pembayaranNama +
-        "\n";
-
-
-    const nominal =
-        getValue(
-            "nominalPembayaran"
-        );
-
-
-    if (
-        nominal !== "-"
-    ) {
-
-        pesan +=
-            "Nominal : Rp " +
-            nominal +
-            "\n";
-
-    }
-
-
-    const namaPengirim =
-        getValue(
-            "namaPengirimPembayaran"
-        );
-
-
-    if (
-        namaPengirim !== "-"
-    ) {
-
-        pesan +=
-            "Nama Pengirim : " +
-            namaPengirim +
-            "\n";
-
-    }
-
-
-    const sudahBayar =
-        document.getElementById(
-            "sudahBayar"
-        );
-
-
-    pesan +=
-        "Status : " +
-        (
-            sudahBayar?.checked
-            ?
-            "Sudah melakukan pembayaran"
-            :
-            "Belum melakukan pembayaran"
-        ) +
-        "\n";
-
-
-    const bukti =
-        document.getElementById(
-            "buktiPembayaran"
-        );
-
-
-    pesan +=
-        "\n*BUKTI PEMBAYARAN*\n";
-
-
-    if (
-        bukti?.files?.length
-    ) {
-
-        pesan +=
-            "Bukti sudah dipilih.\n";
-
-        pesan +=
-            "Silakan kirim foto bukti pembayaran di chat WhatsApp ini.\n";
-
-    }
-
-    else {
-
-        pesan +=
-            "Belum ada bukti pembayaran.\n";
-
-    }
-
-}
-    /* =========================================
-       KADO
-    ========================================= */
-
-    pesan +=
-        "\n*KIRIM KADO*\n";
-
-    pesan +=
-        getValue(
-            "alamatKado"
-        ) +
-        "\n";
-
-
-    /* =========================================
-       MUSIK
-    ========================================= */
-
-    pesan +=
-        "\n*MUSIK UNDANGAN*\n";
-
-
-    const musik =
-        document.querySelector(
-            'input[name="musik"]:checked'
-        );
-
-
-    if (!musik) {
-
-        pesan +=
-            "Belum dipilih\n";
-
-    }
-
-    else if (
-        musik.value ===
-        "Judul Lagu"
-    ) {
-
-        pesan +=
-            "Jenis : Judul Lagu\n";
-
-        pesan +=
-            "Judul : " +
-            getValue(
-                "judulLagu"
-            ) +
-            "\n";
-
-    }
-
-    else if (
-        musik.value ===
-        "Link YouTube"
-    ) {
-
-        pesan +=
-            "Jenis : Link YouTube\n";
-
-        pesan +=
-            "Link : " +
-            getValue(
-                "linkYoutube"
-            ) +
-            "\n";
-
-    }
-
-    else {
-
-        pesan +=
-            "Tidak menggunakan musik\n";
-
-    }
-
-
-    /* =========================================
-       CATATAN
-    ========================================= */
-
-    pesan +=
-        "\n*CATATAN TAMBAHAN*\n";
-
-    pesan +=
-        getValue(
-            "catatan"
-        );
-
-
-    pesan +=
-        "\n\n━━━━━━━━━━━━━━━━━━━━";
-
-
-    /* =========================================
-       OPEN WHATSAPP
-    ========================================= */
-
-    const url =
-        "https://wa.me/" +
-        NOMOR_ADMIN +
-        "?text=" +
-        encodeURIComponent(
-            pesan
-        );
-
-
-    window.open(
-        url,
-        "_blank"
-    );
-
+        sinkronSemua();
+        return true;
+    } catch { return false; }
 }
 
+function resetDraft() {
+    localStorage.removeItem(DRAFT_KEY);
+    location.reload();
+}
 
-const observerHari = new MutationObserver(() => {
-    pasangAutoHari();
-});
-observerHari.observe(document.body, {
-    childList: true,
-    subtree: true
-});
-</script>
+document.addEventListener("input", () => { sinkronSemua(); simpanDraft(); });
+document.addEventListener("change", () => { sinkronSemua(); simpanDraft(); });
 
+document.addEventListener("DOMContentLoaded", () => {
+    ambilParameterKatalog();
+    if (!pilihKategoriDariURL()) muatDraft();
+    isiTemaDariKatalog();
+    sinkronSemua();
+});
+    </script>
+<!-- =====================================================================
+     MSA INVITATION — READY-TO-USE INVOICE ADD-ON v2 (HTML + CSS + JS)
+     Perbaikan:
+     1. Hapus duplikasi — hanya 1 invoice yang bisa tampil & tercetak.
+     2. Perbaiki @media print agar cetak / Simpan PDF pas 1 halaman saja (tidak jadi 9 halaman).
+     3. Tambah tombol "Simpan PDF / Cetak" (window.print() dengan Save as PDF) & tombol "Unduh Gambar (PNG)" opsional.
+     ===================================================================== -->
+
+<section id="msa-invoice-box" class="msa-invoice-box" style="display:none;">
+  <div class="msa-inv-header">
+    <div>
+      <div class="msa-inv-brand">MSA INVITATION</div>
+      <div class="msa-inv-sub">IG: @msa_invitation &bull; msainvitation-co-id.vercel.app</div>
+    </div>
+    <div class="msa-inv-meta">
+      <div class="msa-inv-title">INVOICE</div>
+      <div id="inv-number" class="msa-inv-no"></div>
+      <span class="msa-inv-badge">Konfirmasi Pembayaran</span>
+    </div>
+  </div>
+
+  <div class="msa-inv-grid">
+    <div><strong>Tanggal:</strong> <span id="inv-date"></span></div>
+    <div><strong>Nama Pengirim:</strong> <span id="inv-sender"></span></div>
+    <div><strong>Total Transfer:</strong> <span id="inv-total" class="msa-inv-total"></span></div>
+    <div><strong>File Bukti:</strong> <span id="inv-filename"></span></div>
+  </div>
+
+  <div class="msa-inv-notes-wrap">
+    <strong>Catatan / Permintaan Khusus:</strong>
+    <div id="inv-notes" class="msa-inv-notes">-</div>
+  </div>
+
+  <div id="inv-preview-wrap" class="msa-inv-preview-wrap" style="display:none;">
+    <strong>Preview Bukti Transfer:</strong>
+    <div class="msa-inv-preview-box">
+      <img id="inv-preview-img" alt="Bukti Transfer" class="msa-inv-preview-img">
+    </div>
+  </div>
+
+  <div class="msa-inv-warning">
+    Invoice ini terbit otomatis berdasarkan konfirmasi pembayaran Anda. Jika ada ketidaksesuaian mutasi, admin akan menghubungi Anda sebelum proses dilanjutkan.
+  </div>
+
+  <div class="msa-inv-actions">
+    <button type="button" id="inv-print-btn" class="msa-inv-btn-outline">Simpan PDF / Cetak</button>
+    <a id="inv-wa-link" target="_blank" rel="noopener" class="msa-inv-btn-wa">Kirim Ringkasan ke WhatsApp</a>
+  </div>
+</section>
+
+<style>
+  .msa-invoice-box {
+    max-width: 720px;
+    margin: 24px auto;
+    border: 1px solid #d0d7de;
+    border-radius: 12px;
+    padding: 20px;
+    background: #ffffff;
+    color: #1c252c;
+    font-family: system-ui, -apple-system, sans-serif;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  }
+  .msa-inv-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 2px solid #1f4e5f;
+    padding-bottom: 12px;
+  }
+  .msa-inv-brand {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1f4e5f;
+  }
+  .msa-inv-sub,
+  .msa-inv-no {
+    font-size: 12px;
+    color: #57606a;
+  }
+  .msa-inv-meta {
+    text-align: right;
+  }
+  .msa-inv-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .msa-inv-badge {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    background: #e6f4ea;
+    color: #137333;
+  }
+  .msa-inv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px 14px;
+    margin-top: 14px;
+    font-size: 13px;
+  }
+  .msa-inv-total {
+    font-weight: 700;
+    color: #1f4e5f;
+  }
+  .msa-inv-notes-wrap,
+  .msa-inv-preview-wrap {
+    margin-top: 12px;
+    font-size: 13px;
+  }
+  .msa-inv-notes {
+    margin-top: 4px;
+    padding: 10px;
+    background: #f4f7f9;
+    border-radius: 8px;
+    white-space: pre-line;
+  }
+  .msa-inv-preview-box {
+    margin-top: 6px;
+  }
+  .msa-inv-preview-img {
+    max-width: 240px;
+    max-height: 220px;
+    border-radius: 8px;
+    border: 1px solid #d0d7de;
+    object-fit: contain;
+  }
+  .msa-inv-warning {
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fff8e6;
+    border: 1px solid #f0d58c;
+    font-size: 12px;
+    color: #6b4e00;
+  }
+  .msa-inv-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .msa-inv-btn-outline {
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #1f4e5f;
+    background: #ffffff;
+    color: #1f4e5f;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .msa-inv-btn-wa {
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: #16a34a;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Perbaikan cetak agar hanya 1 halaman bersih (bukan 9 halaman) */
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+    html, body {
+      height: auto !important;
+      overflow: visible !important;
+      background: #ffffff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    body > *:not(#msa-invoice-box) {
+      display: none !important;
+    }
+    #msa-invoice-box {
+      display: block !important;
+      position: static !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 18px !important;
+      border: 1px solid #d0d7de !important;
+      box-shadow: none !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+    }
+    #inv-print-btn,
+    #inv-wa-link,
+    .msa-inv-actions {
+      display: none !important;
+    }
+  }
+</style>
 
 <script>
-function renderRingkasanPesananMsainvitation() {
-    const box = document.getElementById("ringkasanIsiMsainvitation");
-    const totalBox = document.getElementById("ringkasanTotalMsainvitation");
-    if (!box || !totalBox) return;
+(function () {
+  // Cegah script jalan ganda
+  if (window.__msaInvoiceInitialized) return;
+  window.__msaInvoiceInitialized = true;
 
-    const paket = document.querySelector('input[name="paketUndangan"]:checked');
+  const WA_ADMIN = "6281261233730"; // Ganti dengan nomor WA admin (format 62...)
 
-    const packageNames = {
-        "Basic": "Basic",
-        "Premium": "Premium",
-        "Exclusive / Full Fitur": "Exclusive"
-    };
+  function cariElemen() {
+    const senderInput =
+      document.getElementById("namaPengirim") ||
+      document.getElementById("pengirim") ||
+      document.querySelector('input[name*="pengirim" i]') ||
+      document.querySelector('input[id*="pengirim" i]') ||
+      document.querySelector('input[placeholder*="pemilik rekening" i]') ||
+      document.querySelector('input[placeholder*="pengirim" i]');
 
-    const packagePrices = {
-        "Basic": 55000,
-        "Premium": 80000,
-        "Exclusive / Full Fitur": 130000
-    };
+    const allFileInputs = Array.from(document.querySelectorAll('input[type="file"]'));
+    const fileInput = allFileInputs[0] || null;
 
-    let total = paket ? (packagePrices[paket.value] || 0) : 0;
-    let rows = [];
+    const allCheckboxes = Array.from(document.querySelectorAll('input[type="checkbox"]'));
+    const checkbox =
+      allCheckboxes.find((cb) => {
+        const text = (
+          cb.closest("label")?.innerText ||
+          cb.parentElement?.innerText ||
+          ""
+        ).toLowerCase();
+        return text.includes("sudah melakukan pembayaran");
+      }) ||
+      allCheckboxes[allCheckboxes.length - 1] ||
+      null;
 
-    if (paket) {
-        const hargaPaket = packagePrices[paket.value] || 0;
-        rows.push(
-            "<div style='display:flex;justify-content:space-between;margin-bottom:6px;gap:10px;'>" +
-            "<span>Paket " + (packageNames[paket.value] || paket.value) + "</span>" +
-            "<strong>Rp" + hargaPaket.toLocaleString("id-ID") + "</strong></div>"
-        );
-    }
-
-    const addonInputs = document.querySelectorAll(
-        '#paidAddonBox input[name="fiturTambahanBerbayar"]:checked, ' +
-        '#exclusiveBox input[name="fiturTambahanBerbayar"]:checked'
+    const notesInput = document.querySelector("textarea");
+    const submitBtn = Array.from(document.querySelectorAll("button")).find((b) =>
+      /cek\s*&\s*kirim/i.test(b.textContent || "")
     );
 
-    addonInputs.forEach(cb => {
-        const harga = Number(cb.dataset.harga || 0);
-        let jumlah = 1;
+    return { senderInput, fileInput, allFileInputs, checkbox, notesInput, submitBtn };
+  }
 
-        // Gunakan field jumlah yang memang sudah ada pada form.
-        if (cb.value === "Galeri Foto" || cb.value === "Foto Tambahan") {
-            const field =
-                document.getElementById("jumlahFotoTambahan") ||
-                document.querySelector('[name="jumlahFotoTambahan"]');
-            if (field) jumlah = Number(field.value || 1);
-        }
+  function ambilTotalTransfer() {
+    const text = document.body.innerText || "";
+    const match =
+      text.match(/Total Transfer[^\n]*\n?\s*(Rp[\d.,]+)/i) ||
+      text.match(/Termasuk kode unik[^\n]*\n?\s*(Rp[\d.,]+)/i);
+    if (match && match[1]) return match[1].trim();
+    const fallback = Array.from(document.querySelectorAll("button, div, span, strong"))
+      .map((el) => (el.textContent || "").trim())
+      .find((t) => /^Rp\s?\d[\d.,]*$/.test(t));
+    return fallback || "Rp0";
+  }
 
-        if (cb.value === "Rekening Tambahan") {
-            const jumlahRekening = document.querySelectorAll(".rekening-box").length;
-            jumlah = jumlahRekening > 0 ? jumlahRekening : 1;
-        }
+  function pasangListener() {
+    const { senderInput, fileInput, allFileInputs, checkbox, notesInput, submitBtn } = cariElemen();
+    const box = document.getElementById("msa-invoice-box");
+    if (!box || !submitBtn || submitBtn.dataset.msaInvBound) return;
 
-        jumlah = Math.max(1, jumlah);
-        const subtotal = harga * jumlah;
-        total += subtotal;
+    // Pastikan box berada langsung di bawah body agar CSS @media print bekerja sempurna (1 halaman)
+    if (box.parentElement !== document.body) {
+      document.body.appendChild(box);
+    }
 
-        const label = cb.value + (jumlah > 1 ? " (" + jumlah + ")" : "");
-        rows.push(
-            "<div style='display:flex;justify-content:space-between;margin-bottom:6px;gap:10px;'>" +
-            "<span>" + label + "</span>" +
-            "<strong>Rp" + subtotal.toLocaleString("id-ID") + "</strong></div>"
-        );
+    submitBtn.dataset.msaInvBound = "1";
+    submitBtn.addEventListener("click", function () {
+      const previewText = document.body.innerText || "";
+      const senderRaw = senderInput ? senderInput.value.trim() : "";
+      const previewSender = previewText.match(/Pengirim:\s*([^\n]+)/i)?.[1]?.trim() || "";
+      const finalSender = senderRaw || previewSender;
+
+      const file =
+        (allFileInputs || []).map((inp) => inp.files && inp.files[0]).find(Boolean) || null;
+      const hasPreviewProof = /bukti[^\n]*file dipilih/i.test(previewText);
+
+      const hasPreviewPaid = /status:\s*sudah bayar/i.test(previewText);
+      const isPaid = Boolean(checkbox && checkbox.checked) || hasPreviewPaid;
+      const notes = notesInput && notesInput.value.trim() ? notesInput.value.trim() : "-";
+
+      if (!finalSender) {
+        alert("Silakan isi Nama Pengirim terlebih dahulu.");
+        if (senderInput) senderInput.focus();
+        return;
+      }
+      if (!file && !hasPreviewProof) {
+        alert("Silakan upload bukti pembayaran terlebih dahulu.");
+        if (fileInput) fileInput.focus();
+        return;
+      }
+      if (!isPaid) {
+        alert("Silakan centang 'Saya sudah melakukan pembayaran'.");
+        if (checkbox) checkbox.focus();
+        return;
+      }
+
+      const now = new Date();
+      const ymd = now.toISOString().slice(0, 10).replace(/-/g, "");
+      const rand = String(Math.floor(100 + Math.random() * 900));
+      const invNo = "INV/MSA/" + ymd + "/" + rand;
+      const totalText = ambilTotalTransfer();
+      const tglText = now.toLocaleDateString("id-ID", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+      });
+      const fileName = file ? file.name : "File dipilih (cek di preview/WA)";
+
+      document.getElementById("inv-number").textContent = invNo;
+      document.getElementById("inv-date").textContent = tglText;
+      document.getElementById("inv-sender").textContent = finalSender;
+      document.getElementById("inv-total").textContent = totalText;
+      document.getElementById("inv-filename").textContent = fileName;
+      document.getElementById("inv-notes").textContent = notes;
+
+      const previewWrap = document.getElementById("inv-preview-wrap");
+      const previewImg = document.getElementById("inv-preview-img");
+      if (file && file.type && file.type.startsWith("image/")) {
+        previewImg.src = URL.createObjectURL(file);
+        previewWrap.style.display = "block";
+      } else {
+        previewWrap.style.display = "none";
+      }
+
+      const waText = [
+        "Halo Admin *MSA Invitation*, saya sudah konfirmasi order:",
+        "• No. Invoice: " + invNo,
+        "• Tanggal: " + tglText,
+        "• Nama Pengirim: " + finalSender,
+        "• Total Transfer: " + totalText,
+        "• Catatan: " + notes,
+        "(Bukti transfer: " + fileName + " — saya lampirkan di chat ini)",
+      ].join("\n");
+
+      document.getElementById("inv-wa-link").href =
+        "https://wa.me/" + WA_ADMIN + "?text=" + encodeURIComponent(waText);
+
+      try {
+        box.style.display = "block";
+        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } catch (err) {
+        box.style.display = "block";
+      }
     });
 
-    box.innerHTML = rows.length
-        ? rows.join("")
-        : "<div style='font-size:13px;color:#777;'>Belum ada paket atau fitur tambahan yang dipilih.</div>";
-
-    totalBox.textContent = "Rp" + total.toLocaleString("id-ID");
-
-    document.querySelectorAll('input[name="paketUndangan"]').forEach(radio => {
-        const card = radio.closest(".package-option");
-        if (card) {
-            card.classList.toggle("selected-msainvitation", radio.checked);
-        }
-    });
-}
-
-document.addEventListener("change", function(e) {
-    if (
-        e.target.matches('input[name="paketUndangan"]') ||
-        e.target.matches('#paidAddonBox input[name="fiturTambahanBerbayar"]') ||
-        e.target.matches('#exclusiveBox input[name="fiturTambahanBerbayar"]')
-    ) {
-        setTimeout(renderRingkasanPesananMsainvitation, 50);
+    const printBtn = document.getElementById("inv-print-btn");
+    if (printBtn && !printBtn.dataset.bound) {
+      printBtn.dataset.bound = "1";
+      printBtn.addEventListener("click", function () {
+        window.print();
+      });
     }
-});
+  }
 
-document.addEventListener("input", function(e) {
-    if (
-        e.target.id === "jumlahFotoTambahan"
-    ) {
-        setTimeout(renderRingkasanPesananMsainvitation, 50);
-    }
-});
-
-document.addEventListener("DOMContentLoaded", function() {
-    setTimeout(renderRingkasanPesananMsainvitation, 100);
-});
+  document.addEventListener("DOMContentLoaded", pasangListener);
+  window.addEventListener("load", pasangListener);
+})();
 </script>
-
 </body>
 </html>
