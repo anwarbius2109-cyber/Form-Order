@@ -1629,12 +1629,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     submitBtn.dataset.msaInvBound = "1";
     submitBtn.addEventListener("click", function () {
-      const sender = senderInput ? senderInput.value.trim() : "";
+      const senderRaw = senderInput ? senderInput.value.trim() : "";
       const file = fileInput && fileInput.files ? fileInput.files[0] : null;
       const isPaid = checkbox ? Boolean(checkbox.checked) : false;
       const notes = notesInput && notesInput.value.trim() ? notesInput.value.trim() : "-";
 
-      if (!sender) {
+      const previewText = document.body.innerText || "";
+      const previewSender =
+        previewText.match(/Pengirim:\s*([^\n]+)/i)?.[1]?.trim() || "";
+      const finalSender = senderRaw || previewSender;
+
+      if (!finalSender) {
         alert("Silakan isi Nama Pengirim terlebih dahulu.");
         if (senderInput) senderInput.focus();
         return;
@@ -1663,7 +1668,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       document.getElementById("inv-number").textContent = invNo;
       document.getElementById("inv-date").textContent = tglText;
-      document.getElementById("inv-sender").textContent = sender;
+      document.getElementById("inv-sender").textContent = finalSender;
       document.getElementById("inv-total").textContent = totalText;
       document.getElementById("inv-filename").textContent = file.name;
       document.getElementById("inv-notes").textContent = notes;
