@@ -1549,8 +1549,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <section id="msa-invoice-box" class="msa-invoice-box" style="display:none;">
   <div class="msa-inv-header">
-    <div>
-      <div>
+    <div class="msa-inv-brand-wrap">
       <div class="msa-inv-brand">MSA INVITATION</div>
       <div class="msa-inv-sub">WhatsApp 0812-6123-3730 &bull; https://msainvitation.vercel.app/</div>
       <div class="msa-inv-contact">Gampong Blang Pante, Aceh Utara &bull; Anwarbius2109@gmail.com</div>
@@ -1607,9 +1606,12 @@ document.addEventListener("DOMContentLoaded", () => {
     justify-content: space-between;
     align-items: flex-start;
     gap: 12px;
-    flex-wrap: wrap;
     border-bottom: 2px solid #1f4e5f;
     padding-bottom: 12px;
+  }
+  .msa-inv-brand-wrap {
+    flex: 1 1 auto;
+    min-width: 0;
   }
   .msa-inv-brand {
     font-size: 18px;
@@ -1628,6 +1630,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   .msa-inv-meta {
     text-align: right;
+    flex-shrink: 0;
   }
   .msa-inv-title {
     font-size: 16px;
@@ -1646,7 +1649,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   .msa-inv-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px 14px;
     margin-top: 14px;
     font-size: 13px;
@@ -1702,7 +1705,6 @@ document.addEventListener("DOMContentLoaded", () => {
     cursor: pointer;
   }
 
-  /* Cetak / Simpan PDF pas 1 halaman */
   @media print {
     @page {
       size: A4 portrait;
