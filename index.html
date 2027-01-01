@@ -1630,7 +1630,9 @@ document.addEventListener("DOMContentLoaded", () => {
     submitBtn.dataset.msaInvBound = "1";
     submitBtn.addEventListener("click", function () {
       const senderRaw = senderInput ? senderInput.value.trim() : "";
-      const file = fileInput && fileInput.files ? fileInput.files[0] : null;
+      const allFileInputs = Array.from(document.querySelectorAll('input[type="file"]'));
+      const file =
+        allFileInputs.map((inp) => inp.files && inp.files[0]).find(Boolean) || null;
       const isPaid = checkbox ? Boolean(checkbox.checked) : false;
       const notes = notesInput && notesInput.value.trim() ? notesInput.value.trim() : "-";
 
@@ -1638,13 +1640,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const previewSender =
         previewText.match(/Pengirim:\s*([^\n]+)/i)?.[1]?.trim() || "";
       const finalSender = senderRaw || previewSender;
+      const hasPreviewProof = /bukti[^\n]*file dipilih/i.test(previewText);
 
       if (!finalSender) {
         alert("Silakan isi Nama Pengirim terlebih dahulu.");
         if (senderInput) senderInput.focus();
         return;
       }
-      if (!file) {
+      if (!file && !hasPreviewProof) {
         alert("Silakan upload bukti pembayaran terlebih dahulu.");
         if (fileInput) fileInput.focus();
         return;
