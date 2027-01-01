@@ -1540,8 +1540,13 @@ document.addEventListener("DOMContentLoaded", () => {
 });
     </script>
 <!-- =====================================================================
-     MSA INVITATION — INVOICE ADD-ON (TANPA TOMBOL WA)
+     MSA INVITATION — INVOICE ADD-ON v2 CLEAN (1 HALAMAN, TANPA TOMBOL WA)
+     Cara pakai:
+     1. Hapus blok invoice lama di index.html (sebelum </body>).
+     2. Tempel seluruh isi ini tepat sebelum </body>.
+     3. Commit di GitHub lalu tunggu redeploy Vercel.
      ===================================================================== -->
+
 <section id="msa-invoice-box" class="msa-invoice-box" style="display:none;">
   <div class="msa-inv-header">
     <div>
@@ -1604,10 +1609,24 @@ document.addEventListener("DOMContentLoaded", () => {
     border-bottom: 2px solid #1f4e5f;
     padding-bottom: 12px;
   }
-  .msa-inv-brand { font-size: 18px; font-weight: 700; color: #1f4e5f; }
-  .msa-inv-sub, .msa-inv-no { font-size: 12px; color: #57606a; }
-  .msa-inv-meta { text-align: right; }
-  .msa-inv-title { font-size: 16px; font-weight: 700; letter-spacing: 1px; }
+  .msa-inv-brand {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1f4e5f;
+  }
+  .msa-inv-sub,
+  .msa-inv-no {
+    font-size: 12px;
+    color: #57606a;
+  }
+  .msa-inv-meta {
+    text-align: right;
+  }
+  .msa-inv-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
   .msa-inv-badge {
     display: inline-block;
     margin-top: 4px;
@@ -1625,8 +1644,15 @@ document.addEventListener("DOMContentLoaded", () => {
     margin-top: 14px;
     font-size: 13px;
   }
-  .msa-inv-total { font-weight: 700; color: #1f4e5f; }
-  .msa-inv-notes-wrap, .msa-inv-preview-wrap { margin-top: 12px; font-size: 13px; }
+  .msa-inv-total {
+    font-weight: 700;
+    color: #1f4e5f;
+  }
+  .msa-inv-notes-wrap,
+  .msa-inv-preview-wrap {
+    margin-top: 12px;
+    font-size: 13px;
+  }
   .msa-inv-notes {
     margin-top: 4px;
     padding: 10px;
@@ -1634,10 +1660,12 @@ document.addEventListener("DOMContentLoaded", () => {
     border-radius: 8px;
     white-space: pre-line;
   }
-  .msa-inv-preview-box { margin-top: 6px; }
+  .msa-inv-preview-box {
+    margin-top: 6px;
+  }
   .msa-inv-preview-img {
-    max-width: 220px;
-    max-height: 180px;
+    max-width: 240px;
+    max-height: 220px;
     border-radius: 8px;
     border: 1px solid #d0d7de;
     object-fit: contain;
@@ -1651,7 +1679,12 @@ document.addEventListener("DOMContentLoaded", () => {
     font-size: 12px;
     color: #6b4e00;
   }
-  .msa-inv-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .msa-inv-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
   .msa-inv-btn-outline {
     padding: 10px 14px;
     border-radius: 8px;
@@ -1661,30 +1694,48 @@ document.addEventListener("DOMContentLoaded", () => {
     font-weight: 600;
     cursor: pointer;
   }
+
+  /* Cetak / Simpan PDF pas 1 halaman */
   @media print {
-    @page { size: A4 portrait; margin: 10mm; }
-    html, body { height: auto !important; overflow: hidden !important; }
-    body * { visibility: hidden !important; }
-    #msa-invoice-box, #msa-invoice-box * { visibility: visible !important; }
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+    html, body {
+      height: auto !important;
+      overflow: visible !important;
+      background: #ffffff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    body > *:not(#msa-invoice-box) {
+      display: none !important;
+    }
     #msa-invoice-box {
       display: block !important;
-      position: fixed !important;
-      left: 0; top: 0; right: 0;
-      width: auto !important;
+      position: static !important;
+      width: 100% !important;
       max-width: 100% !important;
       margin: 0 !important;
-      padding: 16px !important;
-      box-shadow: none !important;
+      padding: 18px !important;
       border: 1px solid #d0d7de !important;
+      box-shadow: none !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
     }
-    .msa-inv-actions { display: none !important; }
+    .msa-inv-actions {
+      display: none !important;
+    }
   }
 </style>
 
 <script>
 (function () {
-  if (window.__msaInvoiceCleanBound) return;
-  window.__msaInvoiceCleanBound = true;
+  if (window.__msaInvoiceV2CleanBound) return;
+  window.__msaInvoiceV2CleanBound = true;
+
+  let cachedProofDataUrl = "";
+  let cachedProofName = "";
 
   function cariElemen() {
     const senderInput =
@@ -1701,9 +1752,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const allCheckboxes = Array.from(document.querySelectorAll('input[type="checkbox"]'));
     const checkbox =
       allCheckboxes.find((cb) => {
-        const text = (cb.closest("label")?.innerText || cb.parentElement?.innerText || "").toLowerCase();
+        const text = (
+          cb.closest("label")?.innerText ||
+          cb.parentElement?.innerText ||
+          ""
+        ).toLowerCase();
         return text.includes("sudah melakukan pembayaran");
-      }) || allCheckboxes[allCheckboxes.length - 1] || null;
+      }) ||
+      allCheckboxes[allCheckboxes.length - 1] ||
+      null;
 
     const notesInput = document.querySelector("textarea");
     const submitBtn = Array.from(document.querySelectorAll("button")).find((b) =>
@@ -1711,6 +1768,24 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     return { senderInput, fileInput, allFileInputs, checkbox, notesInput, submitBtn };
+  }
+
+  function cacheFileProof(file) {
+    if (!file) return;
+    cachedProofName = file.name || "Bukti Pembayaran";
+    const isImage =
+      (file.type && file.type.startsWith("image/")) ||
+      /\.(jpe?g|png|gif|webp|bmp)$/i.test(file.name || "");
+    if (!isImage) return;
+    try {
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        if (ev && ev.target && typeof ev.target.result === "string") {
+          cachedProofDataUrl = ev.target.result;
+        }
+      };
+      reader.readAsDataURL(file);
+    } catch (_) {}
   }
 
   function ambilTotalTransfer() {
@@ -1722,7 +1797,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (match && match[1]) return match[1].trim();
       const fallback = Array.from(document.querySelectorAll("button, div, span, strong"))
         .map((el) => (el.textContent || "").trim())
-        .find((t) => /^Rp\s?\d[\d.,]*$/.test(t));
+        .find((t) => /^Rp\s?\\d[\\d.,]*$/.test(t));
       return fallback || "Rp0";
     } catch (_) {
       return "Rp0";
@@ -1733,9 +1808,20 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       const { senderInput, fileInput, allFileInputs, checkbox, notesInput, submitBtn } = cariElemen();
       const box = document.getElementById("msa-invoice-box");
-      if (!box || !submitBtn || submitBtn.dataset.msaInvCleanBound) return;
 
-      submitBtn.dataset.msaInvCleanBound = "1";
+      (allFileInputs || []).forEach((inp) => {
+        if (!inp.dataset.msaProofCached) {
+          inp.dataset.msaProofCached = "1";
+          inp.addEventListener("change", function () {
+            const f = inp.files && inp.files[0];
+            if (f) cacheFileProof(f);
+          });
+        }
+      });
+
+      if (!box || !submitBtn || submitBtn.dataset.msaInvV2CleanBound) return;
+
+      submitBtn.dataset.msaInvV2CleanBound = "1";
       submitBtn.addEventListener("click", function () {
         try {
           const previewText = document.body.innerText || "";
@@ -1743,8 +1829,12 @@ document.addEventListener("DOMContentLoaded", () => {
           const previewSender = previewText.match(/Pengirim:\s*([^\n]+)/i)?.[1]?.trim() || "";
           const finalSender = senderRaw || previewSender;
 
-          const file = (allFileInputs || []).map((inp) => inp.files && inp.files[0]).find(Boolean) || null;
-          const hasPreviewProof = /bukti[^\n]*file dipilih/i.test(previewText);
+          const latestInputs = Array.from(document.querySelectorAll('input[type="file"]'));
+          const file =
+            latestInputs.map((inp) => inp.files && inp.files[0]).find(Boolean) || null;
+          if (file) cacheFileProof(file);
+
+          const hasPreviewProof = /bukti[^\n]*file dipilih/i.test(previewText) || Boolean(cachedProofDataUrl);
           const hasPreviewPaid = /status:\s*sudah bayar/i.test(previewText);
           const isPaid = Boolean(checkbox && checkbox.checked) || hasPreviewPaid;
           const notes = notesInput && String(notesInput.value || "").trim() ? String(notesInput.value).trim() : "-";
@@ -1775,7 +1865,7 @@ document.addEventListener("DOMContentLoaded", () => {
             month: "2-digit",
             year: "numeric",
           });
-          const fileName = file ? file.name : "File dipilih (cek di preview/WA)";
+          const fileName = (file && file.name) || cachedProofName || "File dipilih";
 
           document.getElementById("inv-number").textContent = invNo;
           document.getElementById("inv-date").textContent = tglText;
@@ -1786,10 +1876,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
           const previewWrap = document.getElementById("inv-preview-wrap");
           const previewImg = document.getElementById("inv-preview-img");
-          if (file && file.type && file.type.startsWith("image/")) {
-            previewImg.src = URL.createObjectURL(file);
+          const isImageFile = Boolean(
+            file &&
+              ((file.type && file.type.startsWith("image/")) ||
+                /\.(jpe?g|png|gif|webp|bmp)$/i.test(file.name || ""))
+          );
+
+          if (file && isImageFile) {
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+              const src = ev && ev.target && ev.target.result ? ev.target.result : "";
+              if (src) {
+                cachedProofDataUrl = src;
+                previewImg.src = src;
+                previewWrap.style.display = "block";
+              }
+            };
+            reader.readAsDataURL(file);
+          } else if (cachedProofDataUrl) {
+            previewImg.src = cachedProofDataUrl;
             previewWrap.style.display = "block";
           } else {
+            previewImg.removeAttribute("src");
             previewWrap.style.display = "none";
           }
 
