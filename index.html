@@ -1539,54 +1539,186 @@ document.addEventListener("DOMContentLoaded", () => {
     sinkronSemua();
 });
 </script>
-    <section id="msa-invoice-box" style="display:none;max-width:760px;margin:24px auto;border:1px solid #d0d7de;border-radius:12px;padding:20px;background:#ffffff;color:#1c252c;font-family:system-ui,-apple-system,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.06);">
-  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;border-bottom:2px solid #1f4e5f;padding-bottom:12px;">
+    <!-- =====================================================================
+     MSA INVITATION — READY-TO-USE INVOICE ADD-ON (HTML + CSS + JS)
+     Cara pakai:
+     1. Ganti WA_ADMIN di bawah dengan nomor WA Anda (format 62..., tanpa +).
+     2. Salin seluruh isi file ini dan tempel tepat SEBELUM </body> di index.html.
+     3. Commit di GitHub lalu tunggu redeploy Vercel.
+     ===================================================================== -->
+
+<section id="msa-invoice-box" class="msa-invoice-box" style="display:none;">
+  <div class="msa-inv-header">
     <div>
-      <div style="font-size:18px;font-weight:700;color:#1f4e5f;">MSA INVITATION</div>
-      <div style="font-size:12px;color:#57606a;">IG: @msa_invitation • msainvitation-co-id.vercel.app</div>
+      <div class="msa-inv-brand">MSA INVITATION</div>
+      <div class="msa-inv-sub">IG: @msa_invitation &bull; msainvitation-co-id.vercel.app</div>
     </div>
-    <div style="text-align:right;">
-      <div style="font-size:16px;font-weight:700;letter-spacing:1px;">INVOICE</div>
-      <div id="inv-number" style="font-size:12px;color:#57606a;"></div>
-      <span style="display:inline-block;margin-top:4px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;background:#e6f4ea;color:#137333;">Konfirmasi Pembayaran</span>
+    <div class="msa-inv-meta">
+      <div class="msa-inv-title">INVOICE</div>
+      <div id="inv-number" class="msa-inv-no"></div>
+      <span class="msa-inv-badge">Konfirmasi Pembayaran</span>
     </div>
   </div>
 
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px;font-size:13px;">
+  <div class="msa-inv-grid">
     <div><strong>Tanggal:</strong> <span id="inv-date"></span></div>
     <div><strong>Nama Pengirim:</strong> <span id="inv-sender"></span></div>
-    <div><strong>Total Transfer:</strong> <span id="inv-total" style="font-weight:700;color:#1f4e5f;"></span></div>
+    <div><strong>Total Transfer:</strong> <span id="inv-total" class="msa-inv-total"></span></div>
     <div><strong>File Bukti:</strong> <span id="inv-filename"></span></div>
   </div>
 
-  <div style="margin-top:12px;font-size:13px;">
+  <div class="msa-inv-notes-wrap">
     <strong>Catatan / Permintaan Khusus:</strong>
-    <div id="inv-notes" style="margin-top:4px;padding:10px;background:#f4f7f9;border-radius:8px;white-space:pre-line;">-</div>
+    <div id="inv-notes" class="msa-inv-notes">-</div>
   </div>
 
-  <div id="inv-preview-wrap" style="margin-top:12px;display:none;">
-    <strong style="font-size:13px;">Preview Bukti Transfer:</strong>
-    <div style="margin-top:6px;">
-      <img id="inv-preview-img" alt="Bukti Transfer" style="max-width:260px;max-height:260px;border-radius:8px;border:1px solid #d0d7de;object-fit:contain;">
+  <div id="inv-preview-wrap" class="msa-inv-preview-wrap" style="display:none;">
+    <strong>Preview Bukti Transfer:</strong>
+    <div class="msa-inv-preview-box">
+      <img id="inv-preview-img" alt="Bukti Transfer" class="msa-inv-preview-img">
     </div>
   </div>
 
-  <div style="margin-top:14px;padding:10px 12px;border-radius:8px;background:#fff8e6;border:1px solid #f0d58c;font-size:12px;color:#6b4e00;">
+  <div class="msa-inv-warning">
     Invoice ini terbit otomatis berdasarkan konfirmasi pembayaran Anda. Jika ada ketidaksesuaian mutasi, admin akan menghubungi Anda sebelum proses dilanjutkan.
   </div>
 
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
-    <button type="button" id="inv-print-btn" style="padding:10px 14px;border-radius:8px;border:1px solid #1f4e5f;background:#fff;color:#1f4e5f;font-weight:600;cursor:pointer;">Cetak / Simpan PDF</button>
-    <a id="inv-wa-link" target="_blank" rel="noopener" style="padding:10px 16px;border-radius:8px;background:#16a34a;color:#fff;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;">Kirim Ringkasan ke WhatsApp</a>
+  <div class="msa-inv-actions">
+    <button type="button" id="inv-print-btn" class="msa-inv-btn-outline">Cetak / Simpan PDF</button>
+    <a id="inv-wa-link" target="_blank" rel="noopener" class="msa-inv-btn-wa">Kirim Ringkasan ke WhatsApp</a>
   </div>
 </section>
 
 <style>
+  .msa-invoice-box {
+    max-width: 760px;
+    margin: 24px auto;
+    border: 1px solid #d0d7de;
+    border-radius: 12px;
+    padding: 20px;
+    background: #ffffff;
+    color: #1c252c;
+    font-family: system-ui, -apple-system, sans-serif;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  }
+  .msa-inv-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 2px solid #1f4e5f;
+    padding-bottom: 12px;
+  }
+  .msa-inv-brand {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1f4e5f;
+  }
+  .msa-inv-sub,
+  .msa-inv-no {
+    font-size: 12px;
+    color: #57606a;
+  }
+  .msa-inv-meta {
+    text-align: right;
+  }
+  .msa-inv-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .msa-inv-badge {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    background: #e6f4ea;
+    color: #137333;
+  }
+  .msa-inv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+    font-size: 13px;
+  }
+  .msa-inv-total {
+    font-weight: 700;
+    color: #1f4e5f;
+  }
+  .msa-inv-notes-wrap,
+  .msa-inv-preview-wrap {
+    margin-top: 12px;
+    font-size: 13px;
+  }
+  .msa-inv-notes {
+    margin-top: 4px;
+    padding: 10px;
+    background: #f4f7f9;
+    border-radius: 8px;
+    white-space: pre-line;
+  }
+  .msa-inv-preview-box {
+    margin-top: 6px;
+  }
+  .msa-inv-preview-img {
+    max-width: 260px;
+    max-height: 260px;
+    border-radius: 8px;
+    border: 1px solid #d0d7de;
+    object-fit: contain;
+  }
+  .msa-inv-warning {
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fff8e6;
+    border: 1px solid #f0d58c;
+    font-size: 12px;
+    color: #6b4e00;
+  }
+  .msa-inv-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .msa-inv-btn-outline {
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #1f4e5f;
+    background: #ffffff;
+    color: #1f4e5f;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .msa-inv-btn-wa {
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: #16a34a;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+  }
   @media print {
     body * { visibility: hidden; }
-    #msa-invoice-box, #msa-invoice-box * { visibility: visible; }
-    #msa-invoice-box { position: fixed; left: 0; top: 0; width: 100%; border: none; box-shadow: none; }
-    #inv-print-btn, #inv-wa-link { display: none !important; }
+    .msa-invoice-box,
+    .msa-invoice-box * { visibility: visible; }
+    .msa-invoice-box {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+      border: none;
+      box-shadow: none;
+    }
+    #inv-print-btn,
+    #inv-wa-link { display: none !important; }
   }
 </style>
 
@@ -1602,19 +1734,36 @@ document.addEventListener("DOMContentLoaded", () => {
       document.querySelector('input[id*="pengirim" i]') ||
       document.querySelector('input[placeholder*="pemilik rekening" i]') ||
       document.querySelector('input[placeholder*="pengirim" i]');
-    const fileInput = document.querySelector('input[type="file"]');
-    const checkbox = document.querySelector('input[type="checkbox"]');
+
+    const allFileInputs = Array.from(document.querySelectorAll('input[type="file"]'));
+    const fileInput = allFileInputs[0] || null;
+
+    const allCheckboxes = Array.from(document.querySelectorAll('input[type="checkbox"]'));
+    const checkbox =
+      allCheckboxes.find((cb) => {
+        const text = (
+          cb.closest("label")?.innerText ||
+          cb.parentElement?.innerText ||
+          ""
+        ).toLowerCase();
+        return text.includes("sudah melakukan pembayaran");
+      }) ||
+      allCheckboxes[allCheckboxes.length - 1] ||
+      null;
+
     const notesInput = document.querySelector("textarea");
     const submitBtn = Array.from(document.querySelectorAll("button")).find((b) =>
       /cek\s*&\s*kirim/i.test(b.textContent || "")
     );
-    return { senderInput, fileInput, checkbox, notesInput, submitBtn };
+
+    return { senderInput, fileInput, allFileInputs, checkbox, notesInput, submitBtn };
   }
 
   function ambilTotalTransfer() {
+    const text = document.body.innerText || "";
     const match =
-      document.body.innerText.match(/Total Transfer[^\n]*\n?\s*(Rp[\d.,]+)/i) ||
-      document.body.innerText.match(/Termasuk kode unik[^\n]*\n?\s*(Rp[\d.,]+)/i);
+      text.match(/Total Transfer[^\n]*\n?\s*(Rp[\d.,]+)/i) ||
+      text.match(/Termasuk kode unik[^\n]*\n?\s*(Rp[\d.,]+)/i);
     if (match && match[1]) return match[1].trim();
     const fallback = Array.from(document.querySelectorAll("button, div, span, strong"))
       .map((el) => (el.textContent || "").trim())
@@ -1623,24 +1772,24 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function pasangListener() {
-    const { senderInput, fileInput, checkbox, notesInput, submitBtn } = cariElemen();
+    const { senderInput, fileInput, allFileInputs, checkbox, notesInput, submitBtn } = cariElemen();
     const box = document.getElementById("msa-invoice-box");
     if (!box || !submitBtn || submitBtn.dataset.msaInvBound) return;
 
     submitBtn.dataset.msaInvBound = "1";
     submitBtn.addEventListener("click", function () {
-      const senderRaw = senderInput ? senderInput.value.trim() : "";
-      const allFileInputs = Array.from(document.querySelectorAll('input[type="file"]'));
-      const file =
-        allFileInputs.map((inp) => inp.files && inp.files[0]).find(Boolean) || null;
-      const isPaid = checkbox ? Boolean(checkbox.checked) : false;
-      const notes = notesInput && notesInput.value.trim() ? notesInput.value.trim() : "-";
-
       const previewText = document.body.innerText || "";
-      const previewSender =
-        previewText.match(/Pengirim:\s*([^\n]+)/i)?.[1]?.trim() || "";
+      const senderRaw = senderInput ? senderInput.value.trim() : "";
+      const previewSender = previewText.match(/Pengirim:\s*([^\n]+)/i)?.[1]?.trim() || "";
       const finalSender = senderRaw || previewSender;
+
+      const file =
+        (allFileInputs || []).map((inp) => inp.files && inp.files[0]).find(Boolean) || null;
       const hasPreviewProof = /bukti[^\n]*file dipilih/i.test(previewText);
+
+      const hasPreviewPaid = /status:\s*sudah bayar/i.test(previewText);
+      const isPaid = Boolean(checkbox && checkbox.checked) || hasPreviewPaid;
+      const notes = notesInput && notesInput.value.trim() ? notesInput.value.trim() : "-";
 
       if (!finalSender) {
         alert("Silakan isi Nama Pengirim terlebih dahulu.");
@@ -1668,17 +1817,18 @@ document.addEventListener("DOMContentLoaded", () => {
         month: "2-digit",
         year: "numeric",
       });
+      const fileName = file ? file.name : "File dipilih (cek di preview/WA)";
 
       document.getElementById("inv-number").textContent = invNo;
       document.getElementById("inv-date").textContent = tglText;
       document.getElementById("inv-sender").textContent = finalSender;
       document.getElementById("inv-total").textContent = totalText;
-      document.getElementById("inv-filename").textContent = file.name;
+      document.getElementById("inv-filename").textContent = fileName;
       document.getElementById("inv-notes").textContent = notes;
 
       const previewWrap = document.getElementById("inv-preview-wrap");
       const previewImg = document.getElementById("inv-preview-img");
-      if (file.type && file.type.startsWith("image/")) {
+      if (file && file.type && file.type.startsWith("image/")) {
         previewImg.src = URL.createObjectURL(file);
         previewWrap.style.display = "block";
       } else {
@@ -1692,14 +1842,18 @@ document.addEventListener("DOMContentLoaded", () => {
         "• Nama Pengirim: " + finalSender,
         "• Total Transfer: " + totalText,
         "• Catatan: " + notes,
-        "(Bukti transfer: " + file.name + " — saya lampirkan di chat ini)",
+        "(Bukti transfer: " + fileName + " — saya lampirkan di chat ini)",
       ].join("\n");
 
       document.getElementById("inv-wa-link").href =
         "https://wa.me/" + WA_ADMIN + "?text=" + encodeURIComponent(waText);
 
-      box.style.display = "block";
-      box.scrollIntoView({ behavior: "smooth", block: "start" });
+      try {
+        box.style.display = "block";
+        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } catch (err) {
+        box.style.display = "block";
+      }
     });
 
     const printBtn = document.getElementById("inv-print-btn");
