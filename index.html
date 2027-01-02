@@ -549,7 +549,18 @@ function fallbackAssetImage(img) {
     } catch (_) {}
     img.style.display = "none";
 }
-
+    
+function updatePosterByPackage(paket) {
+    const img = document.getElementById("packagePoster") || document.querySelector("#formDinamis .package-poster");
+    if (!img) return;
+    const cfg = POSTER_PAKET[paket];
+    if (!cfg) return;
+    img.dataset.fbIdx = "0";
+    img.dataset.fallbacks = JSON.stringify(cfg.fallbacks || []);
+    img.style.display = "block";
+    img.src = cfg.src;
+}
+    
 function bukaModalPoster(img) {
     let modal = document.getElementById("posterModal");
     if (!modal) {
