@@ -500,11 +500,6 @@ const POSTER_PAKET = {
     "Premium": { src: "assets/Harga Paket.jpeg", fallbacks: ["assets/prince list (1).png"] },
     "Exclusive / Full Fitur": { src: "assets/prince list (1).png", fallbacks: ["assets/Harga Paket.jpeg"] }
 };
-```[cite: 2, 3, 4]
-
-Setelah itu lanjut ke 2 titik sisanya:
-1. Cari `fallbackAssetImage`, lalu taruh fungsi `updatePosterByPackage(paket)` tepat setelah penutupnya[cite: 3].
-2. Di dalam `ubahPaket()`, panggil `updatePosterByPackage(paket);` sebelum `sinkronSemua();`[cite: 3].
 
 const DATA_PEMBAYARAN = {
     "Seabank": { jenis: "Bank", nomor: "901532794044", atasNama: "Arifin Septiyandi Anwar" },
